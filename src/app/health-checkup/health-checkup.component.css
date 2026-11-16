@@ -470,3 +470,65 @@
     }
 
 }
+/* link to the patient instructions page */
+.hc-instructions-link {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 24px 0 32px;
+    padding: 16px 20px;
+    background: #eef7f7;
+    border: 1px solid #cfe3e5;
+    border-left: 5px solid #008080;
+    border-radius: 10px;
+    text-decoration: none;
+    color: #013243;
+    font-family: Inter;
+    font-size: 15px;
+    line-height: 24px;
+    transition: background 0.2s, box-shadow 0.2s;
+}
+
+.hc-instructions-link:hover {
+    background: #e2f1f1;
+    box-shadow: 0 4px 14px rgba(0, 128, 128, 0.15);
+}
+
+.hc-instructions-icon {
+    font-size: 26px;
+    flex: 0 0 auto;
+}
+
+.hc-instructions-text {
+    flex: 1 1 auto;
+}
+
+.hc-instructions-text strong {
+    display: block;
+    color: #008080;
+    font-family: Poppins;
+    font-size: 17px;
+}
+
+.hc-instructions-cta {
+    flex: 0 0 auto;
+    padding: 9px 18px;
+    border-radius: 8px;
+    background: #008080;
+    color: #fff;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+@media (max-width: 780px) {
+    .hc-instructions-link {
+        flex-wrap: wrap;
+        font-size: 13px;
+        line-height: 21px;
+    }
+
+    .hc-instructions-cta {
+        width: 100%;
+        text-align: center;
+    }
+}
