@@ -19,7 +19,7 @@
   RewriteRule ^$ /index.html [L]
 
   # Known single-segment routes
-  RewriteRule ^(about-us|career|doctor-card|advisory-board-members|ethical-committee|insurance|thank-you|samraksha|terms-and-conditions|annual-report|tie-up-page|application-form|callback-form|maternity-care|surgery-card|contact-us-bangalore|best-doctors-bangalore|donate-to-hospital-bangalore|health-check-up-packages-bangalore|yoga-therapy-bangalore|ayurvedic-treatment-bangalore|homeopathy-treatment-bangalore|lifestyle-medicine-bangalore|ayurvedic-thyroid-treatment|mathrubhava-treatment|total-knee-replacement-bangalore|hernia-hospital-bangalore|piles-hospital-bangalore|tonsillectomy-surgery-in-bangalore|adenoidectomy-surgery-in-bangalore|gallstone-removal-surgery-bangalore|kidney-stone-surgery-bangalore|hysterectomy-surgery-bangalore|acl-reconstruction-surgery-bangalore|laboratory-services-bangalore|best-kidney-dialysis-multispeciality-hospital-bangalore|24-hours-pharmacy-store-bangalore|top-diagnostics-multi-speciality-hospital-bangalore|best-emergency-trauma-multispeciality-hospital-bangalore|diabetic-foot-clinic-in-bangalore|allergy-clinic-in-bangalore|heart-problems-in-winter|blog|swasthya-bharati|new-research-center)/?$ /index.html [L]
+  RewriteRule ^(about-us|career|doctor-card|advisory-board-members|ethical-committee|insurance|thank-you|samraksha|terms-and-conditions|annual-report|tie-up-page|application-form|callback-form|maternity-care|surgery-card|contact-us-bangalore|best-doctors-bangalore|donate-to-hospital-bangalore|health-check-up-packages-bangalore|yoga-therapy-bangalore|ayurvedic-treatment-bangalore|homeopathy-treatment-bangalore|lifestyle-medicine-bangalore|ayurvedic-thyroid-treatment|mathrubhava-treatment|total-knee-replacement-bangalore|hernia-hospital-bangalore|piles-hospital-bangalore|tonsillectomy-surgery-in-bangalore|adenoidectomy-surgery-in-bangalore|gallstone-removal-surgery-bangalore|kidney-stone-surgery-bangalore|hysterectomy-surgery-bangalore|acl-reconstruction-surgery-bangalore|laboratory-services-bangalore|best-kidney-dialysis-multispeciality-hospital-bangalore|24-hours-pharmacy-store-bangalore|top-diagnostics-multi-speciality-hospital-bangalore|best-emergency-trauma-multispeciality-hospital-bangalore|diabetic-foot-clinic-in-bangalore|allergy-clinic-in-bangalore|heart-problems-in-winter|blog|swasthya-bharati|new-research-center|privacy-policy|tenders)/?$ /index.html [L]
 
   # Known prefix routes (with optional child segment)
   RewriteRule ^specialities(/[^/]+)?/?$ /index.html [L]
@@ -29,6 +29,16 @@
   RewriteRule ^blog/[^/]+/?$ /index.html [L]
   RewriteRule ^doctor/[^/]+/?$ /index.html [L]
   RewriteRule ^health-package/[^/]+/?$ /index.html [L]
+  RewriteRule ^tenders/view/[^/]+/?$ /index.html [L]
+
+  # "campagins" is a common misspelling of /campaigns that went out in some
+  # shared links - send it to the correct folder instead of a 404.
+  RewriteRule ^campagins(/.*)?$ /campaigns$1 [R=301,L]
+
+  # Static campaign landing pages. They live in /campaigns on the server and
+  # have their own .htaccess for clean URLs, so hand the whole folder over
+  # before the catch-all below turns /campaigns/<page> into a 404.
+  RewriteRule ^campaigns(/.*)?$ - [L]
 
   # Anything else -> real 404 (body comes from ErrorDocument below)
   RewriteRule ^ - [R=404,L]

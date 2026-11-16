@@ -45,11 +45,17 @@ export class ChatbotComponent implements OnInit {
   // true  -> user entered the correct OTP
   // false -> user chose "Didn't receive OTP?" and continued without verification
   otpVerified: boolean = false
+  /** an appointment has to be booked at least this many hours before the slot */
+  readonly minAdvanceHours = 4
+  /** departments that exist in DocMinds for internal use, not for patients */
+  private readonly hiddenDepartments = /^(test|testing|demo|sample)$/i
   serviceChoosen: string = ''
   minDate: Date = new Date();
   minDateString: string = '';
   @Input() closeChatBot: boolean = true;
   disableOptions: boolean = false;
+  /** messages on screen the last time the chat auto-scrolled */
+  private lastChatCount = 0;
 
 
   constructor(private chatbotService: ChatbotServiceService) { }
@@ -64,7 +70,13 @@ export class ChatbotComponent implements OnInit {
   }
 
   ngAfterViewChecked(): void {
-    this.scrollToBottom();
+    // Only follow genuinely new messages. Scrolling fires change detection too,
+    // so scrolling to the bottom on every pass dragged the reader back down
+    // whenever they scrolled up to re-read the department list.
+    if (this.responseStructure.length !== this.lastChatCount) {
+      this.lastChatCount = this.responseStructure.length;
+      this.scrollToBottom();
+    }
   }
 
   buttonHandler(): void {
@@ -245,7 +257,10 @@ export class ChatbotComponent implements OnInit {
     try {
       this.serviceChoosen = "Appointment"
       const data = await this.chatbotService.getDepartments().toPromise();
-      this.departments = data
+      // keep internal entries like "TESTING" out of the patient-facing list
+      this.departments = (data || []).filter(
+        (dept: any) => dept && dept.name && !this.hiddenDepartments.test(dept.name.trim())
+      )
 
       if (this.selectedService === "Book an appointment") {
         const newEntry = {
@@ -433,6 +448,9 @@ export class ChatbotComponent implements OnInit {
         const [endHour, endMin] = endTime.split(':').map(Number);
 
         const slots: string[] = [];
+        // a 10:00 AM slot has to be booked by 6:00 AM
+        const noticeCutoff = new Date(currentDate.getTime() + this.minAdvanceHours * 60 * 60 * 1000);
+        let tooSoonCount = 0;
         const slotTime = new Date(selectedDate);
         slotTime.setHours(startHour, startMin, 0, 0);
 
@@ -443,8 +461,9 @@ export class ChatbotComponent implements OnInit {
         while (slotTime < endSlotTime) {
           const slotStart = this.formatTimeTo12Hour(slotTime);
 
-          // Skip past slots if the selected date is today
-          if (selectedDate.toDateString() === currentDate.toDateString() && slotTime <= currentDate) {
+          // Skip today's past slots, and anything inside the notice window
+          if (selectedDate.toDateString() === currentDate.toDateString() && slotTime < noticeCutoff) {
+            if (slotTime > currentDate) { tooSoonCount++; } // still ahead, just too close to book
             slotTime.setMinutes(slotTime.getMinutes() + slotDuration); // Skip this slot
             continue;
           }
@@ -477,13 +496,19 @@ export class ChatbotComponent implements OnInit {
         this.timeSlots = slots;
 
         if (this.timeSlots.length === 0) {
+          // nothing left purely because of the notice rule - say so, and offer the helpline
+          const blockedByNotice = tooSoonCount > 0;
           const newEntry = {
-            heading: `No slots available on ${this.selectedDate}`,
-            getmsg: "Please select another date.",
+            heading: blockedByNotice
+              ? `No more slots can be booked for ${this.selectedDate}.`
+              : `No slots available on ${this.selectedDate}`,
+            getmsg: blockedByNotice
+              ? `Appointments need at least ${this.minAdvanceHours} hours' notice. Please select another date. For an emergency or an urgent visit today, please call our 24/7 helpline:`
+              : "Please select another date.",
             options: '',
             notemsg: "",
             input: this.selectedDate,
-            emergency: "",
+            emergency: blockedByNotice ? "8904943666" : "",
             patientName: "",
             doctorName: "",
             department: "",
@@ -499,7 +524,9 @@ export class ChatbotComponent implements OnInit {
             heading: `You entered ${this.selectedDate} as your appointment date.`,
             getmsg: "Now, please select a time slot from the available options.",
             options: this.timeSlots.map((slot) => slot),
-            notemsg: "(Note: Please select a time slot by entering its number)",
+            notemsg: tooSoonCount
+              ? `(Note: Please select a time slot by entering its number. Appointments need at least ${this.minAdvanceHours} hours' notice, so today's nearest ${tooSoonCount} slot${tooSoonCount === 1 ? '' : 's'} ${tooSoonCount === 1 ? 'is' : 'are'} not listed. For an emergency, call 8904943666.)`
+              : "(Note: Please select a time slot by entering its number)",
             input: this.selectedDate,
             emergency: "",
             patientName: "",
@@ -1682,9 +1709,19 @@ export class ChatbotComponent implements OnInit {
 
   //auto scroll down
   scrollToBottom(): void {
-    if (this.bodyWrapper) {
-      this.bodyWrapper.nativeElement.scrollTop = this.bodyWrapper.nativeElement.scrollHeight;
-    }
+    const chats = this.bodyWrapper?.nativeElement;
+    if (!chats) { return; }
+
+    // behavior:'auto' overrides the CSS smooth scrolling. Animating instead
+    // would crawl past a long list (30 departments) and any touch interrupts
+    // it halfway, leaving the new reply off screen.
+    const jump = () => chats.scrollTo({ top: chats.scrollHeight, behavior: 'auto' });
+
+    jump();
+    // web fonts and wrapped option chips can grow the list a moment later,
+    // so settle the position again once the browser has laid it out
+    requestAnimationFrame(jump);
+    setTimeout(jump, 150);
   }
 
 

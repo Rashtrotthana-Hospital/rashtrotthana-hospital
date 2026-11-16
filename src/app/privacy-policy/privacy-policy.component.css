@@ -1,0 +1,142 @@
+.bannerImage img {
+    width: 100vw;
+    height: 80vh;
+    object-fit: cover;
+    object-position: top top;
+    margin-top: 140px;
+}
+
+.content {
+    padding: 5% 10%;
+    background: #FBFFF4;
+}
+
+.box {
+    margin-top: 2%;
+}
+
+.s_h1 {
+    color: #008080;
+    font-family: Poppins;
+    font-size: 36px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    text-transform: uppercase;
+}
+
+.s_para {
+    color: #000;
+    text-align: justify;
+    font-family: Inter;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 30px;
+    margin-top: 10px;
+}
+
+.s_subheadings {
+    color: #008080;
+    font-family: Poppins;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+}
+
+/* intro line under the title */
+.s_updated {
+    color: #4b6a72;
+    font-family: Inter;
+    font-size: 14px;
+    font-weight: 500;
+    margin-top: 8px;
+}
+
+.s_lead {
+    color: #000;
+    text-align: justify;
+    font-family: Inter;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 30px;
+    margin-top: 18px;
+}
+
+/* the regulation this section rests on */
+.s_basis {
+    margin-top: 10px;
+    padding: 12px 16px;
+    border-left: 4px solid #008080;
+    background: #eef7f7;
+    color: #013243;
+    font-family: Inter;
+    font-size: 14px;
+    font-style: italic;
+    line-height: 24px;
+}
+
+/* contact block at the end */
+.s_contact {
+    margin-top: 14px;
+    padding: 18px 20px;
+    border: 1px solid #cfe3e5;
+    border-radius: 10px;
+    background: #ffffff;
+}
+
+.s_contact_row {
+    color: #000;
+    font-family: Inter;
+    font-size: 16px;
+    line-height: 30px;
+}
+
+.s_contact_row span {
+    color: #4b6a72;
+    display: inline-block;
+    min-width: 120px;
+}
+
+.s_contact_row a {
+    color: #008080;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.s_contact_row a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width : 780px) {
+    .s_h1 {
+        font-size: 28px;
+    }
+
+    .s_para,
+    .s_lead,
+    .s_contact_row {
+        font-size: 12px;
+        line-height: 24px;
+    }
+
+    .s_subheadings {
+        font-size: 16px;
+    }
+
+    .s_basis {
+        font-size: 12px;
+        line-height: 21px;
+        padding: 10px 12px;
+    }
+
+    .content {
+        padding: 15% 5%;
+    }
+
+    .s_contact_row span {
+        min-width: 0;
+        display: block;
+    }
+}

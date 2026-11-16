@@ -805,3 +805,112 @@ margin-bottom: 10px;
 
     }
 }
+/* ===== COO section ===== */
+.coo-container {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 4rem 6rem 6rem;
+    gap: 4rem;
+    background-color: #ffffff;
+    box-sizing: border-box;
+}
+
+.coo-img-wrap {
+    width: 40%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.coo-img {
+    width: 100%;
+    max-width: 420px;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: top center;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.coo-info {
+    text-align: center;
+    padding-top: 1.25rem;
+}
+
+.coo-info .name,
+.coo-info .desgination {
+    margin: 0;
+}
+
+.coo-info .desgination {
+    padding-top: 0.25rem;
+}
+
+.coo-content {
+    width: 60%;
+    color: #000;
+    font-family: Inter;
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0.28px;
+    text-align: justify;
+}
+
+.coo-label {
+    color: #008080;
+    font-family: Poppins;
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    text-align: left;
+}
+
+@media (max-width: 1024px) {
+    .coo-container {
+        padding: 3rem;
+        gap: 2.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .coo-container {
+        flex-direction: column;
+        padding: 2rem 16px 3rem;
+        gap: 1.5rem;
+    }
+
+    .coo-img-wrap,
+    .coo-content {
+        width: 100%;
+    }
+
+    .coo-img {
+        max-width: 320px;
+    }
+
+    .coo-content {
+        font-size: 12px;
+    }
+
+    .coo-label {
+        font-size: 18px;
+        margin-bottom: 1rem;
+        text-align: center;
+    }
+}
+
+.coo-qualification {
+    margin: 0;
+    padding-top: 0.25rem;
+    color: #222222;
+    font-family: Poppins;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+/* keep the COO section clear of the fixed header when scrolled to via #coo */
+#coo {
+    scroll-margin-top: 12vh;
+}

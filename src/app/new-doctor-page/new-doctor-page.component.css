@@ -359,6 +359,73 @@
     width: 100%;
 }
 
+/* why today's nearest slots are missing (4-hour notice rule) */
+.advance-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-top: 8px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    background: #fff6e0;
+    border: 1px solid #f0d08a;
+    color: #7a5b12;
+    font-family: Inter;
+    font-size: 13px;
+    line-height: 20px;
+}
+
+.advance-note i {
+    margin-top: 3px;
+    flex-shrink: 0;
+}
+
+.advance-note a {
+    color: #7a5b12;
+    font-weight: 700;
+    text-decoration: underline;
+    white-space: nowrap;
+}
+
+/* prefix radio buttons - Mr. / Mrs. */
+.prefix-field {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+.prefix-label {
+    color: #0B1F33;
+    font-family: Inter;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.prefix-option {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    color: #0B1F33;
+    font-family: Inter;
+    font-size: 15px;
+}
+
+/* without this the `.inputField input` rule above turns each radio
+   into a 50px bordered box */
+.prefix-field input[type="radio"] {
+    width: 17px;
+    min-width: 17px;
+    height: 17px;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    border-radius: 50%;
+    accent-color: #0B1F33;
+    cursor: pointer;
+}
+
 
 .time {
     margin-bottom: 10px;

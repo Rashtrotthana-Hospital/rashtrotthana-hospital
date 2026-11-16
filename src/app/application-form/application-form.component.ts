@@ -1,4 +1,5 @@
-import { Component, OnDestroy, OnInit, inject } from '@angular/core';
+import { Component, ElementRef, OnDestroy, OnInit, ViewChild, inject } from '@angular/core';
+import { HttpErrorResponse } from '@angular/common/http';
 import { FormBuilder, Validators } from '@angular/forms';
 import { Router, ActivatedRoute } from '@angular/router';
 import { MessageService } from 'primeng/api';
@@ -35,6 +36,13 @@ export class ApplicationFormComponent implements OnInit, OnDestroy {
   error?: string;
 
   selectedResumeFile?: File;
+  @ViewChild('fileInput') private fileInput?: ElementRef<HTMLInputElement>;
+
+  // The HRMinds server (nginx client_max_body_size 1m) refuses larger requests
+  // before the API sees them, and the browser cannot read that refusal — the
+  // candidate would only see a generic failure. Check here so they get a clear
+  // message. Kept a little under 1 MB to leave room for the form fields.
+  readonly maxResumeBytes = 1000 * 1024;
 
   // Referral type literals — must match the backend enum exactly. Empty string =
   // "no referral" (the candidate didn't come via a referral).
@@ -200,6 +208,9 @@ private applyReferralValidators(type: string) {
   //   });
   // }
   submit() {
+    // One submission at a time: a second tap while the first is still uploading
+    // would otherwise post the application twice.
+    if (this.saving) return;
     this.error = undefined;
     if (this.form.invalid) {
       this.form.markAllAsTouched();
@@ -212,6 +223,13 @@ private applyReferralValidators(type: string) {
         detail: "Please upload your resume!",
       });
       this.saving = false;
+      return;
+    }
+
+    // Re-check at submit time: the file may have changed on disk since it was picked.
+    if (this.selectedResumeFile.size > this.maxResumeBytes) {
+      this.error = this.resumeTooLargeMessage(this.selectedResumeFile);
+      this.messageService.add({ severity: 'error', summary: 'Resume too large', detail: this.error });
       return;
     }
 
@@ -254,9 +272,15 @@ private applyReferralValidators(type: string) {
           this.selectedResumeFile = undefined;
           this.saving = false;
         },
-        error: (e) => {
-          this.error = e?.error?.error || "Failed to create";
+        error: (e: HttpErrorResponse) => {
+          this.error = this.submitErrorMessage(e);
           this.saving = false;
+          // The request never got an answer — clear the file so the candidate
+          // picks it again (it may have changed on disk or not be readable).
+          if (e.status === 0) {
+            this.selectedResumeFile = undefined;
+            if (this.fileInput) this.fileInput.nativeElement.value = '';
+          }
           this.messageService.add({
             severity: "error",
             summary: "Submission failed",
@@ -275,7 +299,45 @@ private applyReferralValidators(type: string) {
   onFileSelected(event: Event) {
     const input = event.target as HTMLInputElement;
     if (input.files && input.files.length > 0) {
-      this.selectedResumeFile = input.files[0];
+      const file = input.files[0];
+      if (file.size > this.maxResumeBytes) {
+        this.selectedResumeFile = undefined;
+        input.value = '';
+        this.error = this.resumeTooLargeMessage(file);
+        this.messageService.add({ severity: 'error', summary: 'Resume too large', detail: this.error });
+        return;
+      }
+      this.error = undefined;
+      this.selectedResumeFile = file;
+    }
+  }
+
+  private resumeTooLargeMessage(file: File): string {
+    const mb = (file.size / (1024 * 1024)).toFixed(1);
+    return `Your resume is ${mb} MB. Please upload a file under 1 MB (for example, save it as a compressed PDF).`;
+  }
+
+  /**
+   * Explain a failed submission in words the candidate can act on. The server's
+   * own `{ error }` message wins when there is one; otherwise the reply came
+   * from the browser or the proxy in front of the API and has no JSON body.
+   */
+  private submitErrorMessage(e: HttpErrorResponse): string {
+    const serverMsg = typeof e?.error?.error === 'string' ? e.error.error : '';
+    if (serverMsg) return serverMsg;
+    switch (e?.status) {
+      case 0:
+        return 'Upload interrupted — please check your internet connection, re-select your resume and try again.';
+      case 413:
+        return 'Your resume is too large. Please upload a file under 1 MB and try again.';
+      case 429:
+        return 'Too many attempts from this network. Please wait a few minutes and try again.';
+      case 502:
+      case 503:
+      case 504:
+        return 'The server took too long to respond. Your application may still have been received — please contact HR before submitting again.';
+      default:
+        return `Could not submit the application (error ${e?.status ?? 'unknown'}). Please try again.`;
     }
   }
 

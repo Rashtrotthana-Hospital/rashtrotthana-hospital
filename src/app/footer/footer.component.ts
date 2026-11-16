@@ -69,6 +69,9 @@ export class FooterComponent {
   termsnconditions() {
     this.router.navigate(['/terms-and-conditions'])
   }
+  privacyPolicy() {
+    this.router.navigate(['/privacy-policy'])
+  }
   samraksha() {
     this.router.navigate(['/samraksha'])
   }

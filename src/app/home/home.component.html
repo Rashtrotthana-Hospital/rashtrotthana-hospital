@@ -4,6 +4,27 @@
     </video>
 </div>
 
+<!-- tender announcement strip -->
+<a class="tender_marquee" routerLink="/tenders" aria-label="View current tender documents">
+    <span class="tm_label">
+        <!-- drawn inline so it never depends on the icon font loading -->
+        <svg class="tm_icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M20 4v16l-9-4.5V8.5L20 4z" />
+            <rect x="3" y="9" width="8" height="6" rx="1.5" />
+            <path d="M6 15h3l1 5H7l-1-5z" />
+        </svg>
+        <span class="tm_label_text">Tenders</span>
+    </span>
+
+    <span class="tm_viewport">
+        <span class="tm_track">
+            <span class="tm_text">{{ tenderMarqueeText }}</span>
+            <span class="tm_text" aria-hidden="true">{{ tenderMarqueeText }}</span>
+        </span>
+    </span>
+
+</a>
+
 <div class="second-container">
     <div class="container">
         <div class="icons">
@@ -169,6 +190,31 @@
             one of <b> the best multispeciality hospital in RR Nagar Bangalore</b>, contributing to society's well-being
             through
             world-class healthcare.
+        </div>
+    </div>
+</div>
+<!-- COO section -->
+<div class="home-coo">
+    <div class="home-coo-inner">
+        <div class="home-coo-img-wrap">
+            <img class="home-coo-img" src="../../assets/coo_option_podium.jpg"
+                alt="Dr. Vineeth Mohan, Chief Operating Officer, Rashtrotthana Hospital RR Nagar Bangalore"
+                loading="lazy">
+        </div>
+        <div class="home-coo-content">
+            <div class="home-coo-tag">Leadership</div>
+            <h2 class="home-coo-name">Dr. Vineeth Mohan</h2>
+            <p class="home-coo-role">BAMS, MHA &nbsp;|&nbsp; Chief Operating Officer</p>
+            <p class="home-coo-pillars">Hospital Operations. Personnel Development. Institutional Growth.</p>
+            <p class="home-coo-text">Dr. Vineeth Mohan, BAMS, MHA, serves as Chief Operating Officer at Jayadev
+                Memorial Rashtrotthana Hospital &amp; Research Centre, Bengaluru. With a background in Integrative
+                Medicine, Ayurveda, and hospital administration, his leadership emphasises personnel development, effective workforce
+                deployment, and alignment of individual competencies with organisational responsibilities. He works
+                closely with clinical, administrative, and support departments to improve operational coordination,
+                resource utilisation, and institutional functioning.</p>
+            <div class="home-coo-btn">
+                <app-read-more-btn [text]="'Read More'" (click)="navigateToCoo()"></app-read-more-btn>
+            </div>
         </div>
     </div>
 </div>

@@ -1,0 +1,53 @@
+<div class="root-container">
+
+    <!-- header -->
+    <section class="hc-hero">
+        <div class="hc-hero-inner">
+            <div class="hc-eyebrow">Master Health Check-Up</div>
+            <h1 class="hc-title">Patient Health Check-Up Instructions</h1>
+            <p class="hc-sub">
+                Please read these instructions before your visit. Following them helps us give you accurate
+                results and complete your check-up without delays.
+            </p>
+            <div class="hc-actions">
+                <a class="hc-btn hc-btn-primary" href="tel:+91{{ helpline }}">Call {{ helpline }}</a>
+                <button type="button" class="hc-btn hc-btn-ghost" (click)="print()">Print instructions</button>
+            </div>
+        </div>
+    </section>
+
+    <div class="content">
+
+        <!-- quick checklist -->
+        <div class="hc-checklist">
+            <div class="hc-checklist-title">Before you come - quick checklist</div>
+            <ul>
+                <li *ngFor="let item of quickChecklist">{{ item }}</li>
+            </ul>
+        </div>
+
+        <!-- detailed sections -->
+        <div class="hc-grid">
+            <div class="hc-card" *ngFor="let s of sections; let i = index" [class.hc-card-highlight]="s.highlight">
+                <div class="hc-card-head">
+                    <span class="hc-icon" aria-hidden="true">{{ s.icon }}</span>
+                    <h2 class="hc-card-title">{{ s.title }}</h2>
+                </div>
+                <ul class="hc-points">
+                    <li *ngFor="let p of s.points">{{ p }}</li>
+                </ul>
+                <div class="hc-note" *ngIf="s.note">Note: {{ s.note }}</div>
+            </div>
+        </div>
+
+        <!-- contact -->
+        <div class="hc-contact">
+            <div>
+                <div class="hc-contact-title">Have a question about your check-up?</div>
+                <div class="hc-contact-text">Our health check-up team is happy to help.</div>
+            </div>
+            <a class="hc-btn hc-btn-primary" href="tel:+91{{ helpline }}">Call {{ helpline }}</a>
+        </div>
+
+    </div>
+</div>

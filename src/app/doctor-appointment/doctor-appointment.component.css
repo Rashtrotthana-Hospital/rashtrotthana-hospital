@@ -177,6 +177,60 @@ label,
     font-size: 0.875rem;
 }
 
+/* why today's nearest slots are missing (4-hour notice rule) */
+.advance-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    max-width: 80%;
+    margin-top: 8px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    background: #fff6e0;
+    border: 1px solid #f0d08a;
+    color: #7a5b12;
+    font-size: 13px;
+    line-height: 20px;
+}
+
+.advance-note i {
+    margin-top: 3px;
+    flex-shrink: 0;
+}
+
+.advance-note a {
+    color: #7a5b12;
+    font-weight: 700;
+    text-decoration: underline;
+    white-space: nowrap;
+}
+
+/* prefix radio buttons - Mr. / Mrs. */
+.prefix-options {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+}
+
+.prefix-option {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    line-height: normal;
+}
+
+.prefix-option input[type="radio"] {
+    width: 17px;
+    height: 17px;
+    margin: 0;
+    cursor: pointer;
+    accent-color: #1E0B9B;
+}
+
 .appoint-button:disabled {
     opacity: 0.6;
     cursor: not-allowed;

@@ -4,6 +4,7 @@ import { Title, Meta, DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { ActivatedRoute } from '@angular/router';
 import { ViewportScroller } from '@angular/common';
 import { DonationClickTrackerService } from '../donation-click-tracker.service';
+import { TENDER_DOCUMENTS } from '../tender/tenders.data';
 
 @Component({
   selector: 'app-home',
@@ -22,6 +23,8 @@ export class HomeComponent implements OnInit {
   established: number = 0;
   bed: number = 0;
   insurance: number = 0;
+  // scrolling tender strip under the hero video
+  tenderMarqueeText: string = TENDER_DOCUMENTS.map(tender => tender.title).join('  •  ');
   selectedSpecialty: string = '';
   selectedDepartment: string = '';
   isDepartmentDisabled: boolean = true;
@@ -31,6 +34,10 @@ export class HomeComponent implements OnInit {
   navigateToPage() {
     this.router.navigate(['/about-us']);
     console.log('About Us');
+  }
+
+  navigateToCoo() {
+    this.router.navigate(['/about-us'], { fragment: 'coo' });
   }
   donate() {
     // opens the donation portal and logs the click to the Google Sheet

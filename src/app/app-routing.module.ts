@@ -80,6 +80,8 @@ import { SurgeryTreatmentCardComponent } from './surgery-treatment-card/surgery-
 import { TieUpPageComponent } from './tie-up-page/tie-up-page.component';
 import { ApplicationFormComponent } from './application-form/application-form.component';
 import { CallBackFormComponent } from './call-back-form/call-back-form.component';
+import { PrivacyPolicyComponent } from './privacy-policy/privacy-policy.component';
+import { HealthCheckupInstructionsComponent } from './health-checkup-instructions/health-checkup-instructions.component';
 import { TenderComponent } from './tender/tender.component';
 import { TenderViewerComponent } from './tender-viewer/tender-viewer.component';
 import { NewDoctorPageComponent } from './new-doctor-page/new-doctor-page.component';
@@ -230,6 +232,8 @@ const routes: Routes = [
   { path: 'blog/:slug', component: BlogPostComponent },
 
 
+  { path: 'privacy-policy', component: PrivacyPolicyComponent },
+  { path: 'health-check-up-instructions', component: HealthCheckupInstructionsComponent },
   { path: 'tenders', component: TenderComponent },
   { path: 'tenders/view/:slug', component: TenderViewerComponent },
 

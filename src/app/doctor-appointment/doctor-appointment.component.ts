@@ -25,6 +25,13 @@ export class DoctorAppointmentComponent implements OnInit {
   disabledDays: number[] = [];
   minDate: Date = new Date();
   clicked:boolean = true;
+  /** an appointment has to be booked at least this many hours before the slot */
+  readonly minAdvanceHours = 4;
+  /** explains to the patient why today's nearest slots are missing */
+  advanceNoticeMsg = '';
+  /** 24/7 helpline shown whenever the notice rule blocks a same-day booking */
+  readonly emergencyNumber = '89049 43666';
+  readonly emergencyTel = '+918904943666';
   contactForm:any = FormGroup;
   doctorid:any;
   subjects = [
@@ -53,6 +60,9 @@ export class DoctorAppointmentComponent implements OnInit {
       { name: 'Paris' }
     ];
     this.contactForm = this.fb.group({
+      // DocMinds stores the prefix on the appointment - keep these values exactly
+      // as the admin panel uses them ("Mr." / "Mrs."), including the dot
+      prefix: ['Mr.', Validators.required],
       firstName: ['', [Validators.required, Validators.minLength(2), Validators.pattern(/^[a-zA-Z]+$/)]],
       // lastName: ['', [Validators.required, Validators.pattern(/^[a-zA-Z.\s]*$/)]],
       lastName: [
@@ -297,6 +307,7 @@ getAvailableSlots(doctorId: number, date: string): Observable<any> {
   }
   filterAvailableTimes(bookedSlots: string[], selectedDate: Date) {
     // let allTimes = this.selectedDoctor.time.split(',').map((time: string) => ({ name: time }));
+    this.advanceNoticeMsg = '';
 
     if (selectedDate.toDateString() === new Date().toDateString()) {
       console.log('availableTime',this.availableTimes)
@@ -320,28 +331,59 @@ getAvailableSlots(doctorId: number, date: string): Observable<any> {
 
   filterPastTimes(times: { name: string }[], selectedDate: Date): { name: string }[] {
     const today = new Date();
-    
+
     if (selectedDate.toDateString() === today.toDateString()) {
       const currentTimeInMinutes = today.getHours() * 60 + today.getMinutes();
-  
-      return times.filter(timeObj => {
-        const [time, period] = timeObj.name.split(' ');
-        let [startHour, startMinute] = time.split(':').map(Number);
-  
-        // Convert 12-hour time to 24-hour equivalent in minutes
-        if (period === 'PM' && startHour !== 12) {
-          startHour += 12;
-        } else if (period === 'AM' && startHour === 12) {
-          startHour = 0; // Handle 12 AM as midnight
-        }
-  
-        const timeInMinutes = startHour * 60 + startMinute;
-  
-        return timeInMinutes > currentTimeInMinutes;
-      });
+      // a 10:00 AM slot has to be booked by 6:00 AM
+      const cutoffInMinutes = currentTimeInMinutes + this.minAdvanceHours * 60;
+
+      const allowed = times.filter(timeObj => this.toMinutes(timeObj.name) >= cutoffInMinutes);
+
+      // slots still ahead of us, but too close to book - worth explaining
+      const tooSoon = times.filter(timeObj => {
+        const minutes = this.toMinutes(timeObj.name);
+        return minutes > currentTimeInMinutes && minutes < cutoffInMinutes;
+      }).length;
+
+      if (!allowed.length) {
+        this.advanceNoticeMsg =
+          `No more slots can be booked for today. Appointments need at least ${this.minAdvanceHours} hours' notice, so please choose another date.`;
+      } else if (tooSoon) {
+        this.advanceNoticeMsg =
+          `Appointments need at least ${this.minAdvanceHours} hours' notice, so today's next ${tooSoon} slot${tooSoon === 1 ? '' : 's'} ${tooSoon === 1 ? 'is' : 'are'} no longer available.`;
+      }
+
+      return allowed;
     }
-  
+
     return times;
+  }
+
+  /** "10:30 AM" -> minutes since midnight */
+  private toMinutes(slotLabel: string): number {
+    const [time, period] = slotLabel.split(' ');
+    let [hour, minute] = time.split(':').map(Number);
+
+    // Convert 12-hour time to 24-hour equivalent
+    if (period === 'PM' && hour !== 12) {
+      hour += 12;
+    } else if (period === 'AM' && hour === 12) {
+      hour = 0; // Handle 12 AM as midnight
+    }
+
+    return hour * 60 + minute;
+  }
+
+  /** false when the chosen slot is today and less than minAdvanceHours away */
+  hasEnoughNotice(dateValue: any, slotLabel: string): boolean {
+    if (!dateValue || !slotLabel) { return true; }
+
+    const chosen = new Date(dateValue);
+    const now = new Date();
+    if (chosen.toDateString() !== now.toDateString()) { return true; }
+
+    const nowInMinutes = now.getHours() * 60 + now.getMinutes();
+    return this.toMinutes(slotLabel) >= nowInMinutes + this.minAdvanceHours * 60;
   }
   
 
@@ -353,18 +395,30 @@ getAvailableSlots(doctorId: number, date: string): Observable<any> {
   }
   onSubmit(): void {
     if (this.contactForm.valid) {
+      // the slot list already hides these, but the form may have been open a while
+      if (!this.hasEnoughNotice(this.contactForm.value.date_appointment, this.contactForm.value.time?.name)) {
+        this.messageService.add({
+          severity: 'warn',
+          summary: 'Too close to the appointment time',
+          detail: `Appointments need at least ${this.minAdvanceHours} hours' notice. Please choose a later slot, or call ${this.emergencyNumber} for an emergency or an urgent visit today.`,
+        });
+        return;
+      }
+
       this.clicked = false;
       const dateObj = this.contactForm.value.date_appointment;
       const appointmentDate = dateObj ? this.formatDate(new Date(dateObj)) : '';
       const firstName = this.contactForm.value.firstName;
       const lastName = this.contactForm.value.lastName;
       this.contactForm.value.contactNumber.startsWith('91') ? this.contactForm.value.contactNumber : '91' + this.contactForm.value.contactNumber;
+      const prefix = this.contactForm.value.prefix;
       // Combine first and last names
       const patientName = `${firstName} ${lastName}`;
       const emailParams = {
         doctorName: this.selectedDoctor.name,
         doctorDesignation: this.selectedDoctor.desgination,
-        patientName: patientName,
+        // the email template prints patientName, so the prefix rides along with it
+        patientName: `${prefix} ${patientName}`,
         patientEmail: this.contactForm.value.email,
         patientContact: this.contactForm.value.contactNumber,
         appointmentTime: this.contactForm.value.time.name,
@@ -414,6 +468,10 @@ getAvailableSlots(doctorId: number, date: string): Observable<any> {
           // console.log('contact', this.contactForm.value);
           const appointmentData = {
             patientName: patientName,
+            // DocMinds keeps the prefix in its own column, so the name stays plain
+            prefix: prefix,
+            // the admin panel derives gender from the prefix the same way
+            gender: prefix === 'Mrs.' ? 'Female' : 'Male',
             phoneNumber: this.contactForm.value.contactNumber,
             email: this.contactForm.value.email,
             doctorName: this.selectedDoctor.name,

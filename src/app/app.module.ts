@@ -149,6 +149,8 @@ import { TieUpPageComponent } from './tie-up-page/tie-up-page.component';
 import { ApplicationFormComponent } from './application-form/application-form.component';
 import { NgHcaptchaModule } from 'ng-hcaptcha';
 import { CallBackFormComponent } from './call-back-form/call-back-form.component';
+import { PrivacyPolicyComponent } from './privacy-policy/privacy-policy.component';
+import { HealthCheckupInstructionsComponent } from './health-checkup-instructions/health-checkup-instructions.component';
 import { TenderComponent } from './tender/tender.component';
 import { TenderViewerComponent } from './tender-viewer/tender-viewer.component';
 import { NewDoctorPageComponent } from './new-doctor-page/new-doctor-page.component';
@@ -273,6 +275,8 @@ import { NewResearchPageComponent } from './new-research-page/new-research-page.
           TieUpPageComponent,
           ApplicationFormComponent,
           CallBackFormComponent,
+          PrivacyPolicyComponent,
+          HealthCheckupInstructionsComponent,
           TenderComponent,
           TenderViewerComponent,
           NewDoctorPageComponent,

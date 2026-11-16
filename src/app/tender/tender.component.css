@@ -43,6 +43,90 @@
   margin: 0;
 }
 
+/* submission deadline */
+.tender_deadline {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 22px;
+  padding: 11px 20px;
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  color: #ffffff;
+  font-size: 15px;
+  line-height: 24px;
+  text-align: left;
+}
+
+.tender_deadline i {
+  font-size: 15px;
+  flex-shrink: 0;
+}
+
+.tender_deadline strong {
+  color: #FBCA51;
+  font-weight: 600;
+}
+
+/* query contacts */
+.tender_contacts {
+  margin-top: 40px;
+}
+
+.tender_contacts_heading {
+  color: #013243;
+  font-size: 22px;
+  font-weight: 600;
+  margin: 0 0 18px;
+}
+
+.tender_contacts_grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.tender_contact_card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+  border: 1px solid #d9ecec;
+  border-left: 4px solid #008080;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.tender_contact_type {
+  color: #013243;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.tender_contact_link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #1b6b78;
+  font-size: 14px;
+  line-height: 22px;
+  text-decoration: none;
+  /* long addresses must not push the card wider than its column */
+  word-break: break-word;
+}
+
+.tender_contact_link:hover {
+  color: #008080;
+  text-decoration: underline;
+}
+
+.tender_contact_link i {
+  color: #008080;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
 /* list */
 .tender_section {
   max-width: 1200px;
@@ -160,7 +244,8 @@
   .tender_hero {
     padding-top: 150px;
   }
-  .tender_grid {
+  .tender_grid,
+  .tender_contacts_grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
@@ -187,9 +272,18 @@
   .tender_section {
     padding-top: 40px;
   }
-  .tender_grid {
+  .tender_grid,
+  .tender_contacts_grid {
     grid-template-columns: 1fr;
     gap: 18px;
+  }
+  .tender_deadline {
+    font-size: 14px;
+    line-height: 22px;
+    padding: 10px 16px;
+  }
+  .tender_contacts_heading {
+    font-size: 19px;
   }
   .tender_card {
     padding: 20px;

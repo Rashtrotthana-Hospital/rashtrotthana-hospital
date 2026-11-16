@@ -184,8 +184,33 @@
                                         <p-dropdown styleClass="dropdown" [options]="availableTimes" optionLabel="name"
                                             formControlName="time" placeholder="Appointment Time *"
                                             [disabled]="availableTimes.length === 0" required></p-dropdown>
+                                        <div class="advance-note" *ngIf="advanceNoticeMsg">
+                                            <i class="fa-solid fa-circle-info"></i>
+                                            <span>
+                                                {{ advanceNoticeMsg }}
+                                                <br />
+                                                For an emergency or an urgent visit today, please call
+                                                <a [href]="'tel:' + emergencyTel">{{ emergencyNumber }}</a> — our
+                                                helpline is open 24/7.
+                                            </span>
+                                        </div>
                                     </div>
 
+                                </div>
+
+                                <!-- prefix -->
+                                <div class="row-1">
+                                    <div class="inputField prefix-field">
+                                        <span class="prefix-label">Prefix *</span>
+                                        <label class="prefix-option">
+                                            <input type="radio" formControlName="prefix" value="Mr." />
+                                            <span>Mr.</span>
+                                        </label>
+                                        <label class="prefix-option">
+                                            <input type="radio" formControlName="prefix" value="Mrs." />
+                                            <span>Mrs.</span>
+                                        </label>
+                                    </div>
                                 </div>
 
                                 <div class="row-1">

@@ -64,6 +64,7 @@
                         <button type="button" class="remove-btn" *ngIf="selectedResumeFile"
                                 (click)="removeFile(fileInput); $event.preventDefault()">×</button>
                     </div>
+                    <small class="exp-hint">Maximum file size 1 MB.</small>
                 </label>
 
             </div>
@@ -109,7 +110,7 @@
         </fieldset>
 
         <div class="actions">
-            <button type="submit" [disabled]="saving">Submit</button>
+            <button type="submit" [disabled]="saving">{{ saving ? 'Submitting…' : 'Submit' }}</button>
             <span class="error" *ngIf="error">{{ error }}</span>
         </div>
     </form>

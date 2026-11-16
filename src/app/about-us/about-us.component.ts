@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Title, Meta,DomSanitizer,SafeHtml } from '@angular/platform-browser'; 
-import { Router } from '@angular/router';
+import { Router, ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-about-us',
@@ -8,7 +8,17 @@ import { Router } from '@angular/router';
   styleUrl: './about-us.component.css'
 })
 export class AboutUsComponent {
-  constructor(private titleService: Title, private metaService: Meta, private sanitizer: DomSanitizer, private router: Router) {}
+  constructor(private titleService: Title, private metaService: Meta, private sanitizer: DomSanitizer, private router: Router, private route: ActivatedRoute) {}
+
+  ngAfterViewInit(): void {
+    // Scroll to a section (e.g. #coo) when arriving with a fragment
+    this.route.fragment.subscribe(fragment => {
+      if (!fragment || typeof document === 'undefined') return;
+      setTimeout(() => {
+        document.getElementById(fragment)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 300);
+    });
+  }
   ngOnInit(): void {
   this.titleService.setTitle("About Rashtrotthana Hospital | Bangalore");  
 

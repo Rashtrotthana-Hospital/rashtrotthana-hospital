@@ -21,6 +21,7 @@ const staticRoutes = [
   '/career',
   '/contact-us-bangalore',
   '/health-check-up-packages-bangalore',
+  '/health-check-up-instructions',
   '/terms-and-conditions',
   '/blog',
   '/specialities/best-modern-medicine-hospital-in-bangalore',
