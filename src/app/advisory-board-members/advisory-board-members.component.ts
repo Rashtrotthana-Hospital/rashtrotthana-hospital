@@ -28,22 +28,22 @@ export class AdvisoryBoardMembersComponent {
 
 
   photos = [
-    { url: '../../assets/mem-1.png', alt: 'Photo 1' },
-    { url: '../../assets/mem-5.png', alt: 'Photo 2' },
-    { url: '../../assets/mem-8.png', alt: 'Photo 3' },
-    { url: '../../assets/mem-2.png', alt: 'Photo 3' },
-    { url: '../../assets/mem-6.png', alt: 'Photo 3' },
-    { url: '../../assets/mem-9.png', alt: 'Photo 3' },
-    { url: '../../assets/mem-3.png', alt: 'Photo 3' },
-    { url: '../../assets/mem-7.png', alt: 'Photo 3' },
-    { url: '../../assets/mem-10.png', alt: 'Photo 3' },
-    { url: '../../assets/mem-4.png', alt: 'Photo 3' },
+    { url: '../../assets/mem-1.webp', alt: 'Photo 1' },
+    { url: '../../assets/mem-5.webp', alt: 'Photo 2' },
+    { url: '../../assets/mem-8.webp', alt: 'Photo 3' },
+    { url: '../../assets/mem-2.webp', alt: 'Photo 3' },
+    { url: '../../assets/mem-6.webp', alt: 'Photo 3' },
+    { url: '../../assets/mem-9.webp', alt: 'Photo 3' },
+    { url: '../../assets/mem-3.webp', alt: 'Photo 3' },
+    { url: '../../assets/mem-7.webp', alt: 'Photo 3' },
+    { url: '../../assets/mem-10.webp', alt: 'Photo 3' },
+    { url: '../../assets/mem-4.webp', alt: 'Photo 3' },
   ];
   
   boardMembers = [
     {
         name : "Dr. B. N Gangadhar",
-        photo: '../../assets/rc-member-4.png',
+        photo: '../../assets/rc-member-4.webp',
         designation : "Chairman",
         department : "National Medical Commission, Government of India",
         role : " Former Director",
@@ -52,7 +52,7 @@ export class AdvisoryBoardMembersComponent {
     },
     {
         name : "Dr. H. S Subramanya",
-        photo: '../../assets/rc-member-1.png',
+        photo: '../../assets/rc-member-1.webp',
         designation : "Dean",
         department : "School of Biosciences Chanakya university Bengaluru",
         role : "Former Director",
@@ -61,7 +61,7 @@ export class AdvisoryBoardMembersComponent {
     },
     {
         name : "Dr. Shivarama Varambally",
-        photo: '../../assets/rc-member-2.png',
+        photo: '../../assets/rc-member-2.webp',
         designation : "Professor of Psychiatry ",
         department : "National Institute of Mental Health and Neurosciences, Bengaluru",
         role : "",
@@ -70,7 +70,7 @@ export class AdvisoryBoardMembersComponent {
     },
     {
         name : "Dr. Kishore Kumar Ramakrishna",
-        photo: '../../assets/rc-member-9.png',
+        photo: '../../assets/rc-member-9.webp',
         designation : "Professor and Head",
         department : "Department of Integrative Medicine",
         role : "",
@@ -79,7 +79,7 @@ export class AdvisoryBoardMembersComponent {
     },
     {
         name : "Dr. Girish Tillu",
-        photo: '../../assets/rc-member-10.png',
+        photo: '../../assets/rc-member-10.webp',
         designation : "Assistant Professor",
         department : "Department of Health Sciences, Savitribai Phule Pune University ",
         role : "Principal Investigator",
@@ -88,7 +88,7 @@ export class AdvisoryBoardMembersComponent {
     },  
     {
         name : "Dr. B Ravishankar",
-        photo: '../../assets/rc-member-6.png',
+        photo: '../../assets/rc-member-6.webp',
         designation : "Former Head",
         department : "Pharmacology Laboratory, IPGT & RA, Gujarat",
         role : "Former Director",
@@ -97,7 +97,7 @@ export class AdvisoryBoardMembersComponent {
     },
     {
         name : "Dr. Vaibhavi Joshipura",
-        photo: '../../assets/rc-member-7.png',
+        photo: '../../assets/rc-member-7.webp',
         designation : "Dental surgeon & Periodontist",
         department : "",
         role : "",
@@ -106,7 +106,7 @@ export class AdvisoryBoardMembersComponent {
     },
     {
         name : "Dr. S. N Omkar",
-        photo: '../../assets/rc-member-8.png',
+        photo: '../../assets/rc-member-8.webp',
         designation : "Chief Research Scientist",
         department : "Department of Aerospace Engineering Indian Institute of Science",
         role : "",
@@ -124,7 +124,7 @@ export class AdvisoryBoardMembersComponent {
     },
     {
         name : "Dr. S. R Narahari",
-        photo: '../../assets/rc-member-3.png',
+        photo: '../../assets/rc-member-3.webp',
         designation : "Director",
         department : "Institute of Applied Dermatology, Kasaragod",
         role : "",
@@ -133,7 +133,7 @@ export class AdvisoryBoardMembersComponent {
     },
     {
         name : "Dr. Ashwini Godbole",
-        photo: '../../assets/rc-member-11.png',
+        photo: '../../assets/rc-member-11.webp',
         designation : "Associate Professor",
         department : "Centre for Ayurveda Biology and Holistic Nutrition, Transdisciplinary University, Bengaluru ",
         role : "",

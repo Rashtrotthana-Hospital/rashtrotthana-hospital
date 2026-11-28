@@ -28,9 +28,15 @@ export class HealthCheckComponent {
 
   constructor(private route: ActivatedRoute, private title: Title, private meta: Meta) { }
 
+  // same function reference for add/removeEventListener
+  private resizeHandler = () => this.checkScreenSize();
+
   ngOnInit() {
-    this.checkScreenSize();
-    window.addEventListener('resize', () => this.checkScreenSize());
+    // screen size and resize handling need the browser (not available in SSR)
+    if (typeof window !== 'undefined') {
+      this.checkScreenSize();
+      window.addEventListener('resize', this.resizeHandler);
+    }
 
     this.route.params.subscribe(params => {
       const slug = params['slug'];
@@ -53,7 +59,9 @@ export class HealthCheckComponent {
     if (this.interval) {
       clearInterval(this.interval);
     }
-    window.removeEventListener('resize', () => this.checkScreenSize());
+    if (typeof window !== 'undefined') {
+      window.removeEventListener('resize', this.resizeHandler);
+    }
   }
 
   checkScreenSize() {
@@ -89,7 +97,7 @@ export class HealthCheckComponent {
   getTransform(): string {
     if (this.isMobile) {
       // Mobile: full width cards with gap
-      const containerWidth = window.innerWidth - 100; // Account for buttons and padding
+      const containerWidth = (typeof window !== 'undefined' ? window.innerWidth : 1280) - 100; // Account for buttons and padding
       return `translateX(-${this.currentIndex * (containerWidth + 20)}px)`;
     } else {
       // Desktop: 280px cards + 25px gap
@@ -305,7 +313,7 @@ export class HealthCheckComponent {
 
       ctaTitle: "Ready to take charge of your diabetes?",
       catpara: `Book your Annual Master Diabetes Care package and start your journey towards better sugar control and a healthier life.`,
-      detailsImg: "assets/health-package/3d-human-body-parts-background 1.png",
+      detailsImg: "assets/health-package/3d-human-body-parts-background 1.webp",
 
 
 

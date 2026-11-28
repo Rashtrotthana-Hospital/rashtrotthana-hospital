@@ -89,7 +89,8 @@ import { NotFoundComponent } from './not-found/not-found.component';
 import { NewResearchPageComponent } from './new-research-page/new-research-page.component';
 import { SwasthyaBharatiPageComponent } from './swasthya-bharati-page/swasthya-bharati-page.component';
 
-const routes: Routes = [
+// exported so the SSR server (server.ts) can tell known pages from 404s
+export const routes: Routes = [
   { path: '', component: HomeComponent },
   { path: 'about-us', component: AboutUsComponent },
   { path: "career", component: CareerComponent },

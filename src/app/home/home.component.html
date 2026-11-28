@@ -1,5 +1,5 @@
 <div>
-    <video class="video" controls autoplay muted poster="../../assets/video-thumbnail.png">
+    <video class="video" controls autoplay muted poster="../../assets/video-thumbnail.webp">
         <source src="../../assets/Rastrotthana_Hospital.mp4" type="video/mp4">
     </video>
 </div>
@@ -77,8 +77,8 @@
     </h1>
     <div class="service-container">
         <div class="bg-service" (click)="emergency()">
-            <img class="primary" src="../../assets/emergency.png" alt="best multispeciality hospital in bangalore">
-            <img class="secondary" src="../../assets/Emergency-1.png" alt="best multispeciality hospital in bangalore">
+            <img class="primary" src="../../assets/emergency.webp" alt="best multispeciality hospital in bangalore">
+            <img class="secondary" src="../../assets/Emergency-1.webp" alt="best multispeciality hospital in bangalore">
         </div>
         <div class="bg-service" (click)="lab()">
             <img class="primary" src="../../assets/laboratory.png" alt="best multispeciality hospital in bangalore">
@@ -93,8 +93,8 @@
             <img class="secondary" src="../../assets/Pharmacy-1.png" alt="best multispeciality hospital in bangalore">
         </div>
         <div class="bg-service" (click)="dialysis()">
-            <img class="primary third" src="../../assets/Dialysis.png" alt="best multispeciality hospital in bangalore">
-            <img class="secondary third" src="../../assets/Dialysis-1.png"
+            <img class="primary third" src="../../assets/Dialysis.webp" alt="best multispeciality hospital in bangalore">
+            <img class="secondary third" src="../../assets/Dialysis-1.webp"
                 alt="best multispeciality hospital in bangalore">
         </div>
     </div>
@@ -177,7 +177,7 @@
         </div>
     </div>
     <div class="about-image-container">
-        <img class="about-image" src="../../assets/best_multispeciality_hospital_in_bangalore.png"
+        <img class="about-image" src="../../assets/best_multispeciality_hospital_in_bangalore.webp"
             alt="best multispeciality hospital in bangalore">
         <div class="about-image-content">
             <img src="../../assets/curly-arrow.png" alt="best multispeciality hospital in bangalore">
@@ -193,8 +193,56 @@
         </div>
     </div>
 </div>
-<!-- COO section -->
+<!-- Leadership section -->
 <div class="home-coo">
+    <!-- Medical Director -->
+    <div class="home-coo-inner">
+        <div class="home-coo-img-wrap">
+            <img class="home-coo-img" src="../../assets/md_option_study.jpg"
+                alt="Col. (Dr.) Anand Shankar K (Retd.), Medical Director, Rashtrotthana Hospital RR Nagar Bangalore"
+                loading="lazy">
+        </div>
+        <div class="home-coo-content">
+            <div class="home-coo-tag">Leadership</div>
+            <h2 class="home-coo-name home-coo-name-long">Col. (Dr.) Anand Shankar K (Retd.)</h2>
+            <p class="home-coo-role">MBBS, MD, EDIC &nbsp;|&nbsp; Medical Director</p>
+            <p class="home-coo-pillars">Anaesthesiology. Critical Care. Patient Safety.</p>
+            <p class="home-coo-text">Col. (Dr.) Anand Shankar K is an anaesthesiologist and the Medical Director of
+                Jayadev Memorial Rashtrotthana Hospital &amp; Research Centre (JMRH), Bengaluru. He served for 27 years
+                in the Indian Army Medical Corps, retiring with the rank of Colonel, and has practised anaesthesia and
+                critical care across demanding clinical and field settings. As Medical Director, he is committed to
+                upholding the highest standards of clinical quality, patient safety and compassionate care.</p>
+            <div class="home-coo-btn">
+                <app-read-more-btn [text]="'Read More'"
+                    (click)="navigateToLeader('medical-director')"></app-read-more-btn>
+            </div>
+        </div>
+    </div>
+
+    <!-- Medical Administrator -->
+    <div class="home-coo-inner home-leader-reverse">
+        <div class="home-coo-img-wrap">
+            <img class="home-coo-img" src="../../assets/ma_dr_shyla.jpg"
+                alt="Dr. H. N. Shyla, Medical Administrator, Rashtrotthana Hospital RR Nagar Bangalore"
+                loading="lazy">
+        </div>
+        <div class="home-coo-content">
+            <div class="home-coo-tag">Leadership</div>
+            <h2 class="home-coo-name">Dr. H. N. Shyla</h2>
+            <p class="home-coo-role">BDS, MDS &nbsp;|&nbsp; Medical Administrator</p>
+            <p class="home-coo-pillars">Clinical Expertise. Healthcare Administration. Community Welfare.</p>
+            <p class="home-coo-text">Dr. H. N. Shyla, BDS, MDS, serves as Medical Administrator at Jayadev Memorial
+                Rashtrotthana Hospital &amp; Research Centre, Bengaluru. An alumna of Government Dental College,
+                Bengaluru, she brings over 28 years of professional experience, including more than 15 years in
+                teaching, with expertise in oral and maxillofacial surgery, trauma management, and dental implants.</p>
+            <div class="home-coo-btn">
+                <app-read-more-btn [text]="'Read More'"
+                    (click)="navigateToLeader('medical-administrator')"></app-read-more-btn>
+            </div>
+        </div>
+    </div>
+
+    <!-- COO -->
     <div class="home-coo-inner">
         <div class="home-coo-img-wrap">
             <img class="home-coo-img" src="../../assets/coo_option_podium.jpg"
@@ -225,7 +273,7 @@
             <img [src]="'../../assets/'+ box.icon" alt="best multispeciality hospital in bangalore">
         </div>
         <div class="count-text">
-            <div class="number">{{box.number}}<span *ngIf="box.showPlus">+</span></div>
+            <div class="number">{{box.indianFormat ? box.number.toLocaleString('en-IN') : box.number}}<span *ngIf="box.showPlus">+</span></div>
             <div class="statement">{{box.statement}}</div>
         </div>
     </div>
@@ -380,7 +428,7 @@
                     </div>
                 </div>
                 <div class="left-image">
-                    <img src="/assets/care-bg1.png" alt="">
+                    <img src="/assets/care-bg1.webp" alt="">
                 </div>
             </div>
 
@@ -539,13 +587,13 @@
                 <img class="four-image" src="../../assets/four.png" alt="best multispeciality hospital in bangalore">
             </div>
             <div class="hospital">
-                <img src="../../assets/best_multispeciality_hospital_in_rrnagar.png"
+                <img src="../../assets/best_multispeciality_hospital_in_rrnagar.webp"
                     alt="best multispeciality hospital in rrnagar">
-                <img src="../../assets/affordable_multispeciality_hospital_in_rrnagar.png"
+                <img src="../../assets/affordable_multispeciality_hospital_in_rrnagar.webp"
                     alt="affordable multispeciality hospital in  rrnagar">
-                <img src="../../assets/top_multispeciality_hospital_in_rrnagar.png"
+                <img src="../../assets/top_multispeciality_hospital_in_rrnagar.webp"
                     alt="top multispeciality hospital in rrnagar">
-                <img src="../../assets/best_multispeciality_hospital_in_rrnagar.png"
+                <img src="../../assets/best_multispeciality_hospital_in_rrnagar.webp"
                     alt="best multispeciality hospital in rrnagar">
             </div>
         </div>

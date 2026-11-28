@@ -26,9 +26,9 @@ export class InPatientComponent {
 
     this.metaService.updateTag({ name: 'keywords', content: 'in-patient care, hospital stay, best hospital Bangalore, patient rooms' });
 
-    this.sanitizedContent = this.sanitizer.bypassSecurityTrustHtml(this.facilities[0].subFacilities[0].subContent);
-    this.sanitizedContent1 = this.sanitizer.bypassSecurityTrustHtml(this.facilities[0].subFacilities[1].subContent);
-    this.sanitizedContent2 = this.sanitizer.bypassSecurityTrustHtml(this.facilities[0].subFacilities[2].subContent);
+    this.sanitizedContent = this.sanitizer.bypassSecurityTrustHtml(this.facilities[0]?.subFacilities?.[0]?.subContent ?? '');
+    this.sanitizedContent1 = this.sanitizer.bypassSecurityTrustHtml(this.facilities[0]?.subFacilities?.[1]?.subContent ?? '');
+    this.sanitizedContent2 = this.sanitizer.bypassSecurityTrustHtml(this.facilities[0]?.subFacilities?.[2]?.subContent ?? '');
   }
 
   chooseCards = [
@@ -61,12 +61,12 @@ export class InPatientComponent {
 
 
   images = [
-    '/assets/facility/in-patinet-img-1.png',
-    '/assets/facility/in-patinet-img-2.png',
-    '/assets/facility/in-patinet-img-3.png',
-    '/assets/facility/in-patinet-img-4.png',
-    '/assets/facility/in-patinet-img-5.png',
-    '/assets/facility/in-patinet-img-6.png'
+    '/assets/facility/in-patinet-img-1.webp',
+    '/assets/facility/in-patinet-img-2.webp',
+    '/assets/facility/in-patinet-img-3.webp',
+    '/assets/facility/in-patinet-img-4.webp',
+    '/assets/facility/in-patinet-img-5.webp',
+    '/assets/facility/in-patinet-img-6.webp'
   ];
 
   @ViewChild('track', { static: true }) track!: ElementRef;
@@ -90,7 +90,7 @@ export class InPatientComponent {
   }
 
   visibleCards() {
-    const containerWidth = window.innerWidth;
+    const containerWidth = typeof window !== 'undefined' ? window.innerWidth : 1280;
     return Math.floor(containerWidth / (this.cardWidth + this.gap));
   }
 

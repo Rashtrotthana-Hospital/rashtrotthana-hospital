@@ -35,6 +35,14 @@ export class NaturopathyComponent {
       designation : "LIFESTYLE",
       experience : "6+",
       alt : 'Dr. Shamantha S | Lifestyle Specialist in Bangalore | Rashtrotthana Hospital'
+    },
+    {
+      image : '/assets/dr-aditi-giridharan.webp',
+      name : "Dr. Aditi Giridharan",
+      section : "BNYS, MD (Clinical Naturopathy)",
+      designation : "NATUROPATHY",
+      experience : "",
+      alt : 'Dr. Aditi Giridharan | Naturopathy Doctor in Bangalore | Rashtrotthana Hospital'
     }
   ]
 }

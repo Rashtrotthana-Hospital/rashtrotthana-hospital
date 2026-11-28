@@ -864,7 +864,11 @@ export class SwasthyaBharatiPageComponent
   }
 
   ngAfterViewInit(): void {
-    if (typeof window === 'undefined') return;
+    if (typeof window === 'undefined') {
+      // server rendering (SSR): no count-up, put the real figures in the HTML
+      this.statValues.set(this.stats.map((s) => s.value));
+      return;
+    }
 
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduce) {

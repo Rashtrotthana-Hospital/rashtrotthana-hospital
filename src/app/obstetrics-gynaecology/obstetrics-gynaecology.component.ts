@@ -37,7 +37,7 @@ export class ObstetricsGynaecologyComponent {
     {
       doctor_name: "Dr. Neelam",
       experience: "12+",
-      doctor_image: "../../assets/Dr-Neelam-Saraswat.png",
+      doctor_image: "../../assets/Dr-Neelam-Saraswat.webp",
       docalt: "Dr. Neelam Saraswat | Best Gynaecology Consultant in Bangalore | Rashtrotthana Hospital"
     },
     {
@@ -52,7 +52,7 @@ export class ObstetricsGynaecologyComponent {
     {
       doctor_name: "Dr. Nirupama Annadanam",
       experience: "5+",
-      doctor_image: "/assets/dr-nirupama-annadanam.png",
+      doctor_image: "/assets/dr-nirupama-annadanam.webp",
       docalt: "Dr. Nirupama Annadanam | Best OBG in Bangalore | Rashtrotthana Hospital"
     },
     {
@@ -60,6 +60,12 @@ export class ObstetricsGynaecologyComponent {
       experience: "4+",
       doctor_image: "/assets/Dr-Reshma-L.png",
       docalt: "Dr. Ashwitha Gundmi | Best Obstetrics & Gynaecologist in Bangalore | Rashtrotthana Hospital"
+    },
+    {
+      doctor_name: "Dr. Nagashri N V",
+      experience: "4+",
+      doctor_image: "/assets/dr-nagashri-n-v.webp",
+      docalt: "Dr. Nagashri N V | Obstetrics & Gynaecologist in Bangalore | Rashtrotthana Hospital"
     },
   ]
 

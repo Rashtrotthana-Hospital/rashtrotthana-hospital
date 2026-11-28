@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
-import { BrowserModule } from '@angular/platform-browser';
+import { BrowserModule, provideClientHydration } from '@angular/platform-browser';
 import { ReactiveFormsModule } from '@angular/forms';
 
 import { CalendarModule } from 'primeng/calendar';
@@ -314,6 +314,10 @@ import { NewResearchPageComponent } from './new-research-page/new-research-page.
     MessageService,
     ContactFormService,
     provideAnimationsAsync(),
+    // Hydration is off on purpose: many components change the DOM directly, which
+    // makes hydration fail. Server-rendered pages are simply re-rendered by the
+    // browser. Turn it on only after the SSR pages have been checked for it.
+    // provideClientHydration(),
   ],
   bootstrap: [AppComponent]
 })

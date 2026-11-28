@@ -75,7 +75,7 @@ export class DialysisComponent {
   }
 
   visibleCards() {
-    const containerWidth = window.innerWidth;
+    const containerWidth = typeof window !== 'undefined' ? window.innerWidth : 1280;
     return Math.floor(containerWidth / (this.cardWidth + this.gap));
   }
 

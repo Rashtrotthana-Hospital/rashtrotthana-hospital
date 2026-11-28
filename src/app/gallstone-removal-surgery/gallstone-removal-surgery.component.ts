@@ -82,7 +82,7 @@ export class GallstoneRemovalSurgeryComponent {
   whyCards: WhyCard[] = [
     {
       num: '01',
-      icon: 'assets/sheild-icon-1.png',
+      icon: 'assets/sheild-icon-1.webp',
       iconAlt: 'Advanced Laparoscopic Surgery',
       title: 'Expert Laparoscopic Surgeons & Advanced OT Facilities',
       sub: 'Minimally invasive laparoscopic expertise backed by advanced OT technology - safe, precise and  patient-centred gallstone care.',
@@ -95,7 +95,7 @@ export class GallstoneRemovalSurgeryComponent {
     },
     {
       num: '02',
-      icon: 'assets/insurance-icon-1.png',
+      icon: 'assets/insurance-icon-1.webp',
       iconAlt: 'Cashless Insurance Support',
       title: 'Cashless Insurance & Transparent Billing',
       sub: 'We make gallstone surgery in Bangalore affordable and stress-free with seamless insurance coordination and honest pricing.',
@@ -108,7 +108,7 @@ export class GallstoneRemovalSurgeryComponent {
     },
     {
       num: '03',
-      icon: 'assets/location-icon-1.png',
+      icon: 'assets/location-icon-1.webp',
       iconAlt: 'Convenient Location Bangalore',
       title: 'Convenient Location & Complete Post-Op Care',
       sub: 'Located in Rajarajeshwari Nagar, Bangalore - easily accessible, with in-house support for smooth post-surgery recovery.',
@@ -192,7 +192,7 @@ export class GallstoneRemovalSurgeryComponent {
   }
  
   ngOnDestroy(): void {
-    document.body.classList.remove('modal-body-lock');
+    if (typeof document !== 'undefined') document.body.classList.remove('modal-body-lock');
   }
  
   // ── FAQ data ─────────────────────────────────────────────

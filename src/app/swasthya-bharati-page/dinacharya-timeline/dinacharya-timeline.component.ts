@@ -397,6 +397,8 @@ export class DinacharyaTimelineComponent implements OnInit, AfterViewInit, OnDes
 
   ngOnInit()        { this.bgA.set(SKY[0]); this.bgB.set(SKY[0]); this.bgFade.set(1); }
   ngAfterViewInit() {
+    // animation + canvas are browser only (no requestAnimationFrame/canvas in SSR)
+    if (typeof window === 'undefined') return;
     this.zone.runOutsideAngular(() => {
       this.tick(performance.now());
       this.initFxCanvas();
@@ -405,7 +407,7 @@ export class DinacharyaTimelineComponent implements OnInit, AfterViewInit, OnDes
   ngOnDestroy() {
     if (this.rafId) cancelAnimationFrame(this.rafId);
     if (this.fxRafId) cancelAnimationFrame(this.fxRafId);
-    window.removeEventListener('resize', this.fxResizeHandler);
+    if (typeof window !== 'undefined') window.removeEventListener('resize', this.fxResizeHandler);
     clearTimeout(this.resumeTO);
     this.fadeId++;
   }

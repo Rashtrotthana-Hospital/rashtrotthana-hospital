@@ -18,8 +18,8 @@ export class PulmonologyComponent {
     this.titleService.setTitle("Best Pulmonology Hospital in bangalore India ");
     this.metaService.updateTag({ name: 'description', content: 'Rashtrotthana Hospital is the best pulmonology hospital in India with experienced pulmonologists providing lungs care and respiratory related problems.' });
     this.metaService.updateTag({ name: 'keywords', content: 'pulmonology hospital near me,pulmonology, pulmonologist, breathing problems, breathing difficulty, respiratory problems, bronchial asthma, bronchial atresia, bronchiectasis, bronchiolitis, lungs, breathe, Asthma Specialist Near Me ,Lung Function Test (PFT) ,Chronic Cough Treatment ,Wheezing Problem Specialist ,Best hospital for wheezing problem ,Treatment for Lung Infection ,Tuberculosis (TB) Treatment ,Breathing Problem Doctor in RR Nagar Bangalore ,Lung cancer treatment  ,Flu Specialist Doctor ,Pulmonologist near me ,Treatment for Lung Damage Problem ,Treatment for breathing difficulty ,Wheezing and Breathlessness Treatment ,Chest Congestion Problem ,Dust allergy cough ,COPD Cough Treatment ,COPD' });
-    this.sanitizedContent = this.sanitizer.bypassSecurityTrustHtml(this.specialities[0].content);
-    this.sanitizedContent1 = this.sanitizer.bypassSecurityTrustHtml(this.specialities[0].content_1);
+    this.sanitizedContent = this.sanitizer.bypassSecurityTrustHtml(this.specialities[0]?.content ?? '');
+    this.sanitizedContent1 = this.sanitizer.bypassSecurityTrustHtml(this.specialities[0]?.content_1 ?? '');
   }
 
   doctors = [

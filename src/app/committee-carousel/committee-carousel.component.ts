@@ -19,7 +19,7 @@ export class CommitteeCarouselComponent {
       role_2 : "Chair Person" 
     },
     {
-      image : "../../assets/member_2.png",
+      image : "../../assets/member_2.webp",
       name : "Dr. Swarnarekha Bhat",
       qualification : "MBBS (MD PAEDIATRICS)",
       designation : "Chairperson,",
@@ -30,7 +30,7 @@ export class CommitteeCarouselComponent {
       role_2 : "Member Secretary" 
     },
     {
-      image : "../../assets/member_3.png",
+      image : "../../assets/member_3.webp",
       name : "Dr. T. N Sathyaprabha",
       qualification : "MBBS MD PhD",
       designation : "Professor,",
@@ -41,7 +41,7 @@ export class CommitteeCarouselComponent {
       role_2 : "Member Secretary"
     },
     {
-      image : "../../assets/member_4.png",
+      image : "../../assets/member_4.webp",
       name : "Dr. Bhagya Venkanna Rao",
       qualification : "PhD",
       designation : "Associate Professor,",
@@ -52,7 +52,7 @@ export class CommitteeCarouselComponent {
       role_2 : "Basic Medical Scientist "
     },
     {
-      image : "../../assets/member_5.png",
+      image : "../../assets/member_5.webp",
       name : "Dr. Neetina Kumar Patil",
       qualification : "BAMS, PhD",
       designation : "Associate Professor,",
@@ -63,7 +63,7 @@ export class CommitteeCarouselComponent {
       role_2 : "Clinician"
     },
     {
-      image : "../../assets/member_7.png",
+      image : "../../assets/member_7.webp",
       name : "Dr. Suchithra S Patil",
       qualification : "BAMS MD PhD",
       designation : "Assistant Professor, ",
@@ -74,7 +74,7 @@ export class CommitteeCarouselComponent {
       role_2 : "Clinician"
     },
     {
-      image : "../../assets/member_8.png",
+      image : "../../assets/member_8.webp",
       name : "Mr. Jagdisha Sharma",
       qualification : "",
       designation : "",
@@ -85,7 +85,7 @@ export class CommitteeCarouselComponent {
       role_2 : "Social Scientist"
     },
     {
-      image : "../../assets/member_9.png",
+      image : "../../assets/member_9.webp",
       name : "Mr. Subrahmanya Bharati Konale",
       qualification : "",
       designation : "",
@@ -96,7 +96,7 @@ export class CommitteeCarouselComponent {
       role_2 : "Social Scientist"
     },
     {
-      image : "../../assets/member_11.png",
+      image : "../../assets/member_11.webp",
       name : "Adv. Vishwajith K",
       qualification : "",
       designation : "",
@@ -107,7 +107,7 @@ export class CommitteeCarouselComponent {
       role_2 : "Legal Expert"
     },
     {
-      image : "../../assets/member_10.png",
+      image : "../../assets/member_10.webp",
       name : "Mr. Durganna D",
       designation : "",
       address : "Rt. Teacher",
@@ -117,7 +117,7 @@ export class CommitteeCarouselComponent {
       role_2 : "Lay Person"
     },
     {
-      image : "../../assets/member_12.png",
+      image : "../../assets/member_12.webp",
       name : "Dr. Shubha Madhusudhan",
       qualification : "",
       designation : "Director, ",
@@ -128,7 +128,7 @@ export class CommitteeCarouselComponent {
       role_2 : "Member"
     },
     {
-      image : "../../assets/member_13.png",
+      image : "../../assets/member_13.webp",
       name : "Dr. Vinodkumar T. G Nair",
       qualification : "BAMS",
       designation : "Senior Scientist ",
@@ -171,9 +171,17 @@ export class CommitteeCarouselComponent {
     this.currentIndex = (this.currentIndex - 1 + this.members.length) % this.members.length;
   }
 
+  private rotateTimer?: ReturnType<typeof setInterval>;
+
   autoRotate(): void {
-    setInterval(() => {
+    // browser only: a never-ending interval would stop server rendering (SSR) from finishing
+    if (typeof window === 'undefined') return;
+    this.rotateTimer = setInterval(() => {
       this.next();
     }, 3000);
+  }
+
+  ngOnDestroy(): void {
+    clearInterval(this.rotateTimer);
   }
 }

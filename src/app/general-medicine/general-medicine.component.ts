@@ -46,6 +46,12 @@ export class GeneralMedicineComponent {
       alttext : 'Dr. Harshith K. S | Best General Physicians in RR Nagar Bangalore | Rashtrotthana Hospital',
       image : '../../assets/Dr-Harshith-K-S.png'
     },
+    {
+      name : 'Dr. Harshavardhana V Naik',
+      experience : '13+',
+      alttext : 'Dr. Harshavardhana V Naik | Family Physician in RR Nagar Bangalore | Rashtrotthana Hospital',
+      image : '/assets/dr-harshavardhana-v-naik.webp'
+    },
   ]
 
   formDoctors : any = ["Dr. H. M. Krishnamurthy", "Dr. C Rajendran", "Dr. Shruti Suresh", "Dr. Harshith K. S"]

@@ -31,8 +31,8 @@ export class EndoscopyComponent implements OnInit {
     {
       main_heading: 'Endoscopy',
       heading: 'Endoscopy',
-      image_1: 'rashtrotthana-hospital-endoscopy-services.png',
-      image_2: 'best-Endoscopy-lab-in-bangalore-rashtrotthana-Hospital.png',
+      image_1: 'rashtrotthana-hospital-endoscopy-services.webp',
+      image_2: 'best-Endoscopy-lab-in-bangalore-rashtrotthana-Hospital.webp',
 
       subFacilities: [
         {
@@ -48,7 +48,7 @@ export class EndoscopyComponent implements OnInit {
           subContent: 'At Rashtrotthana Hospital, we understand that undergoing an endoscopic procedure can be a source of anxiety for many patients. That is why our team is committed to providing compassionate care and support throughout your experience. From pre-procedure preparation to post-procedure follow-up, we prioritize your comfort and well-being every step of the way. Our goal is to ensure that you feel informed, empowered and confident in your care decisions, allowing you to focus on your health with peace of mind.'
         }
       ],
-      bg_image: 'rashtrotthana-hospital-advanced-endoscopy-services.png',
+      bg_image: 'rashtrotthana-hospital-advanced-endoscopy-services.webp',
       alt1: 'Rashtrotthana Hospital Endoscopy Services',
       alt2: 'Best Endoscopy Lab in Bangalore - Rashtrotthana Hospital',
       alt3: 'Rashtrotthana Hospital Advanced Endoscopy Services',
@@ -127,7 +127,7 @@ export class EndoscopyComponent implements OnInit {
   }
 
   visibleCards() {
-    const containerWidth = window.innerWidth;
+    const containerWidth = typeof window !== 'undefined' ? window.innerWidth : 1280;
     return Math.floor(containerWidth / (this.cardWidth + this.gap));
   }
 

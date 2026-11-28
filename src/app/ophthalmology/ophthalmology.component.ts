@@ -18,8 +18,8 @@ export class OphthalmologyComponent {
     this.titleService.setTitle("Best Ophthalmology Hospital in Bangalore | Rashtrotthana Hospital");
     this.metaService.updateTag({ name: 'description', content: 'Rashtrotrhana Hospital is the Best Ophthalmology Hospital in Bangalore, India with renowned top ophthalmologist offer eye care services.' });
     this.metaService.updateTag({ name: 'keywords', content: 'ophthalmology hospital near me, eye care, cataracts, glaucoma, diabetic retinopathy, macular degeneration, ophthalmologist, optometrists, eye care services, vision care, eye disease, vision health' });
-    this.sanitizedContent = this.sanitizer.bypassSecurityTrustHtml(this.specialities[0].content);
-    this.sanitizedContent1 = this.sanitizer.bypassSecurityTrustHtml(this.specialities[0].content_1);
+    this.sanitizedContent = this.sanitizer.bypassSecurityTrustHtml(this.specialities[0]?.content ?? '');
+    this.sanitizedContent1 = this.sanitizer.bypassSecurityTrustHtml(this.specialities[0]?.content_1 ?? '');
   }
 
   doctors = [
@@ -29,12 +29,13 @@ export class OphthalmologyComponent {
       experience: "16+",
       docalt: 'Dr. Sowmya S. Bhat | Best Ophthalmologist in Bangalore | Rashtrotthana Hospital'
     },
-    {
-      doctor_image: '../../assets/dr-dona-susan-john-dr-page.png',
-      doctor_name: 'Dr. Dona Susan John ',
-      experience: "21+",
-      docalt: 'Dr. Dona Susan John | Best Ophthalmology doctor in Bangalore | Rashtrotthana Hospital'
-    },
+    // HIDDEN FROM WEBSITE - uncomment to restore
+    // {
+    //   doctor_image: '../../assets/dr-dona-susan-john-dr-page.png',
+    //   doctor_name: 'Dr. Dona Susan John ',
+    //   experience: "21+",
+    //   docalt: 'Dr. Dona Susan John | Best Ophthalmology doctor in Bangalore | Rashtrotthana Hospital'
+    // },
     {
       doctor_image: '../../assets/new-doctor-imgs/dr-sushma-doc-page.png',
       doctor_name: 'Dr. Sushma A ',

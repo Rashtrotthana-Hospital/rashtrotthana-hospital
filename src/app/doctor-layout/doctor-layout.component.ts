@@ -368,7 +368,7 @@ export class DoctorLayoutComponent {
 
     {
       name: 'Dr. Nikhil Hegde',
-      image: 'assets/new-doctor-imgs/JMRH-Dr-nikhil-hegde-img.png',
+      image: 'assets/new-doctor-imgs/JMRH-Dr-nikhil-hegde-img.webp',
       desgination: 'ORTHOPEDICS',
       about: 'Specialised training in sports medicine, Arthroplasty and trauma',
       speciality: 'ORTHOPEDICS',
@@ -381,7 +381,7 @@ export class DoctorLayoutComponent {
     },
     {
       name: 'Dr. Neelam Saraswat',
-      image: 'assets/Dr-Neelam-Saraswat.png',
+      image: 'assets/Dr-Neelam-Saraswat.webp',
       desgination: 'OBSTETRICS & GYNECOLOGY',
       about: 'A skilled obstetrician and gynaecologist.MBBS from KMC, Mangalore and DNB from railway hospital kolkata. She  cleared MRCOG (london) and also worked in NHS  (U.K) briefly..she believes that all women should be cared with highest quality of medical care and should be supported all through out their journey...a keen yoga practitioner herself she would also like to explore field of yoga to help women especially pregnant women. She believes training future generation with evidence based protocols and practices is going to have significant impact in coming years.',
       speciality: 'OBSTETRICS & GYNECOLOGY',
@@ -535,31 +535,32 @@ export class DoctorLayoutComponent {
       alt: 'Dr. Sunil Kumar C | Best  ENT, Head and Neck Surgeon in Bangalore | Rashtrotthana Hospital | Rajarajeshwari Nagar Bangalore'
 
     },
-    {
-      name: "Dr. Man Mohan U. S",
-      image: "assets/Dr-Man-Mohan-U-S.png",
-      desgination: "Gastroenterologist",
-      about: "Dr. Man Mohan U.S. is a highly qualified gastroenterologist with extensive experience in managing complex gastrointestinal and hepatology conditions. Currently serving as an Assistant Professor at the Institute of Gastroenterology and Organ Transplant (IGOT), he has a keen interest in clinical research, with multiple publications and presentations at prestigious national and international conferences. He specializes in advanced diagnostic and therapeutic procedures, focusing on patient-centered care and innovative treatments in medical gastroenterology.",
-      speciality: "GASTRO SCIENCES",
-      areasOfExpertise: [
-        "Acid Reflux / GERD, Gastritis & Peptic Ulcer Disease",
-        "Celiac Disease, Ulcerative Colitis & Crohn's Disease",
-        "Inflammatory Bowel Disorders (IBD), Irritable Bowel Syndrome (IBS)",
-        "Chronic Constipation, Diarrhea",
-        "Colitis & Colon Polyps, Chronic Polyps / Cancer",
-        "Bleeding Per Rectum, GI-Related Malignancy",
-        "Fatty Liver Disease, Alcoholic Liver Disease",
-        "Cirrhosis & Liver Fibrosis, Liver-Related Issues",
-        "Pancreatitis, Gallstones & Biliary Disorders",
-        "Abdominal Pain, Bloating & Nausea, Hepatitis & Liver Disorders"
-      ],
-
-      expertise: "Years of Experience: 10+",
-      qualification: "MBBS, MD in General Medicine, Dr.N.B in Medical Gastroenterology",
-      time: "",
-      date: "Monday, Wednesday and Saturday",
-      alt: "Dr. Man Mohan U. S | Best Gastroenterologist in Bangalore | Rashtrotthana Hospital | Rajarajeshwari Nagar Bangalore"
-    },
+    // HIDDEN FROM WEBSITE - uncomment to restore
+    // {
+    //   name: "Dr. Man Mohan U. S",
+    //   image: "assets/Dr-Man-Mohan-U-S.png",
+    //   desgination: "Gastroenterologist",
+    //   about: "Dr. Man Mohan U.S. is a highly qualified gastroenterologist with extensive experience in managing complex gastrointestinal and hepatology conditions. Currently serving as an Assistant Professor at the Institute of Gastroenterology and Organ Transplant (IGOT), he has a keen interest in clinical research, with multiple publications and presentations at prestigious national and international conferences. He specializes in advanced diagnostic and therapeutic procedures, focusing on patient-centered care and innovative treatments in medical gastroenterology.",
+    //   speciality: "GASTRO SCIENCES",
+    //   areasOfExpertise: [
+    //     "Acid Reflux / GERD, Gastritis & Peptic Ulcer Disease",
+    //     "Celiac Disease, Ulcerative Colitis & Crohn's Disease",
+    //     "Inflammatory Bowel Disorders (IBD), Irritable Bowel Syndrome (IBS)",
+    //     "Chronic Constipation, Diarrhea",
+    //     "Colitis & Colon Polyps, Chronic Polyps / Cancer",
+    //     "Bleeding Per Rectum, GI-Related Malignancy",
+    //     "Fatty Liver Disease, Alcoholic Liver Disease",
+    //     "Cirrhosis & Liver Fibrosis, Liver-Related Issues",
+    //     "Pancreatitis, Gallstones & Biliary Disorders",
+    //     "Abdominal Pain, Bloating & Nausea, Hepatitis & Liver Disorders"
+    //   ],
+// 
+    //   expertise: "Years of Experience: 10+",
+    //   qualification: "MBBS, MD in General Medicine, Dr.N.B in Medical Gastroenterology",
+    //   time: "",
+    //   date: "Monday, Wednesday and Saturday",
+    //   alt: "Dr. Man Mohan U. S | Best Gastroenterologist in Bangalore | Rashtrotthana Hospital | Rajarajeshwari Nagar Bangalore"
+    // },
     {
       name: "Dr. Kalyani Dilip Karkare",
       image: "assets/Dr-Kalyani-Dilip-Karkare.png",
@@ -679,21 +680,22 @@ export class DoctorLayoutComponent {
       date: "",
       alt: 'Dr. Sandhya S. Patil | Best ENT Consultant in Bangalore | Rashtrotthana Hospital'
     },
-    {
-      name: "Dr. Dona Susan John",
-      image: "assets/dr-dona-susan-john-dr-page.png",
-      desgination: 'Ophthalmology',
-      speciality: 'OPHTHALMOLOGY',
-      about: "<p>Graduation (MBBS) from Govt Medical College, Thiruvananthapuram. (1996-2002) Post graduation(DNB Ophthal) and medical retina from Chaitanya Eye Hospital and research institute, Thiruvananthapuram. (2003-2006) Worked in Mulamoottil Eye Hospital, Kozhencherry, Kerala for 5 years.(2007-2012 April)</p> <p>Worked in Vasan Eye Care, Bangalore for 6 years. (2012 may-2018 feb) Self employed in Move &Shine orthopaedic wellness and eye clinic, Uttarahalli Bangalore from 2018 till now.</p>",
-      areasOfExpertise: ['Medical Retina'],
-      expertise: "Years of Experience: 21+",
-      qualification: "MBBS, DNB Ophthal, FICO",
-      time: "",
-      date: "",
-      alt: 'Dr. Dona Susan John | Best Ophthalmology doctor in Bangalore | Rashtrotthana Hospital',
-      title: '',
-      description: ''
-    },
+    // HIDDEN FROM WEBSITE - uncomment to restore
+    // {
+    //   name: "Dr. Dona Susan John",
+    //   image: "assets/dr-dona-susan-john-dr-page.png",
+    //   desgination: 'Ophthalmology',
+    //   speciality: 'OPHTHALMOLOGY',
+    //   about: "<p>Graduation (MBBS) from Govt Medical College, Thiruvananthapuram. (1996-2002) Post graduation(DNB Ophthal) and medical retina from Chaitanya Eye Hospital and research institute, Thiruvananthapuram. (2003-2006) Worked in Mulamoottil Eye Hospital, Kozhencherry, Kerala for 5 years.(2007-2012 April)</p> <p>Worked in Vasan Eye Care, Bangalore for 6 years. (2012 may-2018 feb) Self employed in Move &Shine orthopaedic wellness and eye clinic, Uttarahalli Bangalore from 2018 till now.</p>",
+    //   areasOfExpertise: ['Medical Retina'],
+    //   expertise: "Years of Experience: 21+",
+    //   qualification: "MBBS, DNB Ophthal, FICO",
+    //   time: "",
+    //   date: "",
+    //   alt: 'Dr. Dona Susan John | Best Ophthalmology doctor in Bangalore | Rashtrotthana Hospital',
+    //   title: '',
+    //   description: ''
+    // },
     {
       name: "Dr. Nithin J",
       image: "assets/dr-nithin-j-dr-page.png",
@@ -852,7 +854,7 @@ export class DoctorLayoutComponent {
     },
     {
       name: "Dr. Srinivas Siddeshwar",
-      image: "assets/new-doctor-imgs/JMRH-Dr-shrinivas-emergency.png",
+      image: "assets/new-doctor-imgs/JMRH-Dr-shrinivas-emergency.webp",
       department: 'Emergency Medicine',
       speciality: 'EMERGENCY MEDICINE',
       desgination: 'Emergency Medicine',
@@ -935,7 +937,7 @@ export class DoctorLayoutComponent {
 
     {
       name: "Dr. Nirupama Annadanam",
-      image: "/assets/dr-nirupama-annadanam.png",
+      image: "/assets/dr-nirupama-annadanam.webp",
       department: 'OBSTETRICS & GYNECOLOGY',
       desgination: 'OBSTETRICS & GYNECOLOGY',
       speciality: 'OBSTETRICS & GYNECOLOGY',
@@ -966,8 +968,120 @@ export class DoctorLayoutComponent {
       description: ''
     },
     {
+      name: "Dr. Nagashri N V",
+      image: "/assets/dr-nagashri-n-v.webp",
+      department: 'OBSTETRICS & GYNAECOLOGY',
+      desgination: 'OBSTETRICS & GYNAECOLOGY',
+      speciality: 'OBSTETRICS & GYNECOLOGY',
+      about: "",
+      areasOfExpertise: ['High-Risk Pregnancy and Respectful Maternal Care', 'Normal and Assisted Vaginal Deliveries', 'Caesarean Sections', 'Laparoscopy and Minimally Invasive Surgeries', 'Menstrual Disorders and PCOS Management', 'Preventive Gynaecology and Women’s Healthcare'],
+      expertise: "Years Of Experience: 4+",
+      qualification: "MBBS, MS (Obstetrics and Gynaecology – Gold Medalist), DNB, Certificate in Gynaecological Laparoscopy",
+      time: "",
+      date: "",
+      alt: 'Dr. Nagashri N V, Consultant Obstetrician & Gynaecologist at Rashtrotthana Hospital, Bengaluru',
+      title: 'Dr. Nagashri N V | Consultant Obstetrician & Gynaecologist in Bengaluru',
+      description: ''
+    },
+    {
+      name: 'Dr. Nataraj K S',
+      image: "/assets/dr-nataraj-k-s.webp",
+      department: 'CLINICAL HAEMATOLOGY, HEMATO-ONCOLOGY & BMT',
+      desgination: 'CLINICAL HAEMATOLOGY, HEMATO-ONCOLOGY & BMT',
+      speciality: 'ONCOLOGY',
+      about: "",
+      areasOfExpertise: ['Blood Disorders & Blood Cancers', 'Leukaemia, Lymphoma & Multiple Myeloma', 'Bone Marrow & Stem Cell Transplantation', 'CAR-T Cell Therapy & Cancer Immunotherapy', 'Thalassaemia & Aplastic Anaemia', 'Cellular & Gene Therapies'],
+      expertise: 'Years Of Experience: 16+',
+      qualification: 'MBBS, MD (General Medicine), DM (Clinical Haematology & Hemato-Oncology), EBMT Certified Transplant Physician, FRCP (Glasgow) (Hons)',
+      time: "",
+      date: "",
+      alt: 'Dr. Nataraj K S | Haematologist & Hemato-Oncologist in Bangalore | Rashtrotthana Hospital | RR Nagar Bangalore',
+      title: 'Dr. Nataraj K S | Haematologist & BMT Specialist in RR Nagar Bangalore',
+      description: ''
+    },
+    {
+      name: 'Dr. (Squadron Leader) Ravi Joshi',
+      image: "/assets/dr-squadron-leader-ravi-joshi.webp",
+      department: 'PAEDIATRIC HAEMATOLOGY, ONCOLOGY & BMT',
+      desgination: 'PAEDIATRIC HAEMATOLOGY, ONCOLOGY & BMT',
+      speciality: 'ONCOLOGY',
+      about: "",
+      areasOfExpertise: ['Childhood Blood Disorders & Cancers', 'Paediatric Leukaemia & Lymphoma', 'Bone Marrow & Stem Cell Transplantation', 'Thalassaemia & Other Blood Disorders', 'Paediatric Haematological & Oncological Emergencies', 'CAR-T Cell Therapy & Cellular Therapies', 'Post-Transplant Care'],
+      expertise: 'Years Of Experience: 19+',
+      qualification: 'MBBS, MD (Paediatrics), FNB (Paediatric Haematology & Oncology), EBMT Certified Bone Marrow Transplant & Cellular Therapy Physician',
+      time: "",
+      date: "",
+      alt: 'Dr. (Squadron Leader) Ravi Joshi | Paediatric Haemato-Oncologist in Bangalore | Rashtrotthana Hospital | RR Nagar Bangalore',
+      title: 'Dr. Ravi Joshi | Paediatric Haemato-Oncologist in RR Nagar Bangalore',
+      description: ''
+    },
+    {
+      name: 'Dr. Harshavardhana V Naik',
+      image: "/assets/dr-harshavardhana-v-naik.webp",
+      department: 'FAMILY MEDICINE',
+      desgination: 'FAMILY MEDICINE',
+      speciality: 'INTERNAL MEDICINE',
+      about: "",
+      areasOfExpertise: ['Diabetes Management', 'Hypertension Management', 'Respiratory Illnesses', 'Infectious Diseases', 'Adult Vaccination', 'Thyroid Disorders', 'Preventive & Primary Healthcare'],
+      expertise: 'Years Of Experience: 13+',
+      qualification: 'MBBS, MD, PGDFM (CMC Vellore)',
+      time: "",
+      date: "",
+      alt: 'Dr. Harshavardhana V Naik | Family Physician in Bangalore | Rashtrotthana Hospital | RR Nagar Bangalore',
+      title: 'Dr. Harshavardhana V Naik | Family Physician in RR Nagar Bangalore',
+      description: ''
+    },
+    {
+      name: 'Dr. Aditi Giridharan',
+      image: "/assets/dr-aditi-giridharan.webp",
+      department: 'NATUROPATHY',
+      desgination: 'NATUROPATHY',
+      speciality: 'LIFESTYLE MEDICINE',
+      about: "",
+      areasOfExpertise: ['Clinical Naturopathy', 'Integrative Medicine', 'Lifestyle Medicine', 'Preventive Cardiology', 'Yoga-Based Lifestyle Interventions', 'Primary & Preventive Healthcare', 'Clinical Research', 'Acupuncture'],
+      expertise: '',
+      qualification: 'BNYS, MD (Clinical Naturopathy), FIPC, FLM, CCIM (NIMHANS)',
+      time: "",
+      date: "",
+      alt: 'Dr. Aditi Giridharan | Naturopathy Doctor in Bangalore | Rashtrotthana Hospital | RR Nagar Bangalore',
+      title: 'Dr. Aditi Giridharan | Naturopathy Doctor in RR Nagar Bangalore',
+      description: ''
+    },
+    {
+      name: 'Dr. Sudhaivi H S',
+      image: "/assets/dr-sudhaivi-h-s.webp",
+      department: 'ENT - HEAD & NECK SURGERY',
+      desgination: 'ENT - HEAD & NECK SURGERY',
+      speciality: 'ENT SPECIALITY',
+      about: "",
+      areasOfExpertise: ['Ear, Nose & Throat Disorders', 'Vertigo & Balance Disorders', 'Hearing & Ear-Related Conditions', 'Diagnostic Nasal Endoscopy & Videolaryngoscopy', 'Tonsil & Adenoid Surgery', 'Endoscopic Nasal & Sinus Procedures', 'ENT Emergencies'],
+      expertise: 'Years Of Experience: 3+',
+      qualification: 'MBBS, MS (Otorhinolaryngology)',
+      time: "",
+      date: "",
+      alt: 'Dr. Sudhaivi H S | ENT Specialist in Bangalore | Rashtrotthana Hospital | RR Nagar Bangalore',
+      title: 'Dr. Sudhaivi H S | ENT Specialist in RR Nagar Bangalore',
+      description: ''
+    },
+    {
+      name: 'Dr. Chaitra Shankar',
+      image: "/assets/dr-chaitra-shankar.webp",
+      department: 'ENT (EAR, NOSE & THROAT)',
+      desgination: 'ENT (EAR, NOSE & THROAT)',
+      speciality: 'ENT SPECIALITY',
+      about: "",
+      areasOfExpertise: ['Ear, Nose & Throat Disorders', 'Ear Surgeries', 'Nasal & Sinus Disorders', 'Sinus Surgeries', 'Balloon Sinuplasty – Clinical Research'],
+      expertise: '',
+      qualification: 'MBBS, DLO (Gold Medalist), DNB (ENT)',
+      time: "",
+      date: "",
+      alt: 'Dr. Chaitra Shankar | ENT Consultant in Bangalore | Rashtrotthana Hospital | RR Nagar Bangalore',
+      title: 'Dr. Chaitra Shankar | ENT Consultant in RR Nagar Bangalore',
+      description: ''
+    },
+    {
       name: "Dr. Sharath C Mouli",
-      image: "/assets/sharath_img.png",
+      image: "/assets/sharath_img.webp",
       department: 'Radiologist',
       desgination: 'Radiologist',
       speciality: 'RADIOLOGY',
@@ -983,7 +1097,7 @@ export class DoctorLayoutComponent {
     },
     {
       name: "Dr. Saicharan Ganesh Chitrak",
-      image: "/assets/saicharan-ganesh-chitrak.png",
+      image: "/assets/saicharan-ganesh-chitrak.webp",
       department: 'Nephrology',
       desgination: 'Nephrology',
       speciality: 'NEPHROLOGY',
@@ -999,7 +1113,7 @@ export class DoctorLayoutComponent {
     },
     {
       name: "Dr. Chaithanya J",
-      image: "/assets/Doc-Inv-Page/chaitanya-sq.png",
+      image: "/assets/Doc-Inv-Page/chaitanya-sq.webp",
       department: 'UROLOGY',
       desgination: 'Urologist',
       speciality: 'UROLOGY',
@@ -1023,7 +1137,7 @@ export class DoctorLayoutComponent {
     },
     {
       name: "Dr. Dhruva G. Prakash",
-      image: "/assets/Doc-Inv-Page/dhruva-sq.png",
+      image: "/assets/Doc-Inv-Page/dhruva-sq.webp",
       department: 'UROLOGY',
       desgination: 'Urologist',
       speciality: 'UROLOGY',
@@ -1048,7 +1162,7 @@ export class DoctorLayoutComponent {
 
     {
       name: "Dr. K Nishanth Pai",
-      image: "assets/new-doctor-imgs/JMRH-Dr-Nishanth-img.png",
+      image: "assets/new-doctor-imgs/JMRH-Dr-Nishanth-img.webp",
       department: 'AYURVEDA',
       desgination: 'AYURVEDA PHYSICIAN',
       speciality: 'AYURVEDA',
@@ -1071,7 +1185,7 @@ export class DoctorLayoutComponent {
 
     {
       name: "Dr. Surabhi H. S",
-      image: "assets/new-doctor-imgs/JMRH-Dr-Surabhi-img.png",
+      image: "assets/new-doctor-imgs/JMRH-Dr-Surabhi-img.webp",
       department: 'Consultant Paediatrician',
       desgination: 'Consultant Paediatrician',
       speciality: 'PAEDIATRICS AND NEONATOLOGY',
@@ -1095,7 +1209,7 @@ export class DoctorLayoutComponent {
     },
     {
       name: "Dr. Priyanka K P",
-      image: "assets/new-doctor-imgs/dr-priyanka-k-p.png",
+      image: "assets/new-doctor-imgs/dr-priyanka-k-p.webp",
       department: 'Consultant Paediatrician',
       desgination: 'Consultant Paediatrician',
       speciality: 'PAEDIATRICS AND NEONATOLOGY',

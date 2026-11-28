@@ -21,8 +21,8 @@ export class GeneralSurgeryComponent implements OnInit {
 
     this.metaService.updateTag({ name: 'description', content: 'Looking for the best general surgery hospital in Bangalore? Rashtrotthana Hospital offers expert surgical care with advanced infrastructure.' });
 
-    this.sanitizedContent = this.sanitizer.bypassSecurityTrustHtml(this.specialities[0].content);
-    this.sanitizedContent1 = this.sanitizer.bypassSecurityTrustHtml(this.specialities[0].content_1);
+    this.sanitizedContent = this.sanitizer.bypassSecurityTrustHtml(this.specialities[0]?.content ?? '');
+    this.sanitizedContent1 = this.sanitizer.bypassSecurityTrustHtml(this.specialities[0]?.content_1 ?? '');
 
   };
 

@@ -64,7 +64,7 @@ export class KidneyStoneComponent {
       experience: '25+'
     },
     {
-      image: 'assets/Doc-Inv-Page/chaitanya-sq.png',
+      image: 'assets/Doc-Inv-Page/chaitanya-sq.webp',
       name: 'Dr. Chaithanya J',
       designation: 'UROLOGY',
       alt: 'Dr. Chaithanya J | Best Urology Doctor in Bangalore | Rashtrotthana Hospital',
@@ -72,7 +72,7 @@ export class KidneyStoneComponent {
       experience: '11+'
     },
     {
-      image: 'assets/Doc-Inv-Page/dhruva-sq.png',
+      image: 'assets/Doc-Inv-Page/dhruva-sq.webp',
       name: 'Dr. Dhruva G. Prakash',
       designation: 'UROLOGY',
       alt: 'Dr. Dhruva G. Prakash | Best Urology Doctor in Bangalore | Rashtrotthana Hospital',

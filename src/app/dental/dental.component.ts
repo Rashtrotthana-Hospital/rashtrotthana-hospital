@@ -25,7 +25,7 @@ export class DentalComponent {
 
     Doctors: [
       {
-        doctor_image: 'Dr. H N Shyla.png',
+        doctor_image: 'Dr. H N Shyla.webp',
         doctor_name: 'Dr. H. N. Shyla',
         experience: "20"
       },

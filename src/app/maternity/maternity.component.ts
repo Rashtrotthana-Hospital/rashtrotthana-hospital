@@ -50,7 +50,7 @@ export class MaternityComponent {
     },
 
     {
-      image: 'assets/Dr-Neelam-Saraswat.png',
+      image: 'assets/Dr-Neelam-Saraswat.webp',
       name: 'Dr. Neelam Saraswat',
       experience: '12+',
       alt: 'Dr. Neelam Saraswat | Best Gynaecology Consultant in Bangalore | Rashtrotthana Hospital',
@@ -66,7 +66,7 @@ export class MaternityComponent {
   ];
   doctors2 = [
     {
-      image: 'assets/Dr-Neelam-Saraswat.png',
+      image: 'assets/Dr-Neelam-Saraswat.webp',
       name: 'Dr. Neelam Saraswat',
       experience: '10+',
       alt: 'Dr. Neelam Saraswat | Best Gynaecology Consultant in Bangalore | Rashtrotthana Hospital',

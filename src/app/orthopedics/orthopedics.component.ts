@@ -23,8 +23,8 @@ export class OrthopedicsComponent {
     this.metaService.updateTag({ name: 'keywords', content: 'orthopaedics hospital near me, orthopaedics, knee, knee pain, shoulder pain, bone fractures, joint pains, ortho, knee pain causes' });
 
 
-    this.sanitizedContent = this.sanitizer.bypassSecurityTrustHtml(this.specialities[0].content);
-    this.sanitizedContent1 = this.sanitizer.bypassSecurityTrustHtml(this.specialities[0].content_1);
+    this.sanitizedContent = this.sanitizer.bypassSecurityTrustHtml(this.specialities[0]?.content ?? '');
+    this.sanitizedContent1 = this.sanitizer.bypassSecurityTrustHtml(this.specialities[0]?.content_1 ?? '');
   }
 
   formDoctors: any = ['Dr. Mahesh Kulkarni', 'Dr. Sujayendra D. M', 'Dr. Nikhil Hegde', 'Dr. Sandeep K. M']
@@ -48,7 +48,7 @@ export class OrthopedicsComponent {
       id: 3,
       name: 'Dr. Nikhil Hegde',
       experience: '10 Years',
-      image: 'assets/new-doctor-imgs/JMRH-Dr-nikhil-hegde-img.png',
+      image: 'assets/new-doctor-imgs/JMRH-Dr-nikhil-hegde-img.webp',
       slug: '/doctor/dr-nikhil-hegde'
     },
     {

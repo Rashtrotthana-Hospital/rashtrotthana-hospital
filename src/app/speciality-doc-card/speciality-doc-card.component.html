@@ -13,7 +13,7 @@
         
         <div class="doctor-details">
          
-          <div class="detail-item">
+          <div class="detail-item" *ngIf="doctor.experience">
             <div class="detail-label">Experience:</div>
             <div class="detail-value">{{ doctor.experience }}</div>
           </div>

@@ -18,7 +18,7 @@ export class OncologyComponent {
     this.titleService.setTitle("Medical Oncology Hospital in Bangalore | Rashtrotthana Hospital");
     this.metaService.updateTag({ name: 'description', content: 'Find the Medical Oncology Hospital in Bangalore. Book an appointment now at Rashtrotthana Hospital.' });
     this.metaService.updateTag({ name: 'keywords', content: 'oncology hospital near me, cancer, cancer treatment surgery, radiation therapy, chemotherapy, immunotherapy, Medical oncologists, oncology, cancer symptoms, cancer care, hope' });
-    this.sanitizedContent = this.sanitizer.bypassSecurityTrustHtml(this.specialities[0].content);
+    this.sanitizedContent = this.sanitizer.bypassSecurityTrustHtml(this.specialities[0]?.content ?? '');
   }
 
   doctors: any = [
@@ -35,7 +35,7 @@ export class OncologyComponent {
       alt: 'Dr. Pramod S. Chinder | Best Orthopaedic Oncosurgeon in Bangalore | Rashtrotthana Hospital'
     },
     // {
-    //   doctor_image: '../../assets/Dr-Rajeev-Vijayakumar.png',
+    //   doctor_image: '../../assets/Dr-Rajeev-Vijayakumar.webp',
     //   doctor_name: 'Dr. Rajeev Vijayakumar',
     //   alt: 'Dr. Rajeev Vijayakumar | Best Medical Oncologist in Bangalore | Rashtrotthana Hospital'
     // },
@@ -50,6 +50,18 @@ export class OncologyComponent {
       doctor_name: 'Dr. G. V. Giri',
       experience: "15+",
       alt: 'Dr. G. V. Giri | Best Cancer Doctor in Bangalore | Rashtrotthana Hospital'
+    },
+    {
+      doctor_image: '/assets/dr-nataraj-k-s.webp',
+      doctor_name: 'Dr. Nataraj K S',
+      experience: "16+",
+      alt: 'Dr. Nataraj K S | Haematologist & Hemato-Oncologist in Bangalore | Rashtrotthana Hospital'
+    },
+    {
+      doctor_image: '/assets/dr-squadron-leader-ravi-joshi.webp',
+      doctor_name: 'Dr. (Squadron Leader) Ravi Joshi',
+      experience: "19+",
+      alt: 'Dr. (Squadron Leader) Ravi Joshi | Paediatric Haemato-Oncologist in Bangalore | Rashtrotthana Hospital'
     }
   ];
 

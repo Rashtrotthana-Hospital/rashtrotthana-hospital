@@ -59,7 +59,7 @@ export class HysterectomySurgeryComponent {
       experience: '19+'
     },
     {
-      image: '../../assets/Dr-Neelam-Saraswat.png',
+      image: '../../assets/Dr-Neelam-Saraswat.webp',
       name: 'Dr. Neelam',
       // designation: 'Orthopaedics',
       alt: 'Dr. Neelam Saraswat | Best Gynaecology Consultant in Bangalore | Rashtrotthana Hospital',

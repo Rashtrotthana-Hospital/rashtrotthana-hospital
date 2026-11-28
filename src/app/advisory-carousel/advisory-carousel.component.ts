@@ -9,7 +9,7 @@ export class AdvisoryCarouselComponent {
   members = [
       {
           name : "Dr. B. N Gangadhar",
-          photo: '../../assets/rc-member-4.png',
+          photo: '../../assets/rc-member-4.webp',
           designation : "Chairman",
           department : "NIMHANS",
           role : " Former Director",
@@ -18,7 +18,7 @@ export class AdvisoryCarouselComponent {
       },
       {
           name : "Dr. H. S Subramanya",
-          photo: '../../assets/rc-member-1.png',
+          photo: '../../assets/rc-member-1.webp',
           designation : "HOD and Professor",
           department : "Dept. of Biosciences, Chanakya University",
           role : "Former Director",
@@ -27,7 +27,7 @@ export class AdvisoryCarouselComponent {
       },
       {
           name : "Dr. Shivarama Varambally",
-          photo: '../../assets/rc-member-2.png',
+          photo: '../../assets/rc-member-2.webp',
           designation : "Professor of Psychiatry ",
           department : "National Institute of Mental Health and Neurosciences, Bengaluru",
           role : "",
@@ -36,7 +36,7 @@ export class AdvisoryCarouselComponent {
       },
       {
           name : "Dr. Kishore Kumar Ramakrishna",
-          photo: '../../assets/rc-member-9.png',
+          photo: '../../assets/rc-member-9.webp',
           designation : "Professor of Ayurveda",
           department : "Department of Integrative Medicine",
           role : "",
@@ -45,7 +45,7 @@ export class AdvisoryCarouselComponent {
       },
       {
           name : "Dr. Girish Tillu",
-          photo: '../../assets/rc-member-10.png',
+          photo: '../../assets/rc-member-10.webp',
           designation : "Assistant Professor",
           department : "Department of Health Sciences Savitribai Phule Pune University ",
           role : "Principal Investigator",
@@ -54,7 +54,7 @@ export class AdvisoryCarouselComponent {
       },  
       {
           name : "Dr. B Ravishankar",
-          photo: '../../assets/rc-member-6.png',
+          photo: '../../assets/rc-member-6.webp',
           designation : "Former Head",
           department : "Pharmacology Laboratory, IPGT & RA, Gujarat,",
           role : "Former Director",
@@ -63,7 +63,7 @@ export class AdvisoryCarouselComponent {
       },
       {
           name : "Dr. Vaibhavi Joshipura",
-          photo: '../../assets/rc-member-7.png',
+          photo: '../../assets/rc-member-7.webp',
           designation : "Dental surgeon & Periodontist",
           department : "",
           role : "",
@@ -72,7 +72,7 @@ export class AdvisoryCarouselComponent {
       },
       {
           name : "Dr. S. N Omkar",
-          photo: '../../assets/rc-member-8.png',
+          photo: '../../assets/rc-member-8.webp',
           designation : "Chief Research Scientist",
           department : "Department of Aerospace Engineering Indian Institute of Science",
           role : "",
@@ -90,7 +90,7 @@ export class AdvisoryCarouselComponent {
       },
       {
           name : "Dr. S. R Narahari",
-          photo: '../../assets/rc-member-3.png',
+          photo: '../../assets/rc-member-3.webp',
           designation : "Director",
           department : "Institute of Applied Dermatology, Kasaragod",
           role : "",
@@ -99,7 +99,7 @@ export class AdvisoryCarouselComponent {
       },
       {
           name : "Dr. Ashwini Godbole",
-          photo: '../../assets/rc-member-11.png',
+          photo: '../../assets/rc-member-11.webp',
           designation : "Associate Professor",
           department : "Centre for Ayurveda Biology and Holistic Nutrition, Transdisciplinary University, Bengaluru ",
           role : "",
@@ -141,9 +141,17 @@ export class AdvisoryCarouselComponent {
     this.currentIndex = (this.currentIndex - 1 + this.members.length) % this.members.length;
   }
 
+  private rotateTimer?: ReturnType<typeof setInterval>;
+
   autoRotate(): void {
-    setInterval(() => {
+    // browser only: a never-ending interval would stop server rendering (SSR) from finishing
+    if (typeof window === 'undefined') return;
+    this.rotateTimer = setInterval(() => {
       this.next();
     }, 3000);
+  }
+
+  ngOnDestroy(): void {
+    clearInterval(this.rotateTimer);
   }
 }

@@ -186,6 +186,41 @@
         <priority>0.8</priority>
     </url>
     <url>
+        <loc>https://www.rashtrotthanahospital.com/doctor/dr-nagashri-n-v</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.rashtrotthanahospital.com/doctor/dr-nataraj-k-s</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.rashtrotthanahospital.com/doctor/dr-squadron-leader-ravi-joshi</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.rashtrotthanahospital.com/doctor/dr-harshavardhana-v-naik</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.rashtrotthanahospital.com/doctor/dr-aditi-giridharan</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.rashtrotthanahospital.com/doctor/dr-sudhaivi-h-s</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.rashtrotthanahospital.com/doctor/dr-chaitra-shankar</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
         <loc>https://www.rashtrotthanahospital.com/doctor/dr-latha-venkataram</loc>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
@@ -385,11 +420,13 @@
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
+    <!-- hidden from website
     <url>
         <loc>https://www.rashtrotthanahospital.com/doctor/dr-man-mohan-u-s</loc>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
+    -->
     <url>
         <loc>https://www.rashtrotthanahospital.com/doctor/dr-kalyani-dilip-karkare</loc>
         <changefreq>monthly</changefreq>
@@ -435,11 +472,13 @@
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
+    <!-- hidden from website
     <url>
         <loc>https://www.rashtrotthanahospital.com/doctor/dr-dona-susan-john</loc>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
+    -->
     <url>
         <loc>https://www.rashtrotthanahospital.com/doctor/dr-nithin-j</loc>
         <changefreq>monthly</changefreq>

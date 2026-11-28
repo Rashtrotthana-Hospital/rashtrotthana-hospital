@@ -14,6 +14,9 @@ export class CareerPagePopupComponent {
   ngOnInit(): void {
     this.showPopup = true; // Show popup on page load
 
+    // timed popup switching is browser only - the server would wait for these timers
+    if (typeof window === 'undefined') return;
+
     setTimeout(() => {
       this.showPopup = false
     }, 7000)

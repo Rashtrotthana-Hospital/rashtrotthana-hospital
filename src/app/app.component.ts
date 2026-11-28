@@ -1,4 +1,5 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Inject, PLATFORM_ID } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { Router, NavigationEnd, Event } from '@angular/router';
 import { filter } from 'rxjs/operators';
 import { AnalyticsService } from './analytics.service';
@@ -26,6 +27,7 @@ export class AppComponent implements OnInit {
     private canonicalService: CanonicalUrlService,
     private pixelService: FacebookPixelService,
     private SeoSchema: SeoSchema,
+    @Inject(PLATFORM_ID) private platformId: object,
   ) {
     this.router.events
       .pipe(
@@ -69,6 +71,14 @@ export class AppComponent implements OnInit {
       }
     });
 
+    this.setMetaTags();
+
+    // Everything below touches window/document/gtag, which do not exist when the
+    // page is rendered on the server (SSR). Run it in the browser only.
+    if (!isPlatformBrowser(this.platformId)) {
+      return;
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
       const chatBotPopup = document.getElementById('chatBotPopup');
       const notificationSound = document.getElementById(
@@ -101,7 +111,6 @@ export class AppComponent implements OnInit {
       });
     });
 
-    this.setMetaTags();
     this.router.events
       .pipe(filter((event: Event) => event instanceof NavigationEnd))
       .subscribe(() => {

@@ -789,7 +789,7 @@ select::-ms-expand {
     /* Enable vertical scroll */
     border-radius: 42px;
     padding: 25px;
-    background-image: url('/assets/icons/popup-img.png');
+    background-image: url('/assets/icons/popup-img.webp');
     background-position: center;
     background-repeat: no-repeat;
     background-size: cover;
@@ -1331,4 +1331,31 @@ select::-ms-expand {
 
 
 
+}
+/* Keep hero text (name, qualification, department) clear of the floating
+   "Get Appointment" form, whatever the doctor's photo width. Above 1280px the
+   form is absolutely positioned, 363px wide, 10px (<=1440px) or 80px (>1440px)
+   from the right edge, so the hero reserves that strip plus a 24px gap and the
+   text column shrinks into the rest. */
+@media (min-width: 1281px) {
+    .heroSection .flex2,
+    .heroSection .content {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+}
+
+@media (min-width: 1281px) and (max-width: 1440px) {
+    .heroSection {
+        /* hero ends at the viewport edge: 10px offset + 363px form + 24px gap */
+        padding-right: 397px;
+    }
+}
+
+@media (min-width: 1441px) {
+    .heroSection {
+        /* hero stops at 1490px while the form keeps moving right with the screen:
+           80px + 363px + 24px gap + 16px scrollbar allowance, minus the space past the hero */
+        padding-right: max(24px, calc(483px - max(0px, 100vw - 1490px)));
+    }
 }

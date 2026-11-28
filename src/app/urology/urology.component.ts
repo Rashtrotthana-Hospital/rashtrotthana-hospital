@@ -49,14 +49,14 @@ export class UrologyComponent {
       id: 4,
       name : "Dr. Chaithanya J",
       experience: '11+ years',
-      image: 'assets/Doc-Inv-Page/chaitanya-sq.png',
+      image: 'assets/Doc-Inv-Page/chaitanya-sq.webp',
       slug : '/doctor/dr-chaithanya-j'
     },
     {
       id: 5,
       name : "Dr. Dhruva G. Prakash",
       experience: '11+ years',
-      image: 'assets/Doc-Inv-Page/dhruva-sq.png',
+      image: 'assets/Doc-Inv-Page/dhruva-sq.webp',
       slug : '/doctor/dr-dhruva-g-prakash'
     },
   ];

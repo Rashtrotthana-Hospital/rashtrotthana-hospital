@@ -12,7 +12,7 @@
 
 .gm_poster{
     margin-top: 6rem;
-    background-image: url('../../assets/modern-medicine-bg.png');
+    background-image: url('../../assets/modern-medicine-bg.webp');
     background-size: cover;
     height: 56vh;
    
@@ -66,7 +66,7 @@
 @media only screen and (max-width: 600px){
     .gm_poster{
         margin-top: 7rem;
-        background-image: url('../../assets/modern-medicine-bg-res.png');
+        background-image: url('../../assets/modern-medicine-bg-res.webp');
         background-size: cover;
         height: 30vh;
         width: 100%;

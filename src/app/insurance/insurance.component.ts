@@ -20,33 +20,33 @@ export class InsuranceComponent {
   }
   insurance: any = [
     {
-      image: '../../assets/Aditya_Birla_Health_Insurance_Ltd.png',
+      image: '../../assets/Aditya_Birla_Health_Insurance_Ltd.webp',
       pdfUrl: '../../assets/Insurance PDF/Aditya Birla.pdf',
       alt: 'Aditya Birla Health Insurance Ltd'
     },
     {
-      image: '../../assets/Bajaj_Allianz_General_Insurance_Company.png',
+      image: '../../assets/Bajaj_Allianz_General_Insurance_Company.webp',
       pdfUrl: 'assets/Insurance PDF/Bajaj_Alliance_General_Insurance_Co.pdf',
       alt: "Bajaj Allianz General Insurance Company"
     },
     { 
-      image: '../../assets/Cholamandalam_MS_General_Insurance_Company Ltd.png',
+      image: '../../assets/Cholamandalam_MS_General_Insurance_Company Ltd.webp',
       pdfUrl: '../../assets/Insurance PDF/Chola MS.pdf',
       alt: 'Cholamandalam MS General Insurance Company Ltd'
     },
     {
-      image: '../../assets/Family_Health_Plan_Insurance_TPA_Ltd.png',
+      image: '../../assets/Family_Health_Plan_Insurance_TPA_Ltd.webp',
       pdfUrl: '../../assets/Insurance PDF/Family Health.pdf',
       alt: 'Family Health Plan Insurance TPA Ltd'
 
     },
     {
-      image: '../../assets/Future_Generali_Health_Insurance.png',
+      image: '../../assets/Future_Generali_Health_Insurance.webp',
       pdfUrl: '../../assets/Insurance PDF/Future General Insurance.pdf',
       alt: 'Future Generali Health Insurance'
     },
     {
-      image: '../../assets/Good_Health_TPA_Services_Ltd.png',
+      image: '../../assets/Good_Health_TPA_Services_Ltd.webp',
       pdfUrl: '../../assets/Insurance PDF/GOOD HEALTH Insurance.pdf',
       alt: "Good Health TPA Services Ltd"
     },
@@ -56,39 +56,39 @@ export class InsuranceComponent {
       alt: 'Go Digit Insurane Co. Ltd.'
     },
     {
-      image: '../../assets/HDFC_Ergo_General_Insurance_Company.png',
+      image: '../../assets/HDFC_Ergo_General_Insurance_Company.webp',
       pdfUrl: 'assets/Insurance PDF/HDFC_ERGO.pdf',
       alt: 'HDFC Ergo General Insurance Company'
     },
     {
-      image: '../../assets/Health_India_Insurance_Tpa.png',
+      image: '../../assets/Health_India_Insurance_Tpa.webp',
       pdfUrl: '../../assets/Insurance PDF/HEALTH INDIA Insurance.pdf',
       alt: 'Health India Insurance TPA'
     },
     {
-      image: '../../assets/Heritage_Health_Insurance_TPA_Pvt_Ltd.png',
+      image: '../../assets/Heritage_Health_Insurance_TPA_Pvt_Ltd.webp',
       pdfUrl: '../../assets/Insurance PDF/HERITAGE Health Insurance.pdf',
       alt: 'Heritage Health Insurance TPA Pvt Ltd'
     },
     {
-      image: '../../assets/Health_Insurance_TPA_of_India_Ltd.png',
+      image: '../../assets/Health_Insurance_TPA_of_India_Ltd.webp',
       pdfUrl: '../../assets/Insurance PDF/HERITAGE Health Insurance.pdf',
       alt: 'Health Insurance TPA of India Ltd'
     },
     {
-      image: '../../assets/ICICI_Lombard_General_Insurance_Co._Ltd.png',
+      image: '../../assets/ICICI_Lombard_General_Insurance_Co._Ltd.webp',
       pdfUrl: '../../assets/Insurance PDF/ICICI.pdf',
       alt: 'ICICI Lombard General Insurance Co. Ltd'
 
     },
     {
-      image: '../../assets/IFFCO_Tokio_General_Insurance_Co._Ltd..png',
+      image: '../../assets/IFFCO_Tokio_General_Insurance_Co._Ltd..webp',
       pdfUrl: '../../assets/Insurance PDF/IFFCO-TOKIO.pdf',
       alt: 'IFFCO Tokio General Insurance Co. Ltd.'
 
     },
     {
-      image: '../../assets/Liberty_General_Insurance_Ltd.png',
+      image: '../../assets/Liberty_General_Insurance_Ltd.webp',
       pdfUrl: '../../assets/Insurance PDF/Liberty General.pdf',
       alt: 'Liberty General Insurance Ltd'
     },
@@ -108,57 +108,57 @@ export class InsuranceComponent {
       alt: 'Medsave_Health_Insurance_TPA_Ltd'
     },
     {
-      image: '../../assets/Niva_Bupa_Health_Insurance_Company_(Max_Bupa).png',
+      image: '../../assets/Niva_Bupa_Health_Insurance_Company_(Max_Bupa).webp',
       pdfUrl: '../../assets/Insurance PDF/NivaBupa.pdf',
       alt: 'Niva Bupa Health Insurance Company (Max Bupa)'
     },
     {
-      image: '../../assets/Paramount_Health_Services_TPA_Pvt_Ltd.png',
+      image: '../../assets/Paramount_Health_Services_TPA_Pvt_Ltd.webp',
       pdfUrl: '../../assets/Insurance PDF/Paramount.pdf',
       alt: 'Paramount Health Services TPA Pvt Ltd'
     },
     {
-      image: '../../assets/The_Oriental_Insurance_Co._Ltd..png',
+      image: '../../assets/The_Oriental_Insurance_Co._Ltd..webp',
       pdfUrl: '../../assets/Insurance PDF/Oriental Insuarnace-Paramount Health Services & Insurance.pdf',
       alt: 'The Oriental Insurance Co. Ltd.'
     },
     {
-      image: '../../assets/Reliance_General_Insurance_Co_Ltd.png',
+      image: '../../assets/Reliance_General_Insurance_Co_Ltd.webp',
       pdfUrl: '../../assets/Insurance PDF/Reliance_General_Insurance.pdf',
       alt: 'Reliance General Insurance Co Ltd'
     },
     {
-      image: '../../assets/United_Healthcare_Parekh_Insurance_TPA_Pvt_Ltd.png',
+      image: '../../assets/United_Healthcare_Parekh_Insurance_TPA_Pvt_Ltd.webp',
       pdfUrl: 'assets/Insurance PDF/United Health Care Parekh Insurance.pdf',
       alt: 'United Healthcare Parekh Insurance TPA Pvt Ltd'
     },
     {
-      image: '../../assets/United_India_Insurance_Co._Ltd..png',
+      image: '../../assets/United_India_Insurance_Co._Ltd..webp',
       pdfUrl: '../../assets/Insurance PDF/United India.pdf',
       alt: 'United India Insurance Co. Ltd.'
     },
     {
-      image: '../../assets/Universal_Sompo_General_Insurance.png',
+      image: '../../assets/Universal_Sompo_General_Insurance.webp',
       pdfUrl: '../../assets/Insurance PDF/Universal Sompo.pdf',
       alt: 'Universal Sompo General Insurance'
     },
     {
-      image: '../../assets/Vidal_Health_Insurance_TPA_Services.png',
+      image: '../../assets/Vidal_Health_Insurance_TPA_Services.webp',
       pdfUrl: '../../assets/Insurance PDF/VIDAL HEALTH.pdf',
       alt: 'Vidal Health Insurance TPA Services'
     },
     {
-      image: '../../assets/Care_Health_Insurance_Ltd.png',
+      image: '../../assets/Care_Health_Insurance_Ltd.webp',
       pdfUrl: '../../assets/Insurance PDF/care-health-insurance.pdf',
       alt: 'Care Health Insurance Ltd. (Religare Insurance)'
     },
     {
-      image: '../../assets/National_Insurance_Company_Limited.png',
+      image: '../../assets/National_Insurance_Company_Limited.webp',
       pdfUrl: '../../assets/Insurance PDF/National Insurance-Paramount.pdf',
       alt: 'National Insurance Company Limited'
     },
     {
-      image: '../../assets/Raksha_Health_Insurance_TPA_Pvt_Ltd.png',
+      image: '../../assets/Raksha_Health_Insurance_TPA_Pvt_Ltd.webp',
       pdfUrl: '../../assets/Insurance PDF/Raksha Health Insurance.pdf',
       alt: 'Raksha Health Insurance TPA Pvt Ltd'
     },

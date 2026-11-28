@@ -80,7 +80,7 @@ export class HerniaComponent implements OnInit {
   whyCards: WhyCard[] = [
     {
       num: '01',
-      icon: 'assets/sheild-icon-1.png',
+      icon: 'assets/sheild-icon-1.webp',
       iconAlt: 'Advanced Surgical Care',
       title: 'Advanced Laparoscopic Surgery with Experienced Specialists',
       sub: 'Laparoscopic expertise with advanced OT technology for safe, precise, patient-centred hernia care.',
@@ -93,7 +93,7 @@ export class HerniaComponent implements OnInit {
     },
     {
       num: '02',
-      icon: 'assets/insurance-icon-1.png',
+      icon: 'assets/insurance-icon-1.webp',
       iconAlt: 'Cashless Insurance',
       title: 'Cashless Insurance & Dedicated Patient Support',
       sub: 'Affordable, stress-free hernia surgery with smooth insurance coordination and transparent billing.',
@@ -106,7 +106,7 @@ export class HerniaComponent implements OnInit {
     },
     {
       num: '03',
-      icon: 'assets/location-icon-1.png',
+      icon: 'assets/location-icon-1.webp',
       iconAlt: 'Convenient Location',
       title: 'Convenient Location & Comfortable Patient Experience',
       sub: 'Located in Rajarajeshwari Nagar, Bangalore - easily accessible for patients across the city.',
@@ -188,7 +188,7 @@ export class HerniaComponent implements OnInit {
  
   ngOnDestroy(): void {
     // Always clean up scroll lock if component destroyed while modal open
-    document.body.classList.remove('modal-body-lock');
+    if (typeof document !== 'undefined') document.body.classList.remove('modal-body-lock');
   }
  
   // ── FAQ data ─────────────────────────────────────────────────

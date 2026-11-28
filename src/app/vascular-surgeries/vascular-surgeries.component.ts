@@ -19,8 +19,8 @@ export class VascularSurgeriesComponent {
       this.titleService.setTitle("Vascular Surgery in Bangalore | Advanced Vascular Care");
       this.metaService.updateTag({ name: 'description', content: 'Manage diabetes, thyroid & hormonal disorders with expert endocrinologists in Bangalore. Book your consultation today.' });
   
-      this.sanitizedContent = this.sanitizer.bypassSecurityTrustHtml(this.specialities[0].content);
-      this.sanitizedContent1 = this.sanitizer.bypassSecurityTrustHtml(this.specialities[0].content_1);
+      this.sanitizedContent = this.sanitizer.bypassSecurityTrustHtml(this.specialities[0]?.content ?? '');
+      this.sanitizedContent1 = this.sanitizer.bypassSecurityTrustHtml(this.specialities[0]?.content_1 ?? '');
     }
   
 

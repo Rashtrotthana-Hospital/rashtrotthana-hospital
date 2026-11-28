@@ -18,8 +18,8 @@ export class NeurosciencesComponent {
     this.titleService.setTitle("Best Neurology Hospital In Bangalore | Neuro Treatment - Rashtrotthana Hospital");
     this.metaService.updateTag({ name: 'description', content: 'Rashtrotthana is the best neurology hospital in Bangalore, India with experienced neurologists providing neuro care treatments and surgeries.' });
     this.metaService.updateTag({ name: 'keywords', content: 'Neurology, nerve problems, nerve hospital near me, neurological disorders, acute stroke and cerebrovascular diseases, paediatric and adult epilepsy, neuromuscular diseases, Parkinson’s disease and related disorder, Alzheimer’s disease and other disorders of cognition, multiple sclerosis and other demyelinating disorders' });
-    this.sanitizedContent = this.sanitizer.bypassSecurityTrustHtml(this.specialities[0].content);
-    this.sanitizedContent1 = this.sanitizer.bypassSecurityTrustHtml(this.specialities[0].content_1);
+    this.sanitizedContent = this.sanitizer.bypassSecurityTrustHtml(this.specialities[0]?.content ?? '');
+    this.sanitizedContent1 = this.sanitizer.bypassSecurityTrustHtml(this.specialities[0]?.content_1 ?? '');
   }
 
   doctors: any = [

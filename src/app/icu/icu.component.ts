@@ -33,7 +33,7 @@ export class IcuComponent {
         content_1: 'Under the 24/7 guidance of qualified and experienced intensivists, Rashtrotthana Hospital’s ICU is prepared for complex medical needs, providing high-quality emergency care that patients and families can trust. With cutting-edge equipment, strict infection control and round-the-clock staffing, our ICU is a leading choice for critical care in Bangalore.',
         image_1: 'best-multispeciality-ICU-in-bangalore-rashtrotthana-hospital.jpeg',
         image_2: 'advanced-critical-care-at-rashtrotthana-hospital.jpeg',
-        bg_image: 'advanced-critical-care-at-rashtrotthana-hospital.png',
+        bg_image: 'advanced-critical-care-at-rashtrotthana-hospital.webp',
         alt1: 'Rashtrotthana Hospital Intensive Care Unit',
         alt2: 'Best Multispeciality ICU in Bangalore - Rashtrotthana Hospital',
         alt3: 'Advanced Critical Care at Rashtrotthana Hospital'
@@ -101,7 +101,7 @@ export class IcuComponent {
   }
 
   visibleCards() {
-    const containerWidth = window.innerWidth;
+    const containerWidth = typeof window !== 'undefined' ? window.innerWidth : 1280;
     return Math.floor(containerWidth / (this.cardWidth + this.gap));
   }
 

@@ -9,7 +9,7 @@ import { image } from 'html2canvas/dist/types/css/types/image';
 export class AyurvedhaDoctorsCarouselComponent {
   doctors = [
     {
-      image : '../../assets/Ayurveda-doctors/Dr.RohithKR.png',
+      image : '../../assets/Ayurveda-doctors/Dr.RohithKR.webp',
       name : "Dr. Rohith K R",
       section : "BAMS",
       designation : "Resident Medical Officer ",

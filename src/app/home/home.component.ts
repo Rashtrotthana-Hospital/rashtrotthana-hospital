@@ -37,7 +37,11 @@ export class HomeComponent implements OnInit {
   }
 
   navigateToCoo() {
-    this.router.navigate(['/about-us'], { fragment: 'coo' });
+    this.navigateToLeader('coo');
+  }
+
+  navigateToLeader(section: string) {
+    this.router.navigate(['/about-us'], { fragment: section });
   }
   donate() {
     // opens the donation portal and logs the click to the Google Sheet
@@ -90,34 +94,34 @@ export class HomeComponent implements OnInit {
     },
     {
       name: 'Naturopathy',
-      icon: 'best_naturopathy_hospital_in_rrnagar.png',
+      icon: 'best_naturopathy_hospital_in_rrnagar.webp',
       className: 'naturopathy',
       key: 'naturopathy',
-      image: 'naturopathy-hover.png',
+      image: 'naturopathy-hover.webp',
       url: 'lifestyle-medicine-bangalore',
       alt: 'best naturopathy hospital in rrnagar'
     },
     {
       name: 'Modern Medicine',
-      icon: 'best_modern_medicine_hospital_in_rrnagar.png',
+      icon: 'best_modern_medicine_hospital_in_rrnagar.webp',
       className: 'modern-medicine',
       key: 'modern-medicine',
-      image: 'modern-medicine-hover.png',
+      image: 'modern-medicine-hover.webp',
       url: '/specialities/best-modern-medicine-hospital-in-bangalore',
       alt: 'best modern medicine hospital in rrnagar'
     },
     {
       name: 'Ayurveda',
-      icon: 'best_ayurveda_hospital_in_rrnagar.png',
+      icon: 'best_ayurveda_hospital_in_rrnagar.webp',
       className: 'ayurveda',
       key: 'ayurveda',
-      image: 'ayurveda-hover.png',
+      image: 'ayurveda-hover.webp',
       url: 'ayurvedic-treatment-bangalore',
       alt: 'best ayurveda hospital in rrnagar'
     },
     {
       name: 'Homeopathy',
-      icon: 'best_homeopathy_hospital_in_rrnagar.png',
+      icon: 'best_homeopathy_hospital_in_rrnagar.webp',
       className: 'homeopathy',
       key: 'homeopathy',
       image: 'Homeopaathy-hover.png',
@@ -193,7 +197,7 @@ export class HomeComponent implements OnInit {
       threshold: 0.5 // Trigger when 50% of the section is visible
     };
     this.route.fragment.subscribe(fragment => {
-      if (fragment) {
+      if (fragment && typeof window !== 'undefined') {
         setTimeout(() => {
           this.viewportScroller.scrollToAnchor(fragment);
         }, 100); // slight delay ensures DOM is ready
@@ -207,10 +211,15 @@ export class HomeComponent implements OnInit {
     // Optionally set other meta tags
     this.metaService.updateTag({ name: 'keywords', content: 'Best Multispeciality Hospital In Bangalore, Top Hospital in Bangalore, Rashtrotthana Hospital' });
 
+    // Server rendering (SSR): no IntersectionObserver or animation - show the final
+    // numbers so the HTML search engines read has the real figures.
+    if (typeof IntersectionObserver === 'undefined') {
+      this.box.forEach(b => (b.number = b.target));
+      return;
+    }
+
     const observer = new IntersectionObserver(this.startCounter.bind(this), options);
     observer.observe(this.counterSection.nativeElement);
-
-    console.log('Observer initialized');
   }
   startCounter(entries: IntersectionObserverEntry[], observer: IntersectionObserver) {
     entries.forEach(entry => {
@@ -254,9 +263,10 @@ export class HomeComponent implements OnInit {
   {
     icon: 'patient-icon.png',
     number: 0,
-    target: 50000,
+    target: 100000,
     statement: 'Happy Patients',
-    showPlus: true
+    showPlus: true,
+    indianFormat: true   // shown as 1,00,000
   },
   {
     icon: 'hospital-icon.png',
@@ -279,20 +289,20 @@ export class HomeComponent implements OnInit {
   }
   ]
   slidearray = [
-    { img: '../../assets/testinomials_female_icon.png', review: "Good establishment for medical care. Patients are more likely to place their trust in a physician like Dr. Manisha who demonstrates real concern for her patients. Having the atmosphere of one's own home. exceptional attention paid to the maintaining of cleanliness, as well as really helpful and kind staff members. The entirety of this is satisfactory; but, I do have one suggestion: would it be possible for you to please open all of the other super speciality departments? Because of this, there will be no need for us to locate for another hospital because all of the amenities would be located in the same location. RR Nagar Bengaluru", name: 'Tejaswini Gowda', place: 'Bengaluru' },
-    { img: '../../assets/testinomials_male_icon.png', review: "Two weeks ago, I visited the hospital for my brother's admission. It was a very clean atmosphere. and courteous employees... Doctors as well as nurses are very respectful and qualified", name: 'Sathya Narayana', place: 'Bengaluru' },
-    { img: '../../assets/testinomials_male_icon.png', review: "I have admitted under Dr.Nishanth pai ayurveda, they have treated me very well. Service is too good. I came from Telangana for the treatment.I felt I'm in safe hands. Thank you", name: 'Anil Pawar', place: 'Bengaluru' },
-    { img: '../../assets/testinomials_female_icon.png', review: "I consulted Dr.Manisha (gastro general surgeon). Best in her field. And very helpful. Also consulted Dr.Anand Shankar, Very caring and motivating person. Thank you so much to both doctors and team.", name: 'Seema Katti', place: 'Bengaluru' },
-    { img: '../../assets/testinomials_female_icon.png', review: "We went here for a radiographs and the process was very smooth. Charges were also very reasonable. The infrastructure looks very promising and this hospital has a great future if they get a team of exceptional doctors.", name: 'Hema Rudrappa', place: 'Bengaluru' },
-    { img: '../../assets/testinomials_female_icon.png', review: "Excellent health care services with clean and hygienic conditions token of thanks to the doctors and excellent housekeeping Vinod, Rajini, Snega and others are very cooperating. Good catering and patient wellness. Overall great recovery ", name: 'Sholenkee Mitra', place: 'Bengaluru' },
-    { img: '../../assets/testinomials_male_icon.png', review: "I had a great experience at Rashtrotthana Hospital. The staff were extremely friendly and helpful and the facilities were modern and clean. My mother felt like she was in very safe hands throughout the procedure, thanks to their top-notch medical care. I would highly recommend this hospital to anyone looking for quality health care services.", name: 'Rajeev VK', place: 'California' }
+    { img: '../../assets/testinomials_female_icon.webp', review: "Good establishment for medical care. Patients are more likely to place their trust in a physician like Dr. Manisha who demonstrates real concern for her patients. Having the atmosphere of one's own home. exceptional attention paid to the maintaining of cleanliness, as well as really helpful and kind staff members. The entirety of this is satisfactory; but, I do have one suggestion: would it be possible for you to please open all of the other super speciality departments? Because of this, there will be no need for us to locate for another hospital because all of the amenities would be located in the same location. RR Nagar Bengaluru", name: 'Tejaswini Gowda', place: 'Bengaluru' },
+    { img: '../../assets/testinomials_male_icon.webp', review: "Two weeks ago, I visited the hospital for my brother's admission. It was a very clean atmosphere. and courteous employees... Doctors as well as nurses are very respectful and qualified", name: 'Sathya Narayana', place: 'Bengaluru' },
+    { img: '../../assets/testinomials_male_icon.webp', review: "I have admitted under Dr.Nishanth pai ayurveda, they have treated me very well. Service is too good. I came from Telangana for the treatment.I felt I'm in safe hands. Thank you", name: 'Anil Pawar', place: 'Bengaluru' },
+    { img: '../../assets/testinomials_female_icon.webp', review: "I consulted Dr.Manisha (gastro general surgeon). Best in her field. And very helpful. Also consulted Dr.Anand Shankar, Very caring and motivating person. Thank you so much to both doctors and team.", name: 'Seema Katti', place: 'Bengaluru' },
+    { img: '../../assets/testinomials_female_icon.webp', review: "We went here for a radiographs and the process was very smooth. Charges were also very reasonable. The infrastructure looks very promising and this hospital has a great future if they get a team of exceptional doctors.", name: 'Hema Rudrappa', place: 'Bengaluru' },
+    { img: '../../assets/testinomials_female_icon.webp', review: "Excellent health care services with clean and hygienic conditions token of thanks to the doctors and excellent housekeeping Vinod, Rajini, Snega and others are very cooperating. Good catering and patient wellness. Overall great recovery ", name: 'Sholenkee Mitra', place: 'Bengaluru' },
+    { img: '../../assets/testinomials_male_icon.webp', review: "I had a great experience at Rashtrotthana Hospital. The staff were extremely friendly and helpful and the facilities were modern and clean. My mother felt like she was in very safe hands throughout the procedure, thanks to their top-notch medical care. I would highly recommend this hospital to anyone looking for quality health care services.", name: 'Rajeev VK', place: 'California' }
   ];
 
   journeyData: any = [
     { title: 'Founded', description: 'December 2022, with a vision to deliver compassionate, high-quality healthcare.' },
     { title: 'Initial Milestone', description: 'Achieved NABH Entry Level Certification in December 2023.' },
     { title: 'Full Accreditation', description: 'Within 3 years, we reached NABH Full Level Accreditation - a rare feat with one of the fewest number of NCs in such a short time.' },
-    { title: 'Patient Care', description: '50,000+ happy patients served, reflecting our commitment to quality and compassionate healthcare.' },
+    { title: 'Patient Care', description: '1,00,000+ happy patients served, reflecting our commitment to quality and compassionate healthcare.' },
     { title: 'Surgeries', description: '3,000+ Successful Surgeries performed to date.' },
     { title: 'Specialty Clinics', description: 'Weekly Ano-rectal, Hernia & Liver Clinics and Sunday Clinics for the community.' },
     { title: 'Team', description: '90+ expert doctors across 25+ specialties dedicated to delivering excellence every day.' },
@@ -311,9 +321,9 @@ export class HomeComponent implements OnInit {
     { name: 'LCIS', image: 'assets/tie-up-page/LCIS.png' },
     { name: 'Durga Parameshwari Welfare Association', image: 'assets/tie-up-page/Durga-parameshwari-welfare-association.jpeg' },
     { name: 'Britania', image: 'assets/tie-up-page/Britania.jpeg' },
-    { name: 'Canara Syndicate Bank Retired Staff organisation (CSBRSO)', image: 'assets/tie-up-page/canara.png' },
-    { name: 'Prarthana.in.World School', image:'assets/tie-up-page/prarthana.png'},
-    { name: 'Toyota Kirloskar Motor Private Ltd.', image:'assets/tie-up-page/tkap.png'},
+    { name: 'Canara Syndicate Bank Retired Staff organisation (CSBRSO)', image: 'assets/tie-up-page/canara.webp' },
+    { name: 'Prarthana.in.World School', image:'assets/tie-up-page/prarthana.webp'},
+    { name: 'Toyota Kirloskar Motor Private Ltd.', image:'assets/tie-up-page/tkap.webp'},
 
   ];
 
@@ -326,9 +336,9 @@ export class HomeComponent implements OnInit {
     { name: 'Indo American High Breed Seeds', image: 'assets/tie-up-page/img-10.png' },
     { name: 'RNS', image: 'assets/tie-up-page/RNS.jpeg' },
     { name: 'RRWA', image: 'assets/tie-up-page/RRWA.jpeg' },
-    { name: 'Malenadu Janashakthi Vedike', image: 'assets/tie-up-page/malenadu-janashakthi-vedike.png' },
-    { name: 'Kodava Samaja (R)', image: 'assets/tie-up-page/kodava_samaja.png' },
-    { name: 'Sri RR Temple', image: 'assets/tie-up-page/ohm.png' },
+    { name: 'Malenadu Janashakthi Vedike', image: 'assets/tie-up-page/malenadu-janashakthi-vedike.webp' },
+    { name: 'Kodava Samaja (R)', image: 'assets/tie-up-page/kodava_samaja.webp' },
+    { name: 'Sri RR Temple', image: 'assets/tie-up-page/ohm.webp' },
 
   ]
 
@@ -337,12 +347,12 @@ export class HomeComponent implements OnInit {
     { name: 'Suguna Upper Crest', image: 'assets/tie-up-page/img-12.png' },
     { name: 'Indo American High Breed Seeds', image: 'assets/tie-up-page/img-13.png' },
     { name: 'Kanti Sweets', image: 'assets/tie-up-page/img-14.png' },
-    { name: 'Federal Bank', image: 'assets/tie-up-page/img-15.png' },
+    { name: 'Federal Bank', image: 'assets/tie-up-page/img-15.webp' },
     { name: 'TKG', image: 'assets/tie-up-page/TKG.png' },
     { name: 'Tata Promont', image: 'assets/tie-up-page/Tata-promont.jpeg' },
     { name: 'NCC', image: 'assets/tie-up-page/NCC.jpeg' },
-    { name: 'Vidyashekhtra Vidyapeeth Trust.', image: 'assets/tie-up-page/vidyakshetra.png' },
-    { name: 'Hiriya Nagareekara Vedika (R)', image: 'assets/tie-up-page/hiriya-nagarika.png' },
+    { name: 'Vidyashekhtra Vidyapeeth Trust.', image: 'assets/tie-up-page/vidyakshetra.webp' },
+    { name: 'Hiriya Nagareekara Vedika (R)', image: 'assets/tie-up-page/hiriya-nagarika.webp' },
 
     
   ]

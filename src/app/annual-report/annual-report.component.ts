@@ -17,7 +17,8 @@ export class AnnualReportComponent implements AfterViewInit {
   @ViewChildren('docCard') docCards!: QueryList<ElementRef<HTMLElement>>;
   @ViewChild('heading') heading!: ElementRef<HTMLElement>;
 
-  private isTouchDevice = window.matchMedia('(hover: none)').matches;
+  private isTouchDevice =
+    typeof window !== 'undefined' && window.matchMedia('(hover: none)').matches;
 
   constructor(
     private titleService: Title,
@@ -70,6 +71,8 @@ export class AnnualReportComponent implements AfterViewInit {
   }
 
   private setupScrollAnimation(): void {
+    // browser only (IntersectionObserver does not exist during server rendering)
+    if (typeof IntersectionObserver === 'undefined') return;
     // Optional: Add intersection observer for scroll animations
     const observer = new IntersectionObserver(
       (entries) => {

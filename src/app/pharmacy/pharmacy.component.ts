@@ -28,8 +28,8 @@ export class PharmacyComponent {
       {
         main_heading: 'Pharmacy',
         heading: 'Pharmacy',
-        image_1: 'rashtrotthana-hospital-24-hour-pharmacy.png',
-        image_2: '24x7-medicine-store-at-rashtrotthana-hospital.png',
+        image_1: 'rashtrotthana-hospital-24-hour-pharmacy.webp',
+        image_2: '24x7-medicine-store-at-rashtrotthana-hospital.webp',
         subFacilities: [{
           subHeading: 'Convenient Pharmacy Solutions at Rashtrotthana Hospital:',
           subContent: `Discover convenience and reliability with our 24X7 <a href="https://en.wikipedia.org/wiki/Pharmacy" target="_blank">Pharmacy</a> services at Rashtrotthana Hospital. Our pharmacy is committed to providing FDA-approved medications and prioritizes GMP-certified drugs to ensure your safety and well-being. With a focus on accessibility and affordability, we offer a 10% discount on outpatient drug prescriptions and vaccinations, making quality healthcare more accessible to all.`
@@ -40,15 +40,15 @@ export class PharmacyComponent {
         },
 
         ],
-        bg_image: 'pharmacy-services-near-me.png',
+        bg_image: 'pharmacy-services-near-me.webp',
         alt1: 'Rashtrotthana Hospital 24-Hour Pharmacy',
         alt2: '24/7 Medicine Store at Rashtrotthana Hospital',
         alt3: 'Pharmacy Services near me'
       }
     ];
-    this.sanitizedContent = this.sanitizer.bypassSecurityTrustHtml(this.facilities[0].subFacilities[0].subContent);
-    this.sanitizedContent1 = this.sanitizer.bypassSecurityTrustHtml(this.facilities[0].subFacilities[1].subContent);
-    this.sanitizedContent2 = this.sanitizer.bypassSecurityTrustHtml(this.facilities[0].subFacilities[2].subContent);
+    this.sanitizedContent = this.sanitizer.bypassSecurityTrustHtml(this.facilities[0]?.subFacilities?.[0]?.subContent ?? '');
+    this.sanitizedContent1 = this.sanitizer.bypassSecurityTrustHtml(this.facilities[0]?.subFacilities?.[1]?.subContent ?? '');
+    this.sanitizedContent2 = this.sanitizer.bypassSecurityTrustHtml(this.facilities[0]?.subFacilities?.[2]?.subContent ?? '');
   }
 
   chooseCards = [
@@ -109,7 +109,7 @@ export class PharmacyComponent {
   }
 
   visibleCards() {
-    const containerWidth = window.innerWidth;
+    const containerWidth = typeof window !== 'undefined' ? window.innerWidth : 1280;
     return Math.floor(containerWidth / (this.cardWidth + this.gap));
   }
 

@@ -20,6 +20,7 @@ export class BlogPostComponent implements AfterViewInit {
   leftBannerLink: string = '';
   buttonText: string = '';
   buttonUrl: string = '';
+  private bannerTimer?: ReturnType<typeof setInterval>;
   constructor(
     private route: ActivatedRoute,
     private blogService: BlogServiceService,
@@ -50,17 +51,21 @@ export class BlogPostComponent implements AfterViewInit {
         this.buttonText = this.post.acf.button_text || '';
         this.buttonUrl = this.post.acf.buttton_url || '';
       }
-      console.log(this.buttonText, this.buttonUrl)
-      setInterval(() => {
-        const tempImg = this.leftBannerUrl;
-        const tempLink = this.leftBannerLink;
+      // swap the side banners every 10s - browser only, a never-ending interval
+      // would stop server rendering (SSR) from finishing
+      if (typeof window !== 'undefined') {
+        clearInterval(this.bannerTimer);
+        this.bannerTimer = setInterval(() => {
+          const tempImg = this.leftBannerUrl;
+          const tempLink = this.leftBannerLink;
 
-        this.leftBannerUrl = this.rightBannerUrl;
-        this.leftBannerLink = this.rightBannerLink;
+          this.leftBannerUrl = this.rightBannerUrl;
+          this.leftBannerLink = this.rightBannerLink;
 
-        this.rightBannerUrl = tempImg;
-        this.rightBannerLink = tempLink;
-      }, 10000);
+          this.rightBannerUrl = tempImg;
+          this.rightBannerLink = tempLink;
+        }, 10000);
+      }
 
 
       if (this.post?.content?.rendered) {
@@ -96,27 +101,21 @@ export class BlogPostComponent implements AfterViewInit {
 
   }
 
+  /**
+   * Pulls the YouTube <iframe>s out of the post HTML, each wrapped in
+   * <div class="responsive-iframe">. Works on plain strings so it runs the same
+   * in the browser and during server rendering (SSR), where there is no `document`.
+   */
   private extractYouTubeIframes(content: string): string {
-    const div = document.createElement('div');
-    div.innerHTML = content;
-    const iframes = div.querySelectorAll('iframe');
+    const iframes = content.match(/<iframe\b[^>]*>[\s\S]*?<\/iframe>/gi) || [];
+    return iframes
+      .filter((iframe) => /\bsrc\s*=\s*["'][^"']*youtube\.com/i.test(iframe))
+      .map((iframe) => `<div class="responsive-iframe">${iframe}</div>`)
+      .join('');
+  }
 
-    const youtubeIframes = Array.from(iframes).filter((iframe) => {
-      const src = iframe.getAttribute('src');
-      return src && src.includes('youtube.com');
-    });
-
-    const wrapperDiv = document.createElement('div');
-    wrapperDiv.classList.add('youtube-videos-container');
-
-    youtubeIframes.forEach((iframe) => {
-      const responsiveWrapper = document.createElement('div');
-      responsiveWrapper.className = 'responsive-iframe';
-      responsiveWrapper.appendChild(iframe.cloneNode(true));
-      wrapperDiv.appendChild(responsiveWrapper);
-    });
-
-    return wrapperDiv.innerHTML;
+  ngOnDestroy() {
+    clearInterval(this.bannerTimer);
   }
 
   ngAfterViewInit() {
@@ -178,6 +177,10 @@ export class BlogPostComponent implements AfterViewInit {
       }
     `;
     this.renderer.appendChild(this.el.nativeElement, style);
+
+    // banner hide/show and iframe sizing need the real DOM - browser only
+    if (typeof window === 'undefined') return;
+
     setTimeout(() => {
       const footer = document.getElementById('global-footer');
 

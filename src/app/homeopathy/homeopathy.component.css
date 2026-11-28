@@ -12,7 +12,7 @@
     display: flex;
     align-items: end;
     flex-direction: column;
-    background-image: url('../../assets/homeopathy/con_1_bg.png');
+    background-image: url('../../assets/homeopathy/con_1_bg.webp');
     background-size: cover;
     /* This ensures the image covers the entire screen */
     background-position: center;
@@ -727,7 +727,7 @@
     .container_1 {
         width: 100%;
         padding: 6% 0 6% 8%;
-        background-image: url('../../assets/homeopathy/rashtrotthana-hospital-natural-homeopathic-treatments.png');
+        background-image: url('../../assets/homeopathy/rashtrotthana-hospital-natural-homeopathic-treatments.webp');
         /* background-size: cover; */
         align-items: start;
     }

@@ -28,9 +28,9 @@ export class OperationTheatreComponent {
         heading: 'Operation Theatre',
         content: `Rashtrotthana Hospital’s Operation Theatre (OT) facilities are designed to support <a href="https://en.wikipedia.org/wiki/Surgery" target="_blank">complex surgeries</a> with precision and safety. With five major and one minor modular OT, our facility is fully equipped with advanced medical technology, ensuring all essential surgical procedures are carried out seamlessly. Our modular OTs meet high standards of hygiene, efficiency and safety, making them ideal for various major surgeries across specialities. Each OT is staffed by certified and experienced professionals trained to manage surgical needs round the clock.`,
         content_1: 'Our OT facility prioritizes patient safety and optimal outcomes by maintaining stringent infection control measures and utilizing state-of-the-art equipment for high precision. The dedicated OT staff, including expert surgeons, anesthesiologists and nurses are committed to providing reliable and compassionate care. Rashtrotthana Hospital’s modular OT setup ensures patients have access to top-tier surgical services, reinforcing our mission to deliver accessible, high-quality healthcare in Bangalore.',
-        image_1: 'best-surgical-facilities-in-bangalore-rashtrotthana-hospital.png',
-        image_2: 'advanced-surgical-care-at-rashtrotthana-hospital.png',
-        bg_image: 'facilities-bg.png',
+        image_1: 'best-surgical-facilities-in-bangalore-rashtrotthana-hospital.webp',
+        image_2: 'advanced-surgical-care-at-rashtrotthana-hospital.webp',
+        bg_image: 'facilities-bg.webp',
         alt1: 'Best Surgical Facilities in Bangalore - Rashtrotthana Hospital',
         alt2: 'Advanced Surgical Care at Rashtrotthana Hospital',
         alt3: 'Rashtrotthana Hospital for Best Surgery Services',
@@ -99,7 +99,7 @@ export class OperationTheatreComponent {
   }
 
   visibleCards() {
-    const containerWidth = window.innerWidth;
+    const containerWidth = typeof window !== 'undefined' ? window.innerWidth : 1280;
     return Math.floor(containerWidth / (this.cardWidth + this.gap));
   }
 

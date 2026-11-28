@@ -53,7 +53,7 @@ export class NewResearchPageComponent {
 
   researchTeam = [
     {
-      image: "../../assets/Dr-Kavya-Research.png",
+      image: "../../assets/Dr-Kavya-Research.webp",
       name: "Dr. Kavya N ",
       qualification: "BAMS, MD (Ay), (PhD)",
       designation: "Research Manager",
@@ -65,7 +65,7 @@ export class NewResearchPageComponent {
     },
     
     {
-      image: "../../assets/vrinda.png",
+      image: "../../assets/vrinda.webp",
       name: "Dr. Vrinda",
       qualification: "BAMS MD (Ayu)",
       designation: "Research Officer",
@@ -77,7 +77,7 @@ export class NewResearchPageComponent {
     },
     
     {
-      image: "../../assets/Chaitra.png",
+      image: "../../assets/Chaitra.webp",
       name: "Dr. Chaithra Rao P",
       qualification: " BAMS, MD (Ayu)",
       designation: "Research Assistant",
@@ -88,7 +88,7 @@ export class NewResearchPageComponent {
       role_2: "Research Assistant"
     },
     {
-      image: "../../assets/gopika.png",
+      image: "../../assets/gopika.webp",
       name: "Dr. Gopika. C",
       qualification: "BAMS, MD (Ayu), CRN",
       designation: "Research Assistant",

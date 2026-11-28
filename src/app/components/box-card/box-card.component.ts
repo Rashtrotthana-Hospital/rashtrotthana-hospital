@@ -18,7 +18,8 @@ export class BoxCardComponent {
 @Input() alt: string = '';
 
 constructor(){
-  this.screenWidth = window.innerWidth;
+  // desktop width on the server (SSR); the real width in the browser
+  this.screenWidth = typeof window !== 'undefined' ? window.innerWidth : 1280;
 }
 @HostListener('window:resize', ['$event'])
 onResize(event: any) {
@@ -30,7 +31,7 @@ onButtonClick() {
 
 hover_image:any ={
   'default': 'assets/sheild_num.png',
-  'In patient facility': 'assets/hover-facility-1.png',
+  'In patient facility': 'assets/hover-facility-1.webp',
   'Emergency & Trauma Care': 'assets/naturopathy-outline.png',
   'Pharmacy': 'assets/medicine-outline.png',
   'Ambulance Services': 'assets/ayurveda-outline.png',

@@ -121,7 +121,7 @@ line-height: 36px; /* 225% */
     top: 0px;
 }
 .facility-container{
-    background: url('../../assets/facilities-bg.png')  no-repeat;
+    background: url('../../assets/facilities-bg.webp')  no-repeat;
 }
 .heading{
 position: relative;

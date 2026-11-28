@@ -251,7 +251,7 @@
 }
 @media only screen and (max-width:600px){
     .gm_poster{
-        background-image: url('../../assets/modern-medicine-sub-res-bg.png');
+        background-image: url('../../assets/modern-medicine-sub-res-bg.webp');
         background-size: cover;
         height: 28vh;
         background-repeat: no-repeat;

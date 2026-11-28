@@ -38,7 +38,7 @@ export class EmergencyMedicineComponent {
         heading: 'Emergency Medicine',
         content_1:
           'Our department also focuses on preventive measures, conducting educational initiatives to raise awareness about emergency preparedness and response. From managing minor injuries to complex, multi-disciplinary interventions, we emphasize compassionate, patient-centered care. We aim to support families during distressing times and ensure that each patient receives rapid treatment with the highest level of medical professionalism. By fostering collaborations with other departments and continuously improving our protocols, the Emergency Medicine Department at Rashtrotthana Hospital remains a trusted choice for emergency healthcare in Bangalore.',
-        image: 'best_emergency_medicine_treatment_in_bengaluru.png',
+        image: 'best_emergency_medicine_treatment_in_bengaluru.webp',
         alt: 'Best Emergency Medicine Treatment in Bengaluru',
         Doctors: [
           {
@@ -74,7 +74,7 @@ export class EmergencyMedicineComponent {
       id: 2,
       name: 'Dr. Srinivas Siddeshwar',
       experience: '8+ Years',
-      image: 'assets/new-doctor-imgs/JMRH-Dr-shrinivas-emergency.png',
+      image: 'assets/new-doctor-imgs/JMRH-Dr-shrinivas-emergency.webp',
       slug: '/doctor/dr-srinivas-siddeshwar',
     },
   ];

@@ -180,7 +180,7 @@ export class ModernMedicineComponent {
     },
     {
       name: 'card',
-      image: '../../assets/rheumatology-bangalore.png',
+      image: '../../assets/rheumatology-bangalore.webp',
       title: 'Rheumatology',
       button_text: 'Read More',
       route:'rheumatology-hospital-bangalore',
@@ -188,7 +188,7 @@ export class ModernMedicineComponent {
     },
     {
       name: 'card',
-      image: '../../assets/vascular-bangalore.png',
+      image: '../../assets/vascular-bangalore.webp',
       title: 'Vascular Surgeries',
       button_text: 'Read More',
       route:'best-vascular-surgery-hospital-in-bangalore',
@@ -216,7 +216,7 @@ export class ModernMedicineComponent {
     { image: 'assets/best_oncology_hospital_in_rrnagar.png' },
     { image: 'assets/best_anesthesiology_hospital_in_rrnagar.png' },
     { image: 'assets/best_emergency_medicine_hospital_in_rrnagar.png' },
-    { image: 'assets/rheumatology-treatment.png'},
+    { image: 'assets/rheumatology-treatment.webp'},
     { image: 'assets/best-vascular-surgery-hospital-in-bangalore.png' }
   ];
   activeHoverIndex: number | null = null;

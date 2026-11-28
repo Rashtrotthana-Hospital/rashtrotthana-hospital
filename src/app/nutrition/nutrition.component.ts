@@ -28,8 +28,8 @@ export class NutritionComponent {
     {
       main_heading: 'Clinical Nutrition & Dietetics',
       heading: 'Clinical Nutrition & Dietetics',
-      image_1: 'nutrition-service-1.png',
-      image_2: 'nutrition-service-2.png',
+      image_1: 'nutrition-service-1.webp',
+      image_2: 'nutrition-service-2.webp',
       subFacilities: [
         {
           subHeading: 'Optimizing Health Through Nutrition at Rashtrotthana Hospital:',
@@ -122,7 +122,7 @@ export class NutritionComponent {
   }
 
   visibleCards() {
-    const containerWidth = window.innerWidth;
+    const containerWidth = typeof window !== 'undefined' ? window.innerWidth : 1280;
     return Math.floor(containerWidth / (this.cardWidth + this.gap));
   }
 
@@ -161,13 +161,13 @@ export class NutritionComponent {
       docalt: 'Ms. Archana Karthick | Best Clinical Dietitian in Bangalore | Rashtrotthana Hospital | Rajarajeshwari Nagar Bangalore'
     },
     {
-      doctor_image: 'assets/new-doctor-imgs/JMRH-Dr-dharanika-img.png',
+      doctor_image: 'assets/new-doctor-imgs/JMRH-Dr-dharanika-img.webp',
       doctor_name: 'Ms. Dharanika Devaraj',
       experience: "3+",
       docalt: 'Ms. Dharanika Devaraj | Best Clinical Dietitian in Bangalore | Rashtrotthana Hospital | Rajarajeshwari Nagar Bangalore'
     },
     {
-      doctor_image: 'assets/new-doctor-imgs/JMRH-Dr-bilwashree-img.png',
+      doctor_image: 'assets/new-doctor-imgs/JMRH-Dr-bilwashree-img.webp',
       doctor_name: 'Ms. Bilwashree Hegde',
       experience: "1",
       docalt: 'Ms. Bilwashree Hegde | Best Clinical Dietitian in Bangalore | Rashtrotthana Hospital | Rajarajeshwari Nagar Bangalore'

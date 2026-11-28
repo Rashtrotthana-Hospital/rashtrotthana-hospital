@@ -42,27 +42,27 @@ export class WorkshopGalleryComponent implements AfterViewInit, OnDestroy {
     { src: 'assets/swastya-page/Gallery/img-12.png', alt: 'Workshop gallery — photo 12' },
     { src: 'assets/swastya-page/Gallery/img-13.png', alt: 'Workshop gallery — photo 13' },
     { src: 'assets/swastya-page/Gallery/img-14.png', alt: 'Workshop gallery — photo 14' },
-    { src: 'assets/swastya-page/Gallery/img-15.png', alt: 'Workshop gallery — photo 15' },
+    { src: 'assets/swastya-page/Gallery/img-15.webp', alt: 'Workshop gallery — photo 15' },
     { src: 'assets/swastya-page/Gallery/img-16.png', alt: 'Workshop gallery — photo 16' },
-    { src: 'assets/swastya-page/Gallery/img-17.png', alt: 'Workshop gallery — photo 17' },
-    { src: 'assets/swastya-page/Gallery/img-19.png', alt: 'Workshop gallery — photo 19' },
-    { src: 'assets/swastya-page/Gallery/img-20.png', alt: 'Workshop gallery — photo 20' },
-    { src: 'assets/swastya-page/Gallery/img-21.png', alt: 'Workshop gallery — photo 21' },
-    { src: 'assets/swastya-page/Gallery/img-22.png', alt: 'Workshop gallery — photo 22' },
-    { src: 'assets/swastya-page/Gallery/img-23.png', alt: 'Workshop gallery — photo 23' },
-    { src: 'assets/swastya-page/Gallery/img-24.png', alt: 'Workshop gallery — photo 24' },
-    { src: 'assets/swastya-page/Gallery/img-25.png', alt: 'Workshop gallery — photo 25' },
-    { src: 'assets/swastya-page/Gallery/img-26.png', alt: 'Workshop gallery — photo 26' },
-    { src: 'assets/swastya-page/Gallery/img-27.png', alt: 'Workshop gallery — photo 27' },
-    { src: 'assets/swastya-page/Gallery/img-29.png', alt: 'Workshop gallery — photo 29' },
-    { src: 'assets/swastya-page/Gallery/img-30.png', alt: 'Workshop gallery — photo 30' },
-    { src: 'assets/swastya-page/Gallery/img-31.png', alt: 'Workshop gallery — photo 31' },
-    { src: 'assets/swastya-page/Gallery/img-32.png', alt: 'Workshop gallery — photo 32' },
-    { src: 'assets/swastya-page/Gallery/img-33.png', alt: 'Workshop gallery — photo 33' },
-    { src: 'assets/swastya-page/Gallery/img-34.png', alt: 'Workshop gallery — photo 34' },
-    { src: 'assets/swastya-page/Gallery/img-35.png', alt: 'Workshop gallery — photo 35' },
-    { src: 'assets/swastya-page/Gallery/img-36.png', alt: 'Workshop gallery — photo 36' },
-    { src: 'assets/swastya-page/Gallery/img-37.png', alt: 'Workshop gallery — photo 37' },
+    { src: 'assets/swastya-page/Gallery/img-17.webp', alt: 'Workshop gallery — photo 17' },
+    { src: 'assets/swastya-page/Gallery/img-19.webp', alt: 'Workshop gallery — photo 19' },
+    { src: 'assets/swastya-page/Gallery/img-20.webp', alt: 'Workshop gallery — photo 20' },
+    { src: 'assets/swastya-page/Gallery/img-21.webp', alt: 'Workshop gallery — photo 21' },
+    { src: 'assets/swastya-page/Gallery/img-22.webp', alt: 'Workshop gallery — photo 22' },
+    { src: 'assets/swastya-page/Gallery/img-23.webp', alt: 'Workshop gallery — photo 23' },
+    { src: 'assets/swastya-page/Gallery/img-24.webp', alt: 'Workshop gallery — photo 24' },
+    { src: 'assets/swastya-page/Gallery/img-25.webp', alt: 'Workshop gallery — photo 25' },
+    { src: 'assets/swastya-page/Gallery/img-26.webp', alt: 'Workshop gallery — photo 26' },
+    { src: 'assets/swastya-page/Gallery/img-27.webp', alt: 'Workshop gallery — photo 27' },
+    { src: 'assets/swastya-page/Gallery/img-29.webp', alt: 'Workshop gallery — photo 29' },
+    { src: 'assets/swastya-page/Gallery/img-30.webp', alt: 'Workshop gallery — photo 30' },
+    { src: 'assets/swastya-page/Gallery/img-31.webp', alt: 'Workshop gallery — photo 31' },
+    { src: 'assets/swastya-page/Gallery/img-32.webp', alt: 'Workshop gallery — photo 32' },
+    { src: 'assets/swastya-page/Gallery/img-33.webp', alt: 'Workshop gallery — photo 33' },
+    { src: 'assets/swastya-page/Gallery/img-34.webp', alt: 'Workshop gallery — photo 34' },
+    { src: 'assets/swastya-page/Gallery/img-35.webp', alt: 'Workshop gallery — photo 35' },
+    { src: 'assets/swastya-page/Gallery/img-36.webp', alt: 'Workshop gallery — photo 36' },
+    { src: 'assets/swastya-page/Gallery/img-37.webp', alt: 'Workshop gallery — photo 37' },
     { src: 'assets/swastya-page/Gallery/img-38.jpg', alt: 'Workshop gallery — photo 38' },
     { src: 'assets/swastya-page/Gallery/img-39.jpg', alt: 'Workshop gallery — photo 39' },
     { src: 'assets/swastya-page/Gallery/img-40.jpg', alt: 'Workshop gallery — photo 40' },
@@ -166,6 +166,8 @@ export class WorkshopGalleryComponent implements AfterViewInit, OnDestroy {
   private resizeHandler = () => this.measureLoop();
 
   ngAfterViewInit() {
+    // marquee measuring + animation are browser only (not available in SSR)
+    if (typeof window === 'undefined') return;
     this.measureLoop();
     window.addEventListener('resize', this.resizeHandler, { passive: true });
     // Run the marquee outside Angular so each frame doesn't trigger CD
@@ -176,6 +178,7 @@ export class WorkshopGalleryComponent implements AfterViewInit, OnDestroy {
   }
 
   ngOnDestroy() {
+    if (typeof window === 'undefined') return;
     window.removeEventListener('resize', this.resizeHandler);
     if (this.rafId) cancelAnimationFrame(this.rafId);
   }

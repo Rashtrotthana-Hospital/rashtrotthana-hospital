@@ -2,7 +2,9 @@
     left: 3rem;
     position: relative;
     width: 350px;
-    height: 558px;
+    /* grows when a long name or department wraps, so the buttons stay inside */
+    min-height: 558px;
+    height: auto;
     flex-shrink: 0;
     border-radius: 20px;
     background: #FFF;
@@ -26,7 +28,10 @@ border-radius: 20px;
     border-radius: 20px;
 /* background: #FFF; */
 width: 347px;
-height: 228px;
+min-height: 228px;
+height: auto;
+padding-bottom: 1.5rem;
+box-sizing: border-box;
 flex-shrink: 0;
 text-align: center;
 }

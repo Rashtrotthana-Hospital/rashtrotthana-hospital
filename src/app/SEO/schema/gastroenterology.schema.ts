@@ -47,16 +47,17 @@ export const GASTROENTEROLOGY_SCHEMA = {
       ],
     },
 
-    {
-      '@type': 'Physician',
-      name: 'Dr. Man Mohan U. S',
-      medicalSpecialty: 'Gastroenterology',
-      yearsOfExperience: '10',
-      affiliation: {
-        '@type': 'Hospital',
-        name: 'Rashtrotthana Hospital',
-      },
-    },
+    // HIDDEN FROM WEBSITE - uncomment to restore
+    // {
+    //   '@type': 'Physician',
+    //   name: 'Dr. Man Mohan U. S',
+    //   medicalSpecialty: 'Gastroenterology',
+    //   yearsOfExperience: '10',
+    //   affiliation: {
+    //     '@type': 'Hospital',
+    //     name: 'Rashtrotthana Hospital',
+    //   },
+    // },
 
     {
       '@type': 'BreadcrumbList',
@@ -90,7 +91,7 @@ export const GASTROENTEROLOGY_SCHEMA = {
           name: 'Who is the best gastroenterologist in RR Nagar Bangalore?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Dr. Man Mohan U. S is an experienced gastroenterologist at Rashtrotthana Hospital treating digestive disorders such as stomach pain, acidity, liver diseases and gastritis.',
+            text: 'The gastroenterology team at Rashtrotthana Hospital treats digestive disorders such as stomach pain, acidity, liver diseases and gastritis.',
           },
         },
 
@@ -117,7 +118,7 @@ export const GASTROENTEROLOGY_SCHEMA = {
           name: 'Where can I find a stomach specialist in RR Nagar Bangalore?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Dr. Man Mohan U. S at Rashtrotthana Hospital provides specialized care for stomach disorders, acidity and digestive diseases.',
+            text: 'The gastroenterology department at Rashtrotthana Hospital provides specialized care for stomach disorders, acidity and digestive diseases.',
           },
         },
 

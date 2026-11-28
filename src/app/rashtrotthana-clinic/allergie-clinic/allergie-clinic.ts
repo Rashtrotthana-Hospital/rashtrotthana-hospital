@@ -25,7 +25,7 @@ export class AllergieClinic {
     experience: '12+ Years',
     timings: 'Every Friday, 3 PM – 4 PM',
     speciality: 'ENT & Allergy Care',
-    image: 'assets/Doc-Inv-Page/dr-sandhya-s-sq.png',
+    image: 'assets/Doc-Inv-Page/dr-sandhya-s-sq.webp',
     slug: 'dr-sandhya-s-patil',
 
     icons: {

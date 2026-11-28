@@ -76,7 +76,7 @@ export class ProctologyComponent {
   whyCards: WhyCard[] = [
     {
       num: '01',
-      icon: 'assets/sheild-icon-1.png',
+      icon: 'assets/sheild-icon-1.webp',
       iconAlt: 'Advanced Piles Surgery',
       title: 'Laser & Minimally Invasive Piles Surgery Experts',
       sub: 'Advanced laser and stapler techniques for piles - precise, virtually painless and performed by experienced colorectal surgeons.',
@@ -89,7 +89,7 @@ export class ProctologyComponent {
     },
     {
       num: '02',
-      icon: 'assets/insurance-icon-1.png',
+      icon: 'assets/insurance-icon-1.webp',
       iconAlt: 'Cashless Insurance Support',
       title: 'Cashless Insurance & Transparent Billing',
       sub: 'Affordable piles surgery in Bangalore with seamless insurance coordination and honest, upfront pricing.',
@@ -102,7 +102,7 @@ export class ProctologyComponent {
     },
     {
       num: '03',
-      icon: 'assets/location-icon-1.png',
+      icon: 'assets/location-icon-1.webp',
       iconAlt: 'Convenient Location Bangalore',
       title: 'Convenient Location & Complete Post-Op Care',
       sub: 'Located in Rajarajeshwari Nagar, Bangalore - easily accessible, with dietary and post-operative guidance for smooth recovery.',
@@ -186,7 +186,7 @@ export class ProctologyComponent {
   }
  
   ngOnDestroy(): void {
-    document.body.classList.remove('modal-body-lock');
+    if (typeof document !== 'undefined') document.body.classList.remove('modal-body-lock');
   }
  
   // ── FAQ data ─────────────────────────────────────────────

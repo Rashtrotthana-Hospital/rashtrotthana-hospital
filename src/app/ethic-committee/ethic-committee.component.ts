@@ -20,7 +20,7 @@ export class EthicCommitteeComponent {
         role_2 : "Chair Person" 
       },
       {
-        image : "../../assets/member_2.png",
+        image : "../../assets/member_2.webp",
         name : "Dr. Swarnarekha Bhat",
         qualification : "MBBS, MD (PAEDIATRICS)",
         designation : "Chair Person",
@@ -31,7 +31,7 @@ export class EthicCommitteeComponent {
         role_2 : "Member Secretary" 
       },
       {
-        image : "../../assets/member_13.png",
+        image : "../../assets/member_13.webp",
         name : "Dr. Vinodkumar T. G Nair",
         qualification : "BAMS",
         designation : "Senior Scientist",
@@ -43,7 +43,7 @@ export class EthicCommitteeComponent {
         role_2 : "Member"
       },
       {
-        image : "../../assets/member_3.png",
+        image : "../../assets/member_3.webp",
         name : "Dr. T. N Sathyaprabha",
         qualification : "MBBS, MD, PhD",
         designation : "Professor",
@@ -54,7 +54,7 @@ export class EthicCommitteeComponent {
         role_2 : "Basic Medical Scientist"
       },
       {
-        image : "../../assets/member_4.png",
+        image : "../../assets/member_4.webp",
         name : "Dr. Bhagya V Rao",
         qualification : "B Pharm, M Pharm, PhD",
         designation : "Associate Professor",
@@ -65,7 +65,7 @@ export class EthicCommitteeComponent {
         role_2 : "Basic Medical Scientist "
       },
       {
-        image : "../../assets/member_5.png",
+        image : "../../assets/member_5.webp",
         name : "Dr. Neetina Kumar Patil",
         qualification : "BAMS, PhD",
         designation : "Associate Professor",
@@ -76,7 +76,7 @@ export class EthicCommitteeComponent {
         role_2 : "Clinician"
       },
       {
-        image : "../../assets/member_6.png",
+        image : "../../assets/member_6.webp",
         name : "Dr. Shreelakshmi G",
         qualification : "MBBS, MD",
         designation : "Consultant",
@@ -87,7 +87,7 @@ export class EthicCommitteeComponent {
         role_2 : "Clinician"
       },
       {
-        image : "../../assets/member_7.png",
+        image : "../../assets/member_7.webp",
         name : "Dr. Suchithra S Patil",
         qualification : "BAMS, MD, PhD",
         designation : "Assistant Professor",
@@ -98,7 +98,7 @@ export class EthicCommitteeComponent {
         role_2 : "Clinician"
       },
       {
-        image : "../../assets/member_12.png",
+        image : "../../assets/member_12.webp",
         name : "Dr. Shubha Madhusudhan",
         qualification : "PhD in Psychology",
         designation : "Senior Clinical Psychologist and Director",
@@ -109,7 +109,7 @@ export class EthicCommitteeComponent {
         role_2 : "Member"
       },
       {
-        image : "../../assets/member_8.png",
+        image : "../../assets/member_8.webp",
         name : "Dr. Jagdisha Sharma",
         qualification : "",
         designation : "Social activist and Writer",
@@ -120,7 +120,7 @@ export class EthicCommitteeComponent {
         role_2 : "Social Scientist"
       },
       {
-        image : "../../assets/member_11.png",
+        image : "../../assets/member_11.webp",
         name : "Adv. Vishwajith K",
         qualification : "",
         designation : "Advocate",
@@ -131,7 +131,7 @@ export class EthicCommitteeComponent {
         role_2 : "Legal Expert"
       },
       {
-        image : "../../assets/member_9.png",
+        image : "../../assets/member_9.webp",
         name : "Dr. Subrahmanya Bharati Konale",
         qualification : "",
         designation : "Chair Man",
@@ -142,7 +142,7 @@ export class EthicCommitteeComponent {
         role_2 : "Social Scientist"
       },
       {
-        image : "../../assets/member_10.png",
+        image : "../../assets/member_10.webp",
         name : "Mr. Durganna D",
         designation : "Rt. Teacher",
         address : "",
@@ -155,7 +155,7 @@ export class EthicCommitteeComponent {
 
   researchTeam = [
     {
-      image : "../../assets/member_16.png",
+      image : "../../assets/member_16.webp",
       name : "Dr. Sooraj Mohan R",
       qualification : "BAMS",
       designation : "Research Officer",
@@ -166,7 +166,7 @@ export class EthicCommitteeComponent {
       role_2 : "Research Officer"
     },
     {
-      image : "../../assets/member_14.png",
+      image : "../../assets/member_14.webp",
       name : "Dr. Rohith K. R",
       qualification : "BAMS",
       designation : "Research Co-ordinator",

@@ -23,7 +23,8 @@ export class DonationComponent implements OnInit {
     this.donationTracker.openDonatePage(source);
   }
   ngOnInit() {
-    AOS.init();
+    // AOS animates in the browser only (not during server rendering)
+    if (typeof window !== 'undefined') AOS.init();
     this.titleService.setTitle("Support Healthcare | Donate to Rashtrotthana Hospital");  
 
     this.metaService.updateTag({ name: 'description', content: 'Contribute to quality healthcare by donating to Rashtrotthana Hospital in Bangalore. Your support makes a difference in patient care.' });

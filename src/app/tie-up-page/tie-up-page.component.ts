@@ -28,6 +28,8 @@ export class TieUpPageComponent {
   }
 
   loadElfsightScript() {
+    // the reviews widget is loaded in the browser only (not during server rendering)
+    if (typeof document === 'undefined') return;
     // Check if script already exists to avoid duplicates
     if (!document.querySelector('script[src="https://elfsightcdn.com/platform.js"]')) {
       const script = this.renderer.createElement('script');
@@ -96,10 +98,10 @@ export class TieUpPageComponent {
     { name: 'Lalith Castle International School', image: 'assets/tie-up-page/LCIS.png' },
     { name: 'Sri Durga Parameshwari Layout Owner Welfare Association (SDPLOWA)', image: 'assets/tie-up-page/Durga-parameshwari-welfare-association.jpeg' },
     { name: 'Britannia Industries', image: 'assets/tie-up-page/Britania.jpeg' },
-    { name: 'Canara Syndicate Bank Retired Staff organisation (CSBRSO)', image: 'assets/tie-up-page/canara.png' },
-    { name: 'Prarthana.in.World School', image:'assets/tie-up-page/prarthana.png'},
-    { name: 'Toyota Kirloskar Motor Private Ltd.', image:'assets/tie-up-page/tkap.png'},
-    { name: 'Hiriya Nagareekara Vedika (R)', image: 'assets/tie-up-page/hiriya-nagarika.png' },
+    { name: 'Canara Syndicate Bank Retired Staff organisation (CSBRSO)', image: 'assets/tie-up-page/canara.webp' },
+    { name: 'Prarthana.in.World School', image:'assets/tie-up-page/prarthana.webp'},
+    { name: 'Toyota Kirloskar Motor Private Ltd.', image:'assets/tie-up-page/tkap.webp'},
+    { name: 'Hiriya Nagareekara Vedika (R)', image: 'assets/tie-up-page/hiriya-nagarika.webp' },
   ];
 
 
@@ -111,16 +113,16 @@ export class TieUpPageComponent {
     { name: 'Suguna Upper Crest', image: 'assets/tie-up-page/img-11.png' },
     { name: 'Suguna Pristine Square', image: 'assets/tie-up-page/img-12.png' },
     { name: 'Vijaya Bharathi Vidhyalaya', image: 'assets/tie-up-page/img-13.png' },
-    { name: 'Nimhans', image: "assets/tie-up-page/img-15.png" },
+    { name: 'Nimhans', image: "assets/tie-up-page/img-15.webp" },
     { name: 'The Kingdom College', image: "assets/tie-up-page/TKG.png" },
     { name: `NCC GP HQ 'A' Bengaluru 4/28`, image: "assets/tie-up-page/NCC.jpeg" },
     { name: 'Tata Promont', image: "assets/tie-up-page/Tata-promont.jpeg" },
     { name: 'RR Nagar Welfare Association', image: "assets/tie-up-page/RRWA.jpeg" },
     { name: 'RNS First Grade College', image: 'assets/tie-up-page/RNS.jpeg' },
-    { name: 'Malenadu Janashakthi Vedike', image: 'assets/tie-up-page/malenadu-janashakthi-vedike.png' },
-    { name: 'Kodava Samaja (R)', image: 'assets/tie-up-page/kodava_samaja.png' },
-    { name: 'Sri RR Temple', image: 'assets/tie-up-page/ohm.png' },
-    { name: 'Vidyashekhtra Vidyapeeth Trust.', image: 'assets/tie-up-page/vidyakshetra.png' },
+    { name: 'Malenadu Janashakthi Vedike', image: 'assets/tie-up-page/malenadu-janashakthi-vedike.webp' },
+    { name: 'Kodava Samaja (R)', image: 'assets/tie-up-page/kodava_samaja.webp' },
+    { name: 'Sri RR Temple', image: 'assets/tie-up-page/ohm.webp' },
+    { name: 'Vidyashekhtra Vidyapeeth Trust.', image: 'assets/tie-up-page/vidyakshetra.webp' },
   ];
 
 

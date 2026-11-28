@@ -50,7 +50,7 @@ formdoctors = ['Dr. Sunil Kumar C', 'Dr. Sandhya S. Patil'];
     {
       id: 3,
       name: 'Dr. Sunil Kumar C',
-      image: 'assets/Doc-Inv-Page/Dr-Sunil.png',
+      image: 'assets/Doc-Inv-Page/Dr-Sunil.webp',
       qualification: 'MS ENT, DHM, IFAAM',
       experience: '14+',
       speciality: 'ENT',
@@ -59,7 +59,7 @@ formdoctors = ['Dr. Sunil Kumar C', 'Dr. Sandhya S. Patil'];
     {
       id: 4,
       name: 'Dr. Sandhya S. Patil',
-      image: 'assets/dr-sandhaya.png',
+      image: 'assets/dr-sandhaya.webp',
       qualification: 'MBBS, DLO, DNB (ENT), AASC',
       experience: '12+',
       speciality: 'ENT',

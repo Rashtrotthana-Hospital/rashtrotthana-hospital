@@ -21,8 +21,8 @@ export class PaediatricsComponent {
 
     this.metaService.updateTag({ name: 'keywords', content: 'best child hospital near me,paediatrician, children, kids, child\'s health, paediatrics, neonatology, baby, newborn' });
 
-    this.sanitizedContent = this.sanitizer.bypassSecurityTrustHtml(this.specialities[0].content);
-    this.sanitizedContent1 = this.sanitizer.bypassSecurityTrustHtml(this.specialities[0].content_1);
+    this.sanitizedContent = this.sanitizer.bypassSecurityTrustHtml(this.specialities[0]?.content ?? '');
+    this.sanitizedContent1 = this.sanitizer.bypassSecurityTrustHtml(this.specialities[0]?.content_1 ?? '');
   }
 
   doctors = [
@@ -40,16 +40,22 @@ export class PaediatricsComponent {
       docalt: 'Major (Dr.) Ashish S. Mallige | Best Pediatrician in Bangalore | Rashtrotthana Hospital'
     },
     {
-      doctor_image: 'assets/new-doctor-imgs/JMRH-Dr-Surabhi-img.png',
+      doctor_image: 'assets/new-doctor-imgs/JMRH-Dr-Surabhi-img.webp',
       doctor_name: 'Dr. Surabhi H. S',
       experience: "4",
       docalt: 'Dr. Surabhi H. S | Best Pediatrician in Bangalore | Rashtrotthana Hospital'
     },
     {
-      doctor_image: 'assets/new-doctor-imgs/dr-priyanka-k-p.png',
+      doctor_image: 'assets/new-doctor-imgs/dr-priyanka-k-p.webp',
       doctor_name: 'Dr. Priyanka K P',
       experience: "8+",
       docalt: 'Dr. Priyanka K P | Best Pediatrician in Bangalore | Rashtrotthana Hospital'
+    },
+    {
+      doctor_image: '/assets/dr-squadron-leader-ravi-joshi.webp',
+      doctor_name: 'Dr. (Squadron Leader) Ravi Joshi',
+      experience: "19+",
+      docalt: 'Dr. (Squadron Leader) Ravi Joshi | Paediatric Haemato-Oncologist in Bangalore | Rashtrotthana Hospital'
     }
   ]
 

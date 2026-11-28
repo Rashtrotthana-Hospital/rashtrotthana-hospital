@@ -132,13 +132,13 @@ export class SpecialityCarouselComponent {
       slug: '/specialities/best-emergency-medicine-hospital-in-bangalore'
     },
     {
-      image: '../../assets/rheumatology-bangalore.png',
+      image: '../../assets/rheumatology-bangalore.webp',
       alt: 'Rashtrotthana Hospital | Best Rheumatology Hospital in Bangalore',
       title: 'Rheumatology',
       slug: '/specialities/rheumatology-hospital-bangalore'
     },
     {
-      image: '../../assets/vascular-bangalore.png',
+      image: '../../assets/vascular-bangalore.webp',
       alt: 'Rashtrotthana Hospital | Best Vascular Surgeries Hospital in Bangalore',
       title: 'Vascular Surgeries',
       slug: '/specialities/best-vascular-surgery-hospital-in-bangalore'
@@ -165,12 +165,18 @@ export class SpecialityCarouselComponent {
   { image: 'assets/best_oncology_hospital_in_rrnagar.png' },
   { image: 'assets/best_anesthesiology_hospital_in_rrnagar.png' },
   { image: 'assets/best_emergency_medicine_hospital_in_rrnagar.png' },
-  { image: 'assets/rheumatology-treatment.png' },
+  { image: 'assets/rheumatology-treatment.webp' },
   { image: 'assets/best-vascular-surgery-hospital-in-bangalore.png' }
 ];
 
+  // same function reference for add/removeEventListener
+  private resizeHandler = () => this.onWindowResize();
+
   ngOnInit() {
     this.totalSlides = this.slides.length;
+    // Auto-move, sizing and resize handling need the browser. On the server (SSR)
+    // a never-ending setInterval would stop the page from ever finishing rendering.
+    if (typeof window === 'undefined') return;
     this.startAutoMove();
     this.updateResponsiveMoveDistance();
     this.setupResizeListener();
@@ -178,7 +184,9 @@ export class SpecialityCarouselComponent {
 
   ngOnDestroy() {
     this.stopAutoMove();
-    window.removeEventListener('resize', this.onWindowResize.bind(this));
+    if (typeof window !== 'undefined') {
+      window.removeEventListener('resize', this.resizeHandler);
+    }
   }
 
   startAutoMove() {
@@ -282,7 +290,7 @@ export class SpecialityCarouselComponent {
   }
 
   setupResizeListener() {
-    window.addEventListener('resize', this.onWindowResize.bind(this));
+    window.addEventListener('resize', this.resizeHandler);
   }
 
   onWindowResize() {

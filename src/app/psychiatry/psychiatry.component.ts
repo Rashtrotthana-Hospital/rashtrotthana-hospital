@@ -21,8 +21,8 @@ export class PsychiatryComponent {
 
   this.metaService.updateTag({ name: 'keywords', content: 'psychiatric hospital near me,mental problems, mental disorders, depression, schizophrenia, anxiety, substance use disorder, dementia, ADHD, autism, learning disorders, sleep disorders, behavioral issues, any illness of the mind.' });
 
-      this.sanitizedContent = this.sanitizer.bypassSecurityTrustHtml(this.specialities[0].content);
-      this.sanitizedContent1 = this.sanitizer.bypassSecurityTrustHtml(this.specialities[0].content_1);
+      this.sanitizedContent = this.sanitizer.bypassSecurityTrustHtml(this.specialities[0]?.content ?? '');
+      this.sanitizedContent1 = this.sanitizer.bypassSecurityTrustHtml(this.specialities[0]?.content_1 ?? '');
   }
 
   doctors:any = [ 

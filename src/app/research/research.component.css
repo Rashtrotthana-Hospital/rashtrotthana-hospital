@@ -5,7 +5,7 @@
 .container_1{
     height: 88vh;
     width: 100%;
-    background-image: url('../../assets/research_page_bg.png');
+    background-image: url('../../assets/research_page_bg.webp');
     background-size: cover;
     margin-top: 12vh;
     display: flex;

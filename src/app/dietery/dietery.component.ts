@@ -29,9 +29,9 @@ export class DieteryComponent {
         heading: 'Dietary',
         content: `At Rashtrotthana Hospital, we prioritize nutritious, hygienic and flavorful meals through our dedicated canteen services. Prepared using high-quality ingredients, our menu caters to patients, visitors and staff, offering a range of wholesome options that support recovery and wellness. Our expert dietary team ensures balanced <a href="https://en.wikipedia.org/wiki/Meal"  target="_blank">meal</a> choices for specific dietary needs, all designed to meet hospital-grade standards of health and safety.`,
         content_1: 'Whether for a quick snack or a substantial meal, our canteen provides convenient, tasty options throughout the day, enhancing the hospital experience with accessible, satisfying and nourishing food choices.',
-        image_1: 'rashtrotthana-hospital-dietary-services.png',
-        image_2: 'healthy-meal-services-rashtrotthana-hospital.png',
-        bg_image: 'best_hospital_for_dietry_in_bengaluru.png',
+        image_1: 'rashtrotthana-hospital-dietary-services.webp',
+        image_2: 'healthy-meal-services-rashtrotthana-hospital.webp',
+        bg_image: 'best_hospital_for_dietry_in_bengaluru.webp',
         alt1: 'Rashtrotthana Hospital Dietary Services',
         alt2: 'Nutrition Services in Bangalore - Rashtrotthana Hospital',
         alt3: 'Healthy Meal Services - Rashtrotthana Hospital'
@@ -106,7 +106,7 @@ export class DieteryComponent {
   }
 
   visibleCards() {
-    const containerWidth = window.innerWidth;
+    const containerWidth = typeof window !== 'undefined' ? window.innerWidth : 1280;
     return Math.floor(containerWidth / (this.cardWidth + this.gap));
   }
 

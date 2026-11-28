@@ -49,9 +49,9 @@ export class RadiologyComponent {
         alt3: ''
       }
     ];
-    this.sanitizedContent = this.sanitizer.bypassSecurityTrustHtml(this.facilities[0].subFacilities[0].subContent);
-    this.sanitizedContent1 = this.sanitizer.bypassSecurityTrustHtml(this.facilities[0].subFacilities[1].subContent);
-    this.sanitizedContent2 = this.sanitizer.bypassSecurityTrustHtml(this.facilities[0].subFacilities[2].subContent);
+    this.sanitizedContent = this.sanitizer.bypassSecurityTrustHtml(this.facilities[0]?.subFacilities?.[0]?.subContent ?? '');
+    this.sanitizedContent1 = this.sanitizer.bypassSecurityTrustHtml(this.facilities[0]?.subFacilities?.[1]?.subContent ?? '');
+    this.sanitizedContent2 = this.sanitizer.bypassSecurityTrustHtml(this.facilities[0]?.subFacilities?.[2]?.subContent ?? '');
   }
 
   chooseCards = [
@@ -112,7 +112,7 @@ export class RadiologyComponent {
   }
 
   visibleCards() {
-    const containerWidth = window.innerWidth;
+    const containerWidth = typeof window !== 'undefined' ? window.innerWidth : 1280;
     return Math.floor(containerWidth / (this.cardWidth + this.gap));
   }
 

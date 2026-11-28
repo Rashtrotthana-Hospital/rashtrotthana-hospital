@@ -11,6 +11,8 @@ declare const qp: any;
 export class ThankYouComponent {
 
   ngOnInit() {
+    // conversions are tracked in the browser only (not during server rendering)
+    if (typeof window === 'undefined') return;
     this.trackConversion()
     this.trackQuoraConversion() 
   }

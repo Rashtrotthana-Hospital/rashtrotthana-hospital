@@ -84,9 +84,13 @@ export class NewDoctorPageComponent {
 
     this.updateVisibleInsurances();
 
-    this.intervalId = setInterval(() => {
-      this.nextInsuranceSet();
-    }, 5000);
+    // rotate insurance logos - browser only, a never-ending interval would stop
+    // server rendering (SSR) from finishing
+    if (typeof window !== 'undefined') {
+      this.intervalId = setInterval(() => {
+        this.nextInsuranceSet();
+      }, 5000);
+    }
 
     this.contactForm = this.fb.group({
       // DocMinds stores the prefix on the appointment - keep these values exactly
@@ -120,10 +124,11 @@ export class NewDoctorPageComponent {
       this.filteredDoctor = doctor;
       this.doctorFAQs = doctor.faqs || [];
 
-      // START counter animation
-      if (doctor.happyPatients && !this.hasAnimated) {
-        this.hasAnimated = true;
-
+      // START counter animation - restart for every doctor, because this page is
+      // reused when moving from one doctor's profile to another
+      this.stopCountAnimation();
+      this.displayCount = 0;
+      if (doctor.happyPatients) {
         // Convert "12000+" → 12000
         const numericValue = parseInt(
           doctor.happyPatients.toString().replace(/\D/g, ''),
@@ -148,6 +153,10 @@ export class NewDoctorPageComponent {
 
       this.titleService.setTitle(this.filteredDoctor.title || this.filteredDoctor.name);
       this.metaService.updateTag({ name: 'description', content: this.filteredDoctor.description || this.filteredDoctor.about });
+
+      // appointment availability only feeds the booking calendar - browser only
+      if (typeof window === 'undefined') return;
+
       this.getDoctorById(this.filteredDoctor.id).subscribe(
         (response) => {
           const allUpdatedAtNull = response.availability?.every(avail => !avail.updatedAt);
@@ -185,9 +194,21 @@ export class NewDoctorPageComponent {
   }
 
   displayCount = 0;
-  hasAnimated = false;
+  private countTimer: any = null;
+
+  private stopCountAnimation() {
+    if (this.countTimer) {
+      clearInterval(this.countTimer);
+      this.countTimer = null;
+    }
+  }
 
   animateCount(target: number) {
+    // server rendering (SSR): no animation, show the real number in the HTML
+    if (typeof window === 'undefined') {
+      this.displayCount = target;
+      return;
+    }
     const duration = 4000;
     const stepTime = 50;
     const steps = duration / stepTime;
@@ -195,12 +216,12 @@ export class NewDoctorPageComponent {
 
     let current = 0;
 
-    const timer = setInterval(() => {
+    this.countTimer = setInterval(() => {
       current += increment;
 
       if (current >= target) {
         this.displayCount = target;
-        clearInterval(timer);
+        this.stopCountAnimation();
       } else {
         this.displayCount = Math.floor(current);
       }
@@ -211,7 +232,7 @@ export class NewDoctorPageComponent {
   allDoctors = [
     {
       name: 'Col (Dr) Anand Shankar K',
-      image: 'assets/Doc-Inv-Page/Dr-(Col)Anand-Shankar.png',
+      image: 'assets/Doc-Inv-Page/Dr-(Col)Anand-Shankar.webp',
       department: 'ER HEAD, ICU, ANAESTHESIA',
       about: 'Col (Dr) Anand Shankar K is an alumnus of the prestigious Armed Forces Medical College, Pune. He served in field areas prior to pursuing postgraduation in the field of Anaesthesiology and Intensive Care at AFMC pune. Thereafter he qualified the European Diploma in Intensive Care Medicine. He has an overall experience of more than 31 years, 27 of those years serving with the Armed Forces. He has served within the country and in foreign missions with the United Nations. He also had the unique opportunity to serve as accompanying doctor to the President of India. He has been serving with Rashtrotthana Hospital since its inception in Dec 2022.',
       speciality: ['ANAESTHESIOLOGY', 'EMERGENCY MEDICINE'],
@@ -440,7 +461,7 @@ export class NewDoctorPageComponent {
     },
     {
       name: 'Dr. Pramod S. Chinder',
-      image: 'assets/Doc-Inv-Page/Dr-Pramod-Cinder.png',
+      image: 'assets/Doc-Inv-Page/Dr-Pramod-Cinder.webp',
       department: 'ORTHOPEDIC ONCOSURGEON',
       about: '',
       speciality: 'ONCOLOGY',
@@ -504,7 +525,7 @@ export class NewDoctorPageComponent {
     },
     {
       name: 'Dr. Nagaraj Rao',
-      image: 'assets/Doc-Inv-Page/Dr-Nagaraj-Rao.png',
+      image: 'assets/Doc-Inv-Page/Dr-Nagaraj-Rao.webp',
       department: 'UROLOGY',
       about: 'After obtaining urology training from prestigious PGIMER, Chandigarh, worked in St John\'s medical college hospital for 16 years at different capacities.Headed the department of urology between 2011-2015 Has vast experience in managing day to day as well as complex urological problems both medically and surgically.Now has been associated with various hospitals in Bengaluru as a senior consultant.Has been DNB and MCh examiner for various universities',
       speciality: 'UROLOGY',
@@ -732,7 +753,7 @@ export class NewDoctorPageComponent {
     },
     {
       name: 'Dr. Santhosh S',
-      image: 'assets/Doc-Inv-Page/Dr-Santhosh-S.png',
+      image: 'assets/Doc-Inv-Page/Dr-Santhosh-S.webp',
       department: 'CONSULTANT NEPHROLOGIST & TRANSPLANT PHYSICIAN',
       about: 'Dr. Santhosh S is graduated from AJIMS, MANAGALORE in 2008. He finished his post graduation (MD Internal medicine) from KIMS HUBLI. He has also completed DNB Nephrology from MANIPAL HOSPITAL BENGALURU in 2018.',
       speciality: 'NEPHROLOGY',
@@ -1554,7 +1575,7 @@ export class NewDoctorPageComponent {
     },
     {
       name: 'Dr. Suvarnini Konale',
-      image: 'assets/Doc-Inv-Page/Dr-Suvarnini-Konale.png',
+      image: 'assets/Doc-Inv-Page/Dr-Suvarnini-Konale.webp',
       department: 'LIFESTYLE/ YOGA & NATUROPATHY',
       about: 'Her 15 years of experience includes teaching BNYS students and treating thousands of clients through yoga and Naturopathy. She has worked in different hospitals and online fitness firms as a Yoga, Naturopathy and Lifestyle consultant. People from a wide range of socio-economic status and professions, across all age groups, have benefitted from her advice. She follows a holistic approach of lifestyle management and therapy through the principles of Yoga & Naturpathy.',
       speciality: ['YOGA SCIENCE', 'LIFESTYLE MEDICINE'],
@@ -1609,7 +1630,7 @@ export class NewDoctorPageComponent {
     },
     {
       name: 'Dr. Vishwanath Sanagoudar',
-      image: 'assets/Doc-Inv-Page/Dr-Vishwanth-Sanagoudar.png',
+      image: 'assets/Doc-Inv-Page/Dr-Vishwanth-Sanagoudar.webp',
       department: 'PAEDIATRIC & NEONATOLOGY',
       about: 'Dr Vishwanath, Paediatrician, has also done fellowship in Paediatric critical care from IGICH, Bangalore. He is trained in treating sick children requiring ICU stay. He has received Bopaiah award for paper presentation at state Paediatric conference. He has also served as visiting mentor for paediatric critical care training program under ECRP-2, NHM, govt of Karnataka. He has mentored the PICU at KRIMS, Karwar. He has been serving in Rashtrotthana hospital since its inception in Dec 2022 .',
       speciality: 'PAEDIATRICS AND NEONATOLOGY',
@@ -1665,7 +1686,7 @@ export class NewDoctorPageComponent {
     },
     {
       name: 'Dr. Niveditha C',
-      image: 'assets/Doc-Inv-Page/Dr-Niveditha-C.png',
+      image: 'assets/Doc-Inv-Page/Dr-Niveditha-C.webp',
       department: 'PAEDIATRICS & NEONATOLOGY',
       about: 'Consultation Paediatrician and Neonatologist with expertise in management of Paediatric and Neonates including extreme preterm, birth asphyxia, advanced ventilation and critical interventional procedures.',
       speciality: 'PAEDIATRICS AND NEONATOLOGY',
@@ -1721,7 +1742,7 @@ export class NewDoctorPageComponent {
     },
     {
       name: 'Dr. Nikhil Hegde',
-      image: 'assets/new-doctor-imgs/JMRH-Dr-nikhil-hegde-png.png',
+      image: 'assets/new-doctor-imgs/JMRH-Dr-nikhil-hegde-png.webp',
       department: 'ORTHOPEDICS',
       about: 'Dr. Nikhil Hegde is a consultant orthopaedic surgeon with over 10 years of experience in the field of orthopaedics, trauma care, joint replacement and sports injuries. He completed his orthopaedic training from Kasturba Medical College (KMC), Manipal , where he received comprehensive exposure to general orthopaedics and various orthopaedic subspecialties. Following his graduation, he continued at KMC, Manipal as a Senior Resident and was subsequently appointed as Assistant Professor in the Department of Orthopaedics. During his tenure at KMC, he underwent focused subspecialty training in arthroplasty, complex joint replacements, arthroscopy and sports medicine. His clinical practice involves the management of fractures, ligament injuries, arthritis, sports-related conditions and degenerative joint disorders, with an emphasis on evidence-based treatment and patient-centered care. Dr. Nikhil Hegde is known for his approachable nature, clear communication and commitment to helping patients return safely and confidently to their daily activities and active lifestyles.',
       speciality: 'ORTHOPEDICS',
@@ -1777,7 +1798,7 @@ export class NewDoctorPageComponent {
     },
     {
       name: 'Dr. Neelam Saraswat',
-      image: 'assets/Doc-Inv-Page/Dr-Neelam-Saraswat.png',
+      image: 'assets/Doc-Inv-Page/Dr-Neelam-Saraswat.webp',
       department: 'OBSTETRICS & GYNECOLOGY',
       about: 'A skilled obstetrician and gynaecologist.MBBS from KMC, Mangalore and DNB from railway hospital kolkata. She  cleared MRCOG (london) and also worked in NHS  (U.K) briefly..she believes that all women should be cared with highest quality of medical care and should be supported all through out their journey...a keen yoga practitioner herself she would also like to explore field of yoga to help women especially pregnant women. She believes training future generation with evidence based protocols and practices is going to have significant impact in coming years.',
       speciality: 'OBSTETRICS & GYNECOLOGY',
@@ -1945,7 +1966,7 @@ export class NewDoctorPageComponent {
     },
     {
       name: 'Dr. Ajay N',
-      image: 'assets/Doc-Inv-Page/Dr-Ajay-N.png',
+      image: 'assets/Doc-Inv-Page/Dr-Ajay-N.webp',
       department: 'GASTRO SCIENCES',
       speciality: 'GASTRO SCIENCES',
       about: 'Dr. Ajay N is a dedicated surgeon specializing in gastrosciences, known for their expertise and compassionate care. With years of experience, Dr. Ajay N has mastered advanced surgical techniques, focusing on gastrointestinal disorders and innovative treatment approaches. Their commitment to patient outcomes is evident in their meticulous attention to detail and ability to foster trust with patients and families. Outside the operating room, Dr. Ajay N participates in community outreach programs, promoting awareness of gastrointestinal health. Dr. Ajay N continues to make significant impacts in the lives of those they serve.',
@@ -2087,7 +2108,7 @@ export class NewDoctorPageComponent {
     
     {
       name: "Dr. Harshith K. S",
-      image: "assets/Dr-Harshith-K-S-doc-page.png",
+      image: "assets/Dr-Harshith-K-S-doc-page.webp",
       department: 'Internal Medicine',
       speciality: 'INTERNAL MEDICINE',
       about: "Dr. Harshith K. S is an experienced consultant physician specializing in internal medicine, with nearly two decades of expertise in comprehensive diagnosis and management of adult medical conditions. His clinical interests include managing complex cases, diabetes care and diabetic foot risk assessment, with his thesis presented at a national diabetic conference. He is known for his commitment to patient care, evidence-based practice and dedication to continuous learning in general medicine.",
@@ -2246,7 +2267,7 @@ export class NewDoctorPageComponent {
     },
     {
       name: 'Dr. Gopal Das C M',
-      image: 'assets/Doc-Inv-Page/Dr-Gopal-DAS-Cm.png',
+      image: 'assets/Doc-Inv-Page/Dr-Gopal-DAS-Cm.webp',
       department: 'Consultant Psychiatrist',
       about: 'Dr. Gopal Das C M is a distinguished Consultant Psychiatrist with extensive experience in treating a wide range of mental health conditions. His expertise includes managing stress, anxiety, depression, severe mental disorders and addiction issues. Specializing in child and adolescent psychiatry, he also addresses psychiatric concerns in the elderly. Dr. Das employs advanced treatments like ECT, TMS and TDCS, alongside psychotherapies and lifestyle. Dedicated to enhancing mental well-being, he offers comprehensive care tailored to individual needs.',
       speciality: 'PSYCHIATRY',
@@ -2303,7 +2324,7 @@ export class NewDoctorPageComponent {
    
     {
       name: 'Dr. Nagesh R',
-      image: 'assets/Doc-Inv-Page/dr-nagesh.png',
+      image: 'assets/Doc-Inv-Page/dr-nagesh.webp',
       department: 'Radiologist',
       about: 'Dr. Nagesh R is an accomplished radiology consultant in jaydev rashtrotthana Hospital, with over a decade of experience in the field. He holds a medical degree in MBBS, DMRD and DNB and he is going to be a Fellow of the Royal College of Radiologists (FRCR), a highly esteemed qualification in the field of radiology. He is an active member of the Indian Radiology and Imaging Association.Dr. Nagesh R is an expert in general radiology and has a special interest in cardiovascular imaging, as well as performing USG and CT-guided interventions. He is highly skilled in interpreting medical images and diagnosing a wide range of medical conditions, from the most common to the most complex.',
       speciality: 'RADIOLOGY',
@@ -2397,7 +2418,7 @@ export class NewDoctorPageComponent {
     },
     {
       name: 'Dr. Sapna S',
-      image: 'assets/dr-sapna.png',
+      image: 'assets/dr-sapna.webp',
       department: 'AYURVEDA',
       about: 'Dr. Sapna S. is an experienced Ayurvedic professional with over 20 years of teaching and practice in Ayurveda, specializing in Rasashastra, Bhaishajya Kalpana and Panchakarma therapies. She holds an MD from SDM College, Udupi, along with additional qualifications such as a Postgraduate Diploma in Yoga and a Diploma in Medical Astrology. Dr. Sapna has been instrumental in shaping Ayurvedic education, working at renowned institutions including Sushruta Ayurvedic Medical College and Kalabahairaveshwara Ayurvedic Medical College in Bangalore and most recently, as a professor at Sanskriti Ayurvedic Medical College, Mathura.Her 20-year career includes 17 years in Bangalore and 3 years at Sanskriti Ayurvedic College, where she has dedicated herself to making Ayurvedic knowledge engaging and accessible for students. ',
       speciality: 'AYURVEDA',
@@ -2478,7 +2499,7 @@ export class NewDoctorPageComponent {
     },
     {
       name: 'Dr. Sunil Kumar C',
-      image: 'assets/Doc-Inv-Page/Dr-Sunil.png',
+      image: 'assets/Doc-Inv-Page/Dr-Sunil.webp',
       department: 'ENT, Head and Neck',
       about: 'Dr. Sunil Kumar has extensive experience in ENT and head/neck surgeries, including laser and thyroid procedures. He specializes in anti-aging, hair transplantation and facial trauma treatment. He has led various awareness programs in collaboration with WHO and his insights on hearing loss have been featured on WHO\'s site.',
       speciality: 'ENT SPECIALITY',
@@ -2533,80 +2554,81 @@ export class NewDoctorPageComponent {
       happyPatients: '5000+'
 
     },
-    {
-      name: "Dr. Man Mohan U. S",
-      image: "assets/Doc-Inv-Page/Dr-Man-Mohan-U-S.png",
-      department: "Gastroenterologist",
-      about: `<p>Dr. Manmohan U S is a consultant in Gastroenterology with comprehensive clinical and academic experience. He completed his MBBS from M.S. Ramaiah Medical College, followed by an MD in General Medicine from AIMS and super-speciality training (DM) in Gastroenterology from Madras Medical Mission Hospital, Chennai.</p> 
-                <p>He has also completed an observership at CMC Vellore and worked in Vellore for two years. Additionally, he served as an Assistant Professor at the Institute of Gastroenterology and Organ Transplant, Victoria Hospital campus. He has presented more than six papers at national and international conferences and has served as faculty at two national and two international gastroenterology conferences.</p>`,
-      speciality: "GASTRO SCIENCES",
-      areasOfExpertise: [
-        "Clinical Gastroenterology",
-        "Motility Disorders",
-        "Advanced Endoscopy",
-        "Manometry",
-        "Inflammatory bowel disease",
-        "Acid Reflux / GERD, Gastritis & Peptic Ulcer Disease",
-        "Celiac Disease, Ulcerative Colitis & Crohn's Disease",
-        "Inflammatory Bowel Disorders (IBD), Irritable Bowel Syndrome (IBS)",
-        "Chronic Constipation, Diarrhea",
-        "Colitis & Colon Polyps, Chronic Polyps / Cancer",
-        "Bleeding Per Rectum, GI-Related Malignancy",
-        "Fatty Liver Disease, Alcoholic Liver Disease",
-        "Cirrhosis & Liver Fibrosis, Liver-Related Issues",
-        "Pancreatitis, Gallstones & Biliary Disorders",
-        "Abdominal Pain, Bloating & Nausea, Hepatitis & Liver Disorders",
-      ],
-
-      expertise: " 10+",
-      qualification: "MBBS, MD (G. MEDICINE); DrNB(Med Gastro); MNAMS",
-      time: "",
-      date: "Monday, Wednesday and Saturday",
-      alt: "Dr. Man Mohan U. S | Best Gastroenterologist in Bangalore | Rashtrotthana Hospital | Rajarajeshwari Nagar Bangalore",
-      id: 47,
-      title: 'Dr. Man Mohan U. S | Expert Gastroenterologist in Bangalore',
-      description: 'Dr. Man Mohan U. S is a leading gastroenterologist in Bangalore with 8+ years of experience in liver, bowel and gastrointestinal disorders.',
-      faqs: [
-        {
-          question: 'Who is Dr. Man Mohan U. S and what is his specialty at Rashtrotthana Hospital, RR Nagar, Bangalore?',
-          answer: 'Dr. Man Mohan U. S is an experienced Gastroenterologist at Rashtrotthana Hospital, RR Nagar, Bangalore. He manages a wide spectrum of digestive, liver, pancreatic and bowel disorders with advanced diagnostic and endoscopic care.'
-        },
-        {
-          question: 'Does Dr. Man Mohan U. S treat acid reflux (GERD), gastritis and peptic ulcer disease?',
-          answer: 'Yes, Dr. Man Mohan U. S treats acid reflux/GERD, gastritis and peptic ulcer disease, focusing on accurate diagnosis, medication optimisation and lifestyle guidance to control symptoms and prevent recurrence.'
-        },
-        {
-          question: 'Can I consult Dr. Man Mohan U. S for chronic constipation, diarrhea or IBS?',
-          answer: 'Yes, Dr. Man Mohan U. S evaluates and treats chronic constipation, chronic diarrhea, irritable bowel syndrome (IBS) and motility disorders, using targeted investigations to identify the cause and tailor treatment.'
-        },
-        {
-          question: 'Does Dr. Man Mohan U. S manage inflammatory bowel diseases like ulcerative colitis and Crohn’s disease?',
-          answer: 'Yes, he has extensive experience in managing ulcerative colitis, Crohn’s disease and other inflammatory bowel disorders (IBD). Care includes long-term disease control, flare prevention and advanced endoscopic assessment when needed.'
-        },
-        {
-          question: 'Are liver conditions like fatty liver, cirrhosis and hepatitis treated by Dr. Man Mohan U. S?',
-          answer: 'Dr. Man Mohan U. S treats fatty liver disease, alcoholic liver disease, cirrhosis, liver fibrosis and hepatitis with a comprehensive approach that includes lifestyle modification, medical management and regular monitoring.'
-        },
-        {
-          question: 'What advanced endoscopy services are available with Dr. Man Mohan U. S at Rashtrotthana Hospital?',
-          answer: 'He performs advanced endoscopy, including evaluation for colon polyps, GI bleeding, suspected malignancy and specialised tests such as manometry. These procedures help in early diagnosis and precise treatment planning.'
-        },
-        {
-          question: 'How can I book an appointment with Dr. Man Mohan U. S at Rashtrotthana Hospital, RR Nagar, Bangalore?',
-          answer: `You can book an appointment with Dr. Man Mohan U. S by calling Rashtrotthana Hospital’s appointment helpline at <a href="tel:+918069239999">080 6923 9999</a>, visiting the hospital reception or booking online through the official Rashtrotthana Hospital website.`
-        }
-      ],
-      departmentSlug: '/specialities/best-gastroenterology-hospital-in-bangalore',
-      expertiseIcons: [
-        'assets/icons/GAS-1.png',
-        'assets/icons/GAS-2.png',
-        'assets/icons/GAS-3.png',
-        'assets/icons/GAS-4.png',
-        'assets/icons/GAS-5.png'
-      ],
-      happyPatients: '5000+'
-
-    },
+    // HIDDEN FROM WEBSITE - uncomment to restore
+    // {
+    //   name: "Dr. Man Mohan U. S",
+    //   image: "assets/Doc-Inv-Page/Dr-Man-Mohan-U-S.png",
+    //   department: "Gastroenterologist",
+    //   about: `<p>Dr. Manmohan U S is a consultant in Gastroenterology with comprehensive clinical and academic experience. He completed his MBBS from M.S. Ramaiah Medical College, followed by an MD in General Medicine from AIMS and super-speciality training (DM) in Gastroenterology from Madras Medical Mission Hospital, Chennai.</p> 
+    //             <p>He has also completed an observership at CMC Vellore and worked in Vellore for two years. Additionally, he served as an Assistant Professor at the Institute of Gastroenterology and Organ Transplant, Victoria Hospital campus. He has presented more than six papers at national and international conferences and has served as faculty at two national and two international gastroenterology conferences.</p>`,
+    //   speciality: "GASTRO SCIENCES",
+    //   areasOfExpertise: [
+    //     "Clinical Gastroenterology",
+    //     "Motility Disorders",
+    //     "Advanced Endoscopy",
+    //     "Manometry",
+    //     "Inflammatory bowel disease",
+    //     "Acid Reflux / GERD, Gastritis & Peptic Ulcer Disease",
+    //     "Celiac Disease, Ulcerative Colitis & Crohn's Disease",
+    //     "Inflammatory Bowel Disorders (IBD), Irritable Bowel Syndrome (IBS)",
+    //     "Chronic Constipation, Diarrhea",
+    //     "Colitis & Colon Polyps, Chronic Polyps / Cancer",
+    //     "Bleeding Per Rectum, GI-Related Malignancy",
+    //     "Fatty Liver Disease, Alcoholic Liver Disease",
+    //     "Cirrhosis & Liver Fibrosis, Liver-Related Issues",
+    //     "Pancreatitis, Gallstones & Biliary Disorders",
+    //     "Abdominal Pain, Bloating & Nausea, Hepatitis & Liver Disorders",
+    //   ],
+// 
+    //   expertise: " 10+",
+    //   qualification: "MBBS, MD (G. MEDICINE); DrNB(Med Gastro); MNAMS",
+    //   time: "",
+    //   date: "Monday, Wednesday and Saturday",
+    //   alt: "Dr. Man Mohan U. S | Best Gastroenterologist in Bangalore | Rashtrotthana Hospital | Rajarajeshwari Nagar Bangalore",
+    //   id: 47,
+    //   title: 'Dr. Man Mohan U. S | Expert Gastroenterologist in Bangalore',
+    //   description: 'Dr. Man Mohan U. S is a leading gastroenterologist in Bangalore with 8+ years of experience in liver, bowel and gastrointestinal disorders.',
+    //   faqs: [
+    //     {
+    //       question: 'Who is Dr. Man Mohan U. S and what is his specialty at Rashtrotthana Hospital, RR Nagar, Bangalore?',
+    //       answer: 'Dr. Man Mohan U. S is an experienced Gastroenterologist at Rashtrotthana Hospital, RR Nagar, Bangalore. He manages a wide spectrum of digestive, liver, pancreatic and bowel disorders with advanced diagnostic and endoscopic care.'
+    //     },
+    //     {
+    //       question: 'Does Dr. Man Mohan U. S treat acid reflux (GERD), gastritis and peptic ulcer disease?',
+    //       answer: 'Yes, Dr. Man Mohan U. S treats acid reflux/GERD, gastritis and peptic ulcer disease, focusing on accurate diagnosis, medication optimisation and lifestyle guidance to control symptoms and prevent recurrence.'
+    //     },
+    //     {
+    //       question: 'Can I consult Dr. Man Mohan U. S for chronic constipation, diarrhea or IBS?',
+    //       answer: 'Yes, Dr. Man Mohan U. S evaluates and treats chronic constipation, chronic diarrhea, irritable bowel syndrome (IBS) and motility disorders, using targeted investigations to identify the cause and tailor treatment.'
+    //     },
+    //     {
+    //       question: 'Does Dr. Man Mohan U. S manage inflammatory bowel diseases like ulcerative colitis and Crohn’s disease?',
+    //       answer: 'Yes, he has extensive experience in managing ulcerative colitis, Crohn’s disease and other inflammatory bowel disorders (IBD). Care includes long-term disease control, flare prevention and advanced endoscopic assessment when needed.'
+    //     },
+    //     {
+    //       question: 'Are liver conditions like fatty liver, cirrhosis and hepatitis treated by Dr. Man Mohan U. S?',
+    //       answer: 'Dr. Man Mohan U. S treats fatty liver disease, alcoholic liver disease, cirrhosis, liver fibrosis and hepatitis with a comprehensive approach that includes lifestyle modification, medical management and regular monitoring.'
+    //     },
+    //     {
+    //       question: 'What advanced endoscopy services are available with Dr. Man Mohan U. S at Rashtrotthana Hospital?',
+    //       answer: 'He performs advanced endoscopy, including evaluation for colon polyps, GI bleeding, suspected malignancy and specialised tests such as manometry. These procedures help in early diagnosis and precise treatment planning.'
+    //     },
+    //     {
+    //       question: 'How can I book an appointment with Dr. Man Mohan U. S at Rashtrotthana Hospital, RR Nagar, Bangalore?',
+    //       answer: `You can book an appointment with Dr. Man Mohan U. S by calling Rashtrotthana Hospital’s appointment helpline at <a href="tel:+918069239999">080 6923 9999</a>, visiting the hospital reception or booking online through the official Rashtrotthana Hospital website.`
+    //     }
+    //   ],
+    //   departmentSlug: '/specialities/best-gastroenterology-hospital-in-bangalore',
+    //   expertiseIcons: [
+    //     'assets/icons/GAS-1.png',
+    //     'assets/icons/GAS-2.png',
+    //     'assets/icons/GAS-3.png',
+    //     'assets/icons/GAS-4.png',
+    //     'assets/icons/GAS-5.png'
+    //   ],
+    //   happyPatients: '5000+'
+// 
+    // },
     {
       name: "Dr. Kalyani Dilip Karkare",
       image: "assets/Doc-Inv-Page/Dr-Kalyani-Dilip-Karkare.png",
@@ -2665,7 +2687,7 @@ export class NewDoctorPageComponent {
     },
     {
       name: "Dr. Vivekanand",
-      image: "assets/Doc-Inv-Page/Dr-Vivek.png",
+      image: "assets/Doc-Inv-Page/Dr-Vivek.webp",
       department: 'Consultant Vascular Surgeon',
       speciality: 'GENERAL SURGERY',
       about: "Dr. Vivekanand is a highly experienced vascular surgeon with over two decades of expertise in vascular and endovascular surgery. Currently serving as the Head of the Department at the Jain Institute of Vascular Sciences, Bhagwan Mahaveer Jain Hospital, he has been instrumental in advancing vascular care. He is a recognized leader, having served as the President of the Vascular Surgeons Association of Karnataka and President Elect of the Vascular Society of India. With a strong commitment to education, Dr. Vivekanand has mentored numerous fellows and postgraduates and has authored multiple publications and textbook chapters in vascular surgery and dermatology.",
@@ -3004,7 +3026,7 @@ export class NewDoctorPageComponent {
     },
     {
       name: "Dr. Kavya N",
-      image: "assets/Doc-Inv-Page/Dr-Kavya-N.png",
+      image: "assets/Doc-Inv-Page/Dr-Kavya-N.webp",
       department: 'Ayurveda',
       speciality: 'AYURVEDA',
       about: "Dr. Kavya has completed her BAMS and MD in Dravyaguna Vijnana from Government Ayurveda Medical College, Bengaluru. She has garnered rich clinical experience for over 15 years and specialized in treating various metabolic disorders, diseases of the gut, bone and joint disorders, diseases of the spine, skin health and gynecological wellness. Dr. Kavya comes in with 10 years of experience in Ayurveda and Integrative research from the prestigious Central Council for Research in Ayurvedic Sciences, Ministry of Ayush, Govt of India. She has to her credit a number of publications and has been a reviewer for many reputed peer reviewed journals, multiple awards and recognitions and presentations at National and International conferences. She is well known for her oratory skills and has addressed a wide range of both scientific and general audiences at various occasions.",
@@ -3060,7 +3082,7 @@ export class NewDoctorPageComponent {
     },
     {
       name: "Dr. Sandhya S. Patil",
-      image: "assets/dr-sandhaya.png",
+      image: "assets/dr-sandhaya.webp",
       department: 'ENT and Head & Neck Surgery',
       speciality: 'ENT',
       about: "Dr. Sandhya S. Patil is a skilled ENT and Head & Neck Surgeon with over a decade of experience in managing a wide range of ENT conditions. She has trained at prestigious institutions such as KEM Hospital, Pune and St. John's Medical College, Bengaluru. Her clinical expertise spans endoscopic sinus surgeries, pediatric ENT procedures, allergy management and complex head and neck surgeries. Dr. Sandhya Patil currently practices as a Consultant at multiple reputed hospitals in Bengaluru and also runs her own ENT clinic, Swasthya ENT Centre. She is known for her thorough patient care, surgical precision and commitment to academic excellence.",
@@ -3114,62 +3136,63 @@ export class NewDoctorPageComponent {
       happyPatients: '6000+'
 
     },
-    {
-      name: "Dr. Dona Susan John",
-      image: "assets/dr-dona-susan-john.png",
-      department: 'Ophthalmology',
-      speciality: 'OPHTHALMOLOGY',
-      about: "<p>Graduation (MBBS) from Govt Medical College, Thiruvananthapuram. (1996-2002)   `Post graduation(DNB Ophthal) and medical retina from Chaitanya Eye Hospital and research institute, Thiruvananthapuram. (2003-2006)<p> <p>Worked in Mulamoottil Eye Hospital, Kozhencherry, Kerala for 5 years.(2007-2012 April)</p> <p>Worked in Vasan Eye Care, Bangalore for 6 years. (2012 may-2018 feb) Self employed in Move &Shine orthopaedic wellness and eye clinic, Uttarahalli Bangalore from 2018 till now.</p>",
-      areasOfExpertise: ['Medical Retina', 'General Ophthalmology', 'Diabetic Retinopathy Screening and Treatment', 'Age related Macular Degeneration Screening and Treatment', 'Lasers and Intravitreal injections'],
-      expertise: "21+",
-      qualification: "MBBS, DNB Ophthal, FICO",
-      time: "",
-      date: "",
-      alt: '',
-      id: 65,
-      title: 'Dr. Dona Susan John | Senior Eye doctor in Bangalore',
-      description: 'Consult Dr. Dona Susan John, experienced ophthalmologist in Bangalore with 18 years in treating retinal conditions. Trusted care for your eye health.',
-      faqs: [
-        {
-          question: 'Who is Dr. Dona Susan John and what is her specialty at Rashtrotthana Hospital, RR Nagar, Bangalore?',
-          answer: 'Dr. Dona Susan John is an experienced Medical Retina Specialist and Ophthalmologist at Rashtrotthana Hospital, RR Nagar, Bangalore. She specialises in diagnosing and treating retinal diseases with advanced medical and laser-based therapies.'
-        },
-        {
-          question: 'Does Dr. Dona Susan John treat diabetic retinopathy at Rashtrotthana Hospital?',
-          answer: 'Yes, Dr. Dona Susan John provides diabetic retinopathy screening and treatment, including regular eye evaluations for diabetic patients. Early detection and timely treatment help prevent vision loss and long-term eye complications.'
-        },
-        {
-          question: 'Can I consult Dr. Dona Susan John for age-related macular degeneration (AMD)?',
-          answer: 'Yes, she offers screening and treatment for age-related macular degeneration (AMD), focusing on preserving vision and slowing disease progression through timely medical intervention.'
-        },
-        {
-          question: 'What medical retina conditions are treated by Dr. Dona Susan John?',
-          answer: 'Dr. Dona Susan John treats a wide range of medical retina conditions, including diabetic eye disease, macular disorders and retinal vascular problems. Her approach combines accurate diagnosis with evidence-based treatment.'
-        },
-        {
-          question: 'Are laser treatments and intravitreal injections performed by Dr. Dona Susan John?',
-          answer: 'Yes, she performs retinal laser treatments and intravitreal injections for conditions such as diabetic retinopathy and macular degeneration. These procedures help control disease progression and protect vision.'
-        },
-        {
-          question: 'When should I see a medical retina specialist like Dr. Dona Susan John?',
-          answer: 'You should consult Dr. Dona Susan John if you have diabetes, blurred vision, sudden vision changes, floaters or age-related vision issues. Early retinal evaluation is key to preserving eyesight.'
-        },
-        {
-          question: 'How can I book an appointment with Dr. Dona Susan John at Rashtrotthana Hospital, RR Nagar, Bangalore?',
-          answer: `You can book an appointment with Dr. Dona Susan John by calling Rashtrotthana Hospital’s appointment helpline at <a href="tel:+918069239999">080 6923 9999</a>, visiting the hospital reception or booking online through the official Rashtrotthana Hospital website.`
-        }
-      ],
-      departmentSlug: '/specialities/best-eye-hospital-in-bangalore',
-      expertiseIcons: [
-        'assets/icons/OPTH-1.png',
-        'assets/icons/OPTH-2.png',
-        'assets/icons/OPTH-3.png',
-        'assets/icons/OPTH-4.png',
-        'assets/icons/OPTH-5.png'
-      ],
-      happyPatients: '6000+'
-
-    },
+    // HIDDEN FROM WEBSITE - uncomment to restore
+    // {
+    //   name: "Dr. Dona Susan John",
+    //   image: "assets/dr-dona-susan-john.png",
+    //   department: 'Ophthalmology',
+    //   speciality: 'OPHTHALMOLOGY',
+    //   about: "<p>Graduation (MBBS) from Govt Medical College, Thiruvananthapuram. (1996-2002)   `Post graduation(DNB Ophthal) and medical retina from Chaitanya Eye Hospital and research institute, Thiruvananthapuram. (2003-2006)<p> <p>Worked in Mulamoottil Eye Hospital, Kozhencherry, Kerala for 5 years.(2007-2012 April)</p> <p>Worked in Vasan Eye Care, Bangalore for 6 years. (2012 may-2018 feb) Self employed in Move &Shine orthopaedic wellness and eye clinic, Uttarahalli Bangalore from 2018 till now.</p>",
+    //   areasOfExpertise: ['Medical Retina', 'General Ophthalmology', 'Diabetic Retinopathy Screening and Treatment', 'Age related Macular Degeneration Screening and Treatment', 'Lasers and Intravitreal injections'],
+    //   expertise: "21+",
+    //   qualification: "MBBS, DNB Ophthal, FICO",
+    //   time: "",
+    //   date: "",
+    //   alt: '',
+    //   id: 65,
+    //   title: 'Dr. Dona Susan John | Senior Eye doctor in Bangalore',
+    //   description: 'Consult Dr. Dona Susan John, experienced ophthalmologist in Bangalore with 18 years in treating retinal conditions. Trusted care for your eye health.',
+    //   faqs: [
+    //     {
+    //       question: 'Who is Dr. Dona Susan John and what is her specialty at Rashtrotthana Hospital, RR Nagar, Bangalore?',
+    //       answer: 'Dr. Dona Susan John is an experienced Medical Retina Specialist and Ophthalmologist at Rashtrotthana Hospital, RR Nagar, Bangalore. She specialises in diagnosing and treating retinal diseases with advanced medical and laser-based therapies.'
+    //     },
+    //     {
+    //       question: 'Does Dr. Dona Susan John treat diabetic retinopathy at Rashtrotthana Hospital?',
+    //       answer: 'Yes, Dr. Dona Susan John provides diabetic retinopathy screening and treatment, including regular eye evaluations for diabetic patients. Early detection and timely treatment help prevent vision loss and long-term eye complications.'
+    //     },
+    //     {
+    //       question: 'Can I consult Dr. Dona Susan John for age-related macular degeneration (AMD)?',
+    //       answer: 'Yes, she offers screening and treatment for age-related macular degeneration (AMD), focusing on preserving vision and slowing disease progression through timely medical intervention.'
+    //     },
+    //     {
+    //       question: 'What medical retina conditions are treated by Dr. Dona Susan John?',
+    //       answer: 'Dr. Dona Susan John treats a wide range of medical retina conditions, including diabetic eye disease, macular disorders and retinal vascular problems. Her approach combines accurate diagnosis with evidence-based treatment.'
+    //     },
+    //     {
+    //       question: 'Are laser treatments and intravitreal injections performed by Dr. Dona Susan John?',
+    //       answer: 'Yes, she performs retinal laser treatments and intravitreal injections for conditions such as diabetic retinopathy and macular degeneration. These procedures help control disease progression and protect vision.'
+    //     },
+    //     {
+    //       question: 'When should I see a medical retina specialist like Dr. Dona Susan John?',
+    //       answer: 'You should consult Dr. Dona Susan John if you have diabetes, blurred vision, sudden vision changes, floaters or age-related vision issues. Early retinal evaluation is key to preserving eyesight.'
+    //     },
+    //     {
+    //       question: 'How can I book an appointment with Dr. Dona Susan John at Rashtrotthana Hospital, RR Nagar, Bangalore?',
+    //       answer: `You can book an appointment with Dr. Dona Susan John by calling Rashtrotthana Hospital’s appointment helpline at <a href="tel:+918069239999">080 6923 9999</a>, visiting the hospital reception or booking online through the official Rashtrotthana Hospital website.`
+    //     }
+    //   ],
+    //   departmentSlug: '/specialities/best-eye-hospital-in-bangalore',
+    //   expertiseIcons: [
+    //     'assets/icons/OPTH-1.png',
+    //     'assets/icons/OPTH-2.png',
+    //     'assets/icons/OPTH-3.png',
+    //     'assets/icons/OPTH-4.png',
+    //     'assets/icons/OPTH-5.png'
+    //   ],
+    //   happyPatients: '6000+'
+// 
+    // },
     {
       name: "Dr. Nithin J",
       image: "assets/dr-nithin-j.png",
@@ -3284,7 +3307,7 @@ export class NewDoctorPageComponent {
     },
     {
       name: "Dr. Limesh M",
-      image: "assets/dr-limesh.png",
+      image: "assets/dr-limesh.webp",
       department: 'Nephrology',
       speciality: 'NEPHROLOGY',
       about: "<p>Dr. Limesh M is a nephrologist and transplant physician with a strong foundation in both clinical care and academic nephrology. His core strengths include vascular access procedures, kidney biopsies and the comprehensive management of transplant patients. He has a keen interest in CKD prevention, acute kidney injury in critical care settings and post-transplant immunosuppression monitoring.</p> <p>posters presented at reputed national forums on topics such as CRBSI incidence, the safety of ACE inhibitors in CKD, MMF level monitoring and rare conditions like Dent’s disease and nephrogenic systemic fibrosis. Known for his systematic and patient-centered approach, Dr. Limesh integrates evidence-based medicine with procedural expertise to support high-quality kidney care.</p>",
@@ -3396,7 +3419,7 @@ export class NewDoctorPageComponent {
     },
     {
       name: "Dr. Manasa M. G.",
-      image: "assets/dr-manasa-m-g-doc-page.png",
+      image: "assets/dr-manasa-m-g-doc-page.webp",
       department: 'Endocrinology',
       speciality: 'ENDOCRINOLOGY',
       about: "Dr. Manasa M. G. is an accomplished endocrinologist-in-training with extensive experience in managing complex hormonal disorders. She completed her M.D. in Internal Medicine as the university topper and secured an All India 3rd rank in NEET-SS for DM Endocrinology. She has presented and won awards at national conferences on topics ranging from hypothyroid myopathy to pituitary disorders and has published multiple case reports in reputed journals. She is skilled in a wide range of diagnostic and interventional procedures, committed to evidence-based endocrine care and dedicated to advancing her expertise to provide comprehensive management for patients with endocrine and metabolic diseases.",
@@ -3566,7 +3589,7 @@ export class NewDoctorPageComponent {
     },
     {
       name: "Dr. Pooja Prasad",
-      image: "assets/Doc-Inv-Page/Dr-Pooja.png",
+      image: "assets/Doc-Inv-Page/Dr-Pooja.webp",
       department: 'Radiologist',
       // speciality: 'ORTHOPEDICS',
       desgination: 'Consultant - Radiologist',
@@ -3622,7 +3645,7 @@ export class NewDoctorPageComponent {
     },
     {
       name: "Dr. Srinivas Siddeshwar",
-      image: "assets/new-doctor-imgs/JMRH-Dr-shrinivas-emergency-img.png",
+      image: "assets/new-doctor-imgs/JMRH-Dr-shrinivas-emergency-img.webp",
       department: 'Emergency Medicine',
       speciality: 'EMERGENCY MEDICINE',
       // desgination: 'Emergency Medicine',
@@ -3678,7 +3701,7 @@ export class NewDoctorPageComponent {
     },
     {
       name: "Dr. Sushma A",
-      image: "assets/new-doctor-imgs/dr-sushma.png",
+      image: "assets/new-doctor-imgs/dr-sushma.webp",
       department: 'Ophthalmology & Oculoplasty',
       speciality: 'OPHTHALMOLOGY',
       designation: 'Ophthalmology',
@@ -3735,7 +3758,7 @@ export class NewDoctorPageComponent {
     },
     {
       name: "Dr. Mahesh M",
-      image: "assets/new-doctor-imgs/dr-mahesh.png",
+      image: "assets/new-doctor-imgs/dr-mahesh.webp",
       department: 'UROLOGY',
       designation: 'Urologist',
       speciality: 'UROLOGY',
@@ -3792,7 +3815,7 @@ export class NewDoctorPageComponent {
     },
     {
       name: "Major (Dr.) Ashish S. Mallige",
-      image: "assets/new-doctor-imgs/dr-ashis.png",
+      image: "assets/new-doctor-imgs/dr-ashis.webp",
       department: 'PAEDIATRICS AND NEONATOLOGY',
       designation: 'Consultant – Paediatrics',
       speciality: 'PAEDIATRICS AND NEONATOLOGY',
@@ -3849,7 +3872,7 @@ export class NewDoctorPageComponent {
     },
     {
       name: "Dr. Madhurya P. K",
-      image: "assets/new-doctor-imgs/dr-madhurya.png",
+      image: "assets/new-doctor-imgs/dr-madhurya.webp",
       department: 'DERMATOLOGY',
       designation: 'Consultant Dermatologist',
       speciality: 'DERMATOLOGY',
@@ -3906,7 +3929,7 @@ export class NewDoctorPageComponent {
     },
     {
       name: "Dr. Nirupama Annadanam",
-      image: '/assets/Doc-Inv-Page/dr-nirupama-annadanam.png',
+      image: '/assets/Doc-Inv-Page/dr-nirupama-annadanam.webp',
       department: 'OBSTETRICS & GYNECOLOGY',
       about: 'Dr. Nirupama Annadanam is a highly skilled Obstetrician and Gynaecologist with strong academic excellence and extensive clinical experience in managing both routine and high-risk pregnancies. A gold medalist from JIPMER, she brings a patient-centric approach focused on safe motherhood and comprehensive women’s healthcare. She has successfully conducted 1000+ normal deliveries, including assisted deliveries (vacuum and forceps) and over 500 caesarean sections, with expertise in handling complex and high-risk cases. Her clinical approach emphasizes respectful maternal care, ensuring comfort, safety and confidence for every patient. Dr. Nirupama also has a keen interest in research and teaching, continuously updating her knowledge to provide evidence-based care.',
       speciality: 'OBSTETRICS & GYNAECOLOGY',
@@ -4017,8 +4040,410 @@ export class NewDoctorPageComponent {
 
     },
     {
+      name: "Dr. Nagashri N V",
+      image: '/assets/Doc-Inv-Page/dr-nagashri-n-v.png',
+      department: 'OBSTETRICS & GYNAECOLOGY',
+      about: 'Dr. Nagashri N V is a skilled Obstetrician and Gynaecologist, a Gold Medalist in MS Obstetrics and Gynaecology, and a DNB-qualified specialist with additional training in gynaecological laparoscopy. She has extensive clinical experience in managing routine and high-risk pregnancies, normal and assisted vaginal deliveries, caesarean sections, and a wide spectrum of gynaecological conditions. Her areas of clinical interest include high-risk obstetrics, minimally invasive gynaecological procedures, and comprehensive women’s healthcare. With a strong academic foundation and a compassionate, patient-centric approach, she emphasizes evidence-based practices, respectful maternity care, and shared decision-making to ensure safe motherhood and optimal outcomes for women at every stage of life.',
+      speciality: 'OBSTETRICS & GYNAECOLOGY',
+      areasOfExpertise: ['High-Risk Pregnancy and Respectful Maternal Care', 'Normal and Assisted Vaginal Deliveries', 'Caesarean Sections', 'Laparoscopy and Minimally Invasive Surgeries', 'Menstrual Disorders and PCOS Management', 'Preventive Gynaecology and Women’s Healthcare'],
+      expertise: '4+',
+      qualification: `MBBS, MS (Obstetrics and Gynaecology – Gold Medalist), DNB, <br> Certificate in Gynaecological Laparoscopy`,
+      time: '',
+      date: '',
+      alt: 'Dr. Nagashri N V | Obstetrician & Gynaecologist in Bangalore | Rashtrotthana Hospital | RR Nagar Bangalore',
+      id: 105,
+      title: 'Dr. Nagashri N V | Obstetrician & Gynaecologist in RR Nagar Bangalore',
+      description: 'Consult Dr. Nagashri N V, Gold Medalist Obstetrician & Gynaecologist in RR Nagar with 4+ years of experience in high-risk pregnancy, deliveries, laparoscopy and PCOS care.',
+      faqs: [
+        {
+          question: 'Who is Dr. Nagashri N V and what is her specialty at Rashtrotthana Hospital, Bangalore?',
+          answer: 'Dr. Nagashri N V is a Consultant Obstetrician and Gynaecologist at Rashtrotthana Hospital, RR Nagar, Bangalore, with 4+ years of clinical experience. An MS Gold Medalist and DNB-qualified specialist, she has expertise in high-risk pregnancy care, normal and assisted deliveries, caesarean sections, and minimally invasive gynaecological surgeries.'
+        },
+        {
+          question: 'Can Dr. Nagashri N V manage high-risk pregnancies and pregnancy complications?',
+          answer: 'Yes, Dr. Nagashri N V specialises in high-risk pregnancy management, including conditions such as gestational diabetes, pregnancy-related hypertension, and other maternal complications. She focuses on regular monitoring, evidence-based treatment, and respectful maternity care to support the health of both mother and baby.'
+        },
+        {
+          question: 'Does Dr. Nagashri N V provide normal delivery and C-section care at Rashtrotthana Hospital?',
+          answer: 'Dr. Nagashri N V has experience in normal vaginal deliveries, assisted vaginal deliveries, and caesarean sections (C-sections). The appropriate delivery method is determined based on maternal health, fetal condition, and medical indications, with an emphasis on informed decision-making.'
+        },
+        {
+          question: 'Can I consult Dr. Nagashri N V for irregular periods, PCOS, and menstrual problems in Bangalore?',
+          answer: 'Yes, Dr. Nagashri N V evaluates and manages polycystic ovary syndrome (PCOS), irregular menstrual cycles, heavy menstrual bleeding, and other menstrual disorders. Treatment may include hormonal evaluation, medication, and lifestyle modifications depending on the underlying condition.'
+        },
+        {
+          question: 'Does Dr. Nagashri N V perform laparoscopic and minimally invasive gynaecological surgeries?',
+          answer: 'Yes, Dr. Nagashri N V has additional training in gynaecological laparoscopy and minimally invasive surgical procedures. These techniques use smaller incisions and may offer shorter recovery periods than open surgery for suitable patients, depending on the condition and procedure.'
+        },
+        {
+          question: 'What pregnancy care and antenatal services does Dr. Nagashri N V provide at Rashtrotthana Hospital, Bangalore?',
+          answer: 'Dr. Nagashri N V provides antenatal consultations, pregnancy monitoring, and management of routine and high-risk pregnancies. Her approach focuses on monitoring maternal and fetal health, identifying potential complications, and guiding expectant mothers through pregnancy and delivery.'
+        },
+        {
+          question: 'When should I consult Dr. Nagashri N V for preventive gynaecology and women’s healthcare at Rashtrotthana Hospital?',
+          answer: 'Women can consult Dr. Nagashri N V for routine gynaecological check-ups, menstrual concerns, PCOS management, pregnancy planning, and preventive reproductive healthcare. With 4+ years of experience in obstetrics and gynaecology, she provides clinical evaluation and guidance based on individual health needs and life stages.'
+        }
+      ],
+      departmentSlug: '',
+      expertiseIcons: [
+        'assets/icons/OG-1.png',
+        'assets/icons/OG-2.png',
+        'assets/icons/OG-3.png',
+        'assets/icons/OG-4.png',
+        'assets/icons/OG-5.png'
+      ],
+      // TODO: confirm with the hospital - placeholder figure
+      happyPatients: '1000+'
+
+    },
+    {
+      name: 'Dr. Nataraj K S',
+      image: '/assets/Doc-Inv-Page/dr-nataraj-k-s.png',
+      department: 'CLINICAL HAEMATOLOGY, HEMATO-ONCOLOGY & BMT',
+      about: 'Dr. Nataraj K S is a Senior Consultant in Clinical Haematology, Hemato-Oncology and Bone Marrow Transplantation at Rashtrotthana Hospital, Bangalore, with 16+ years of experience. He holds an MD in General Medicine and a DM in Clinical Haematology & Hemato-Oncology, is an EBMT certified transplant physician and holds the FRCP (Glasgow) with honours. He diagnoses and treats blood disorders and blood cancers, including leukaemia, lymphoma and multiple myeloma, as well as thalassaemia and aplastic anaemia. His work also covers bone marrow and stem cell transplantation, CAR-T cell therapy, cancer immunotherapy and cellular and gene therapies.',
+      speciality: 'HAEMATOLOGY',
+      areasOfExpertise: ['Blood Disorders & Blood Cancers', 'Leukaemia, Lymphoma & Multiple Myeloma', 'Bone Marrow & Stem Cell Transplantation', 'CAR-T Cell Therapy & Cancer Immunotherapy', 'Thalassaemia & Aplastic Anaemia', 'Cellular & Gene Therapies'],
+      expertise: '16+',
+      qualification: `MBBS, MD (General Medicine), <br> DM (Clinical Haematology & Hemato-Oncology), <br> EBMT Certified Transplant Physician, FRCP (Glasgow) (Hons)`,
+      time: '',
+      date: '',
+      alt: 'Dr. Nataraj K S | Haematologist & Hemato-Oncologist in Bangalore | Rashtrotthana Hospital | RR Nagar Bangalore',
+      id: 121,
+      title: 'Dr. Nataraj K S | Haematologist & BMT Specialist in RR Nagar Bangalore',
+      description: 'Consult Dr. Nataraj K S, Senior Consultant in Clinical Haematology, Hemato-Oncology & Bone Marrow Transplantation in RR Nagar with 16+ years of experience.',
+      faqs: [
+        {
+          question: 'Who is Dr. Nataraj K S and what is his specialty at Rashtrotthana Hospital, Bangalore?',
+          answer: 'Dr. Nataraj K S is a Senior Consultant in Clinical Haematology, Hemato-Oncology and Bone Marrow Transplantation at Rashtrotthana Hospital, RR Nagar, Bangalore. He has 16+ years of experience and holds an MD in General Medicine, a DM in Clinical Haematology & Hemato-Oncology and the FRCP (Glasgow) with honours.'
+        },
+        {
+          question: 'Does Dr. Nataraj K S treat blood cancers like leukaemia, lymphoma and multiple myeloma?',
+          answer: 'Yes, Dr. Nataraj K S diagnoses and treats blood cancers including leukaemia, lymphoma and multiple myeloma, along with other blood disorders. Treatment is planned according to the type and stage of the condition.'
+        },
+        {
+          question: 'Does Dr. Nataraj K S perform bone marrow and stem cell transplantation?',
+          answer: 'Yes, Dr. Nataraj K S is an EBMT certified transplant physician and his areas of expertise include bone marrow and stem cell transplantation for suitable patients with blood cancers and other blood disorders.'
+        },
+        {
+          question: 'Can I consult Dr. Nataraj K S for CAR-T cell therapy and immunotherapy?',
+          answer: 'Yes, CAR-T cell therapy, cancer immunotherapy and cellular and gene therapies are among Dr. Nataraj K S’s areas of expertise. He can evaluate whether these treatments are appropriate for your condition.'
+        },
+        {
+          question: 'Does Dr. Nataraj K S treat thalassaemia and aplastic anaemia?',
+          answer: 'Yes, Dr. Nataraj K S manages thalassaemia and aplastic anaemia, along with a wide range of other blood disorders.'
+        },
+        {
+          question: 'When is Dr. Nataraj K S available for consultation at Rashtrotthana Hospital?',
+          answer: 'Dr. Nataraj K S is available for consultation at Rashtrotthana Hospital, RR Nagar, every Wednesday from 2:00 PM to 4:00 PM.'
+        },
+        {
+          question: 'How can I book an appointment with Dr. Nataraj K S at Rashtrotthana Hospital, RR Nagar, Bangalore?',
+          answer: `You can book an appointment with Dr. Nataraj K S by calling Rashtrotthana Hospital’s appointment helpline at <a href="tel:+918069239999">080 6923 9999</a>, visiting the hospital reception or booking online through the official Rashtrotthana Hospital website.`
+        }
+      ],
+      departmentSlug: '',
+      expertiseIcons: [
+        'assets/icons/ONC-1.png',
+        'assets/icons/ONC-2.png',
+        'assets/icons/ONC-3.png',
+        'assets/icons/ONC-4.png',
+        'assets/icons/ONC-5.svg'
+      ],
+      happyPatients: '4000+'
+
+    },
+    {
+      name: 'Dr. (Squadron Leader) Ravi Joshi',
+      image: '/assets/Doc-Inv-Page/dr-squadron-leader-ravi-joshi.png',
+      department: 'PAEDIATRIC HAEMATOLOGY, ONCOLOGY & BMT',
+      about: 'Dr. (Squadron Leader) Ravi Joshi is a Senior Consultant in Paediatric Haematology, Oncology and Bone Marrow Transplantation at Rashtrotthana Hospital, Bangalore, with 19+ years of experience. He holds an MD in Paediatrics and an FNB in Paediatric Haematology & Oncology, and is an EBMT certified bone marrow transplant and cellular therapy physician. He cares for children with blood disorders and cancers, including leukaemia, lymphoma and thalassaemia, and manages paediatric haematological and oncological emergencies. His work also covers bone marrow and stem cell transplantation, CAR-T cell therapy and cellular therapies, and post-transplant care.',
+      speciality: 'PAEDIATRIC HAEMATO-ONCOLOGY',
+      areasOfExpertise: ['Childhood Blood Disorders & Cancers', 'Paediatric Leukaemia & Lymphoma', 'Bone Marrow & Stem Cell Transplantation', 'Thalassaemia & Other Blood Disorders', 'Paediatric Haematological & Oncological Emergencies', 'CAR-T Cell Therapy & Cellular Therapies', 'Post-Transplant Care'],
+      expertise: '19+',
+      qualification: `MBBS, MD (Paediatrics), FNB (Paediatric Haematology & Oncology), <br> EBMT Certified Bone Marrow Transplant & Cellular Therapy Physician`,
+      time: '',
+      date: '',
+      alt: 'Dr. (Squadron Leader) Ravi Joshi | Paediatric Haemato-Oncologist in Bangalore | Rashtrotthana Hospital | RR Nagar Bangalore',
+      // TODO: set to this doctor's ID from the DocMinds appointment system before going live.
+      // The booking form uses this ID for slots and appointments - a wrong ID books another doctor.
+      id: 0,
+      title: 'Dr. Ravi Joshi | Paediatric Haemato-Oncologist in RR Nagar Bangalore',
+      description: 'Consult Dr. (Squadron Leader) Ravi Joshi, Senior Consultant in Paediatric Haematology, Oncology & Bone Marrow Transplantation in RR Nagar with 19+ years of experience.',
+      faqs: [
+        {
+          question: 'Who is Dr. (Squadron Leader) Ravi Joshi and what is his specialty at Rashtrotthana Hospital, Bangalore?',
+          answer: 'Dr. (Squadron Leader) Ravi Joshi is a Senior Consultant in Paediatric Haematology, Oncology and Bone Marrow Transplantation at Rashtrotthana Hospital, RR Nagar, Bangalore. He has 19+ years of experience and holds an MD in Paediatrics and an FNB in Paediatric Haematology & Oncology.'
+        },
+        {
+          question: 'Does Dr. Ravi Joshi treat childhood blood cancers like leukaemia and lymphoma?',
+          answer: 'Yes, Dr. Ravi Joshi treats childhood blood disorders and cancers, including paediatric leukaemia and lymphoma, with treatment planned around each child’s condition.'
+        },
+        {
+          question: 'Does Dr. Ravi Joshi perform bone marrow transplants for children?',
+          answer: 'Yes, Dr. Ravi Joshi is an EBMT certified bone marrow transplant and cellular therapy physician. His areas of expertise include bone marrow and stem cell transplantation and post-transplant care for children.'
+        },
+        {
+          question: 'Can I consult Dr. Ravi Joshi for thalassaemia and other blood disorders in children?',
+          answer: 'Yes, Dr. Ravi Joshi manages thalassaemia and other blood disorders in children, along with paediatric haematological and oncological emergencies.'
+        },
+        {
+          question: 'Does Dr. Ravi Joshi offer CAR-T cell therapy and cellular therapies?',
+          answer: 'Yes, CAR-T cell therapy and cellular therapies are among Dr. Ravi Joshi’s areas of expertise. He can assess whether these treatments are suitable for your child.'
+        },
+        {
+          question: 'When is Dr. Ravi Joshi available for consultation at Rashtrotthana Hospital?',
+          answer: 'Dr. (Squadron Leader) Ravi Joshi is available for consultation at Rashtrotthana Hospital, RR Nagar, every Tuesday from 4:00 PM to 6:00 PM.'
+        },
+        {
+          question: 'How can I book an appointment with Dr. Ravi Joshi at Rashtrotthana Hospital, RR Nagar, Bangalore?',
+          answer: `You can book an appointment with Dr. Ravi Joshi by calling Rashtrotthana Hospital’s appointment helpline at <a href="tel:+918069239999">080 6923 9999</a>, visiting the hospital reception or booking online through the official Rashtrotthana Hospital website.`
+        }
+      ],
+      departmentSlug: '',
+      expertiseIcons: [
+        'assets/icons/ONC-1.png',
+        'assets/icons/ONC-2.png',
+        'assets/icons/ONC-3.png',
+        'assets/icons/ONC-4.png',
+        'assets/icons/ONC-5.svg'
+      ],
+      happyPatients: '4000+'
+
+    },
+    {
+      name: 'Dr. Harshavardhana V Naik',
+      image: '/assets/Doc-Inv-Page/dr-harshavardhana-v-naik.png',
+      department: 'FAMILY MEDICINE',
+      about: 'Dr. Harshavardhana V Naik is a Consultant Physician in Family Medicine at Rashtrotthana Hospital, Bangalore, with 13+ years of experience. He holds an MBBS, an MD and a PGDFM from CMC Vellore. He provides primary and preventive healthcare for adults, including the management of diabetes, hypertension and thyroid disorders, the treatment of respiratory illnesses and infectious diseases, and adult vaccination.',
+      speciality: 'FAMILY MEDICINE',
+      areasOfExpertise: ['Diabetes Management', 'Hypertension Management', 'Respiratory Illnesses', 'Infectious Diseases', 'Adult Vaccination', 'Thyroid Disorders', 'Preventive & Primary Healthcare'],
+      expertise: '13+',
+      qualification: `MBBS, MD, PGDFM (CMC Vellore)`,
+      time: '',
+      date: '',
+      alt: 'Dr. Harshavardhana V Naik | Family Physician in Bangalore | Rashtrotthana Hospital | RR Nagar Bangalore',
+      id: 119,
+      title: 'Dr. Harshavardhana V Naik | Family Physician in RR Nagar Bangalore',
+      description: 'Consult Dr. Harshavardhana V Naik, Consultant Physician in Family Medicine in RR Nagar with 13+ years of experience in diabetes, hypertension, thyroid and preventive care.',
+      faqs: [
+        {
+          question: 'Who is Dr. Harshavardhana V Naik and what is his specialty at Rashtrotthana Hospital, Bangalore?',
+          answer: 'Dr. Harshavardhana V Naik is a Consultant Physician in Family Medicine at Rashtrotthana Hospital, RR Nagar, Bangalore, with 13+ years of experience. He holds an MBBS, an MD and a PGDFM from CMC Vellore.'
+        },
+        {
+          question: 'Can I consult Dr. Harshavardhana V Naik for diabetes and high blood pressure?',
+          answer: 'Yes, diabetes management and hypertension management are among Dr. Harshavardhana V Naik’s areas of expertise, including long-term follow-up and control of these conditions.'
+        },
+        {
+          question: 'Does Dr. Harshavardhana V Naik treat thyroid disorders?',
+          answer: 'Yes, Dr. Harshavardhana V Naik evaluates and manages thyroid disorders as part of his family medicine practice.'
+        },
+        {
+          question: 'Can I see Dr. Harshavardhana V Naik for fever, infections and respiratory illnesses?',
+          answer: 'Yes, Dr. Harshavardhana V Naik treats respiratory illnesses and infectious diseases, and can guide further evaluation where needed.'
+        },
+        {
+          question: 'Does Dr. Harshavardhana V Naik provide adult vaccination and preventive health care?',
+          answer: 'Yes, Dr. Harshavardhana V Naik offers adult vaccination and preventive and primary healthcare to help patients stay healthy and detect problems early.'
+        },
+        {
+          question: 'When is Dr. Harshavardhana V Naik available for consultation at Rashtrotthana Hospital?',
+          answer: 'Dr. Harshavardhana V Naik is available at Rashtrotthana Hospital, RR Nagar, from Monday to Saturday between 4:00 PM and 6:00 PM, and on Sunday between 1:30 PM and 3:30 PM.'
+        },
+        {
+          question: 'How can I book an appointment with Dr. Harshavardhana V Naik at Rashtrotthana Hospital, RR Nagar, Bangalore?',
+          answer: `You can book an appointment with Dr. Harshavardhana V Naik by calling Rashtrotthana Hospital’s appointment helpline at <a href="tel:+918069239999">080 6923 9999</a>, visiting the hospital reception or booking online through the official Rashtrotthana Hospital website.`
+        }
+      ],
+      departmentSlug: '',
+      expertiseIcons: [
+        'assets/icons/IM-1.png',
+        'assets/icons/IM-2.png',
+        'assets/icons/IM-3.png',
+        'assets/icons/IM-4.png',
+        'assets/icons/IM-5.png'
+      ],
+      happyPatients: '3000+'
+
+    },
+    {
+      name: 'Dr. Aditi Giridharan',
+      image: '/assets/Doc-Inv-Page/dr-aditi-giridharan.png',
+      department: 'NATUROPATHY',
+      about: 'Dr. Aditi Giridharan is a Resident Medical Officer in the Department of Naturopathy at Rashtrotthana Hospital, Bangalore. She holds a BNYS and an MD in Clinical Naturopathy, along with the FIPC, FLM and CCIM (NIMHANS) qualifications. Her areas of expertise include clinical naturopathy, integrative medicine, lifestyle medicine, preventive cardiology, yoga-based lifestyle interventions, acupuncture and primary and preventive healthcare, and she has an interest in clinical research.',
+      speciality: 'NATUROPATHY',
+      areasOfExpertise: ['Clinical Naturopathy', 'Integrative Medicine', 'Lifestyle Medicine', 'Preventive Cardiology', 'Yoga-Based Lifestyle Interventions', 'Primary & Preventive Healthcare', 'Clinical Research', 'Acupuncture'],
+      expertise: '',
+      qualification: `BNYS, MD (Clinical Naturopathy), FIPC, FLM, CCIM (NIMHANS)`,
+      time: '',
+      date: '',
+      alt: 'Dr. Aditi Giridharan | Naturopathy Doctor in Bangalore | Rashtrotthana Hospital | RR Nagar Bangalore',
+      // TODO: set to this doctor's ID from the DocMinds appointment system before going live.
+      // The booking form uses this ID for slots and appointments - a wrong ID books another doctor.
+      id: 0,
+      title: 'Dr. Aditi Giridharan | Naturopathy Doctor in RR Nagar Bangalore',
+      description: 'Consult Dr. Aditi Giridharan, Resident Medical Officer in Naturopathy at Rashtrotthana Hospital, RR Nagar, for clinical naturopathy, lifestyle medicine and yoga-based care.',
+      faqs: [
+        {
+          question: 'Who is Dr. Aditi Giridharan and what is her specialty at Rashtrotthana Hospital, Bangalore?',
+          answer: 'Dr. Aditi Giridharan is a Resident Medical Officer in the Department of Naturopathy at Rashtrotthana Hospital, RR Nagar, Bangalore. She holds a BNYS and an MD in Clinical Naturopathy.'
+        },
+        {
+          question: 'What conditions can I consult Dr. Aditi Giridharan for?',
+          answer: 'Dr. Aditi Giridharan works in clinical naturopathy, integrative medicine and lifestyle medicine, and offers primary and preventive healthcare. She can advise on whether naturopathy-based care suits your health needs.'
+        },
+        {
+          question: 'Does Dr. Aditi Giridharan offer yoga-based lifestyle interventions?',
+          answer: 'Yes, yoga-based lifestyle interventions are among Dr. Aditi Giridharan’s areas of expertise, as part of an integrative approach to health.'
+        },
+        {
+          question: 'Does Dr. Aditi Giridharan provide acupuncture?',
+          answer: 'Yes, acupuncture is one of Dr. Aditi Giridharan’s areas of expertise at Rashtrotthana Hospital.'
+        },
+        {
+          question: 'Can Dr. Aditi Giridharan help with preventive heart care?',
+          answer: 'Preventive cardiology is one of Dr. Aditi Giridharan’s areas of expertise, with a focus on lifestyle and preventive measures for heart health.'
+        },
+        {
+          question: 'When is Dr. Aditi Giridharan available for consultation at Rashtrotthana Hospital?',
+          answer: 'Dr. Aditi Giridharan is available at Rashtrotthana Hospital, RR Nagar, from Monday to Saturday between 9:00 AM and 5:30 PM.'
+        },
+        {
+          question: 'How can I book an appointment with Dr. Aditi Giridharan at Rashtrotthana Hospital, RR Nagar, Bangalore?',
+          answer: `You can book an appointment with Dr. Aditi Giridharan by calling Rashtrotthana Hospital’s appointment helpline at <a href="tel:+918069239999">080 6923 9999</a>, visiting the hospital reception or booking online through the official Rashtrotthana Hospital website.`
+        }
+      ],
+      departmentSlug: '',
+      expertiseIcons: [
+        'assets/icons/LIFE-1.png',
+        'assets/icons/LIFE-2.png',
+        'assets/icons/LIFE-3.png',
+        'assets/icons/LIFE-4.png',
+        'assets/icons/LIFE-5.png'
+      ],
+      // patient count not supplied - the counter is hidden when this is empty
+      happyPatients: ''
+
+    },
+    {
+      name: 'Dr. Sudhaivi H S',
+      image: '/assets/Doc-Inv-Page/dr-sudhaivi-h-s.png',
+      department: 'ENT - HEAD & NECK SURGERY',
+      about: 'Dr. Sudhaivi H S is an ENT Specialist in Head & Neck Surgery at Rashtrotthana Hospital, Bangalore, with 3+ years of experience. She holds an MBBS and an MS in Otorhinolaryngology. She treats ear, nose and throat disorders, vertigo and balance disorders, and hearing and ear-related conditions, and handles ENT emergencies. She performs diagnostic nasal endoscopy and videolaryngoscopy, tonsil and adenoid surgery, and endoscopic nasal and sinus procedures.',
+      speciality: 'ENT',
+      areasOfExpertise: ['Ear, Nose & Throat Disorders', 'Vertigo & Balance Disorders', 'Hearing & Ear-Related Conditions', 'Diagnostic Nasal Endoscopy & Videolaryngoscopy', 'Tonsil & Adenoid Surgery', 'Endoscopic Nasal & Sinus Procedures', 'ENT Emergencies'],
+      expertise: '3+',
+      qualification: `MBBS, MS (Otorhinolaryngology)`,
+      time: '',
+      date: '',
+      alt: 'Dr. Sudhaivi H S | ENT Specialist in Bangalore | Rashtrotthana Hospital | RR Nagar Bangalore',
+      // TODO: set to this doctor's ID from the DocMinds appointment system before going live.
+      // The booking form uses this ID for slots and appointments - a wrong ID books another doctor.
+      id: 0,
+      title: 'Dr. Sudhaivi H S | ENT Specialist in RR Nagar Bangalore',
+      description: 'Consult Dr. Sudhaivi H S, ENT Specialist – Head & Neck Surgery in RR Nagar, for ear, nose and throat disorders, vertigo, hearing problems and sinus procedures.',
+      faqs: [
+        {
+          question: 'Who is Dr. Sudhaivi H S and what is her specialty at Rashtrotthana Hospital, Bangalore?',
+          answer: 'Dr. Sudhaivi H S is an ENT Specialist in Head & Neck Surgery at Rashtrotthana Hospital, RR Nagar, Bangalore, with 3+ years of experience. She holds an MBBS and an MS in Otorhinolaryngology.'
+        },
+        {
+          question: 'Can I consult Dr. Sudhaivi H S for vertigo and balance problems?',
+          answer: 'Yes, vertigo and balance disorders are among Dr. Sudhaivi H S’s areas of expertise. She evaluates the cause and plans treatment accordingly.'
+        },
+        {
+          question: 'Does Dr. Sudhaivi H S treat hearing loss and ear problems?',
+          answer: 'Yes, Dr. Sudhaivi H S treats hearing and ear-related conditions, along with a wide range of ear, nose and throat disorders.'
+        },
+        {
+          question: 'Does Dr. Sudhaivi H S perform tonsil and adenoid surgery?',
+          answer: 'Yes, tonsil and adenoid surgery is one of Dr. Sudhaivi H S’s areas of expertise, for patients who need surgical treatment.'
+        },
+        {
+          question: 'What diagnostic and sinus procedures does Dr. Sudhaivi H S perform?',
+          answer: 'Dr. Sudhaivi H S performs diagnostic nasal endoscopy and videolaryngoscopy, and endoscopic nasal and sinus procedures. She also manages ENT emergencies.'
+        },
+        {
+          question: 'When is Dr. Sudhaivi H S available for consultation at Rashtrotthana Hospital?',
+          answer: 'Dr. Sudhaivi H S is available at Rashtrotthana Hospital, RR Nagar, from Monday to Saturday between 9:00 AM and 5:30 PM.'
+        },
+        {
+          question: 'How can I book an appointment with Dr. Sudhaivi H S at Rashtrotthana Hospital, RR Nagar, Bangalore?',
+          answer: `You can book an appointment with Dr. Sudhaivi H S by calling Rashtrotthana Hospital’s appointment helpline at <a href="tel:+918069239999">080 6923 9999</a>, visiting the hospital reception or booking online through the official Rashtrotthana Hospital website.`
+        }
+      ],
+      departmentSlug: '',
+      expertiseIcons: [
+        'assets/icons/ENT-1.png',
+        'assets/icons/ENT-2.png',
+        'assets/icons/ENT-3.png',
+        'assets/icons/ENT-4.png',
+        'assets/icons/ENT-5.png'
+      ],
+      // patient count not supplied - the counter is hidden when this is empty
+      happyPatients: ''
+
+    },
+    {
+      name: 'Dr. Chaitra Shankar',
+      image: '/assets/Doc-Inv-Page/dr-chaitra-shankar.png',
+      department: 'ENT (EAR, NOSE & THROAT)',
+      about: 'Dr. Chaitra Shankar is a Consultant in ENT (Ear, Nose & Throat) at Rashtrotthana Hospital, Bangalore. She holds an MBBS, a DLO, in which she was a gold medalist, and a DNB in ENT. She treats ear, nose and throat disorders and nasal and sinus disorders, and performs ear surgeries and sinus surgeries. Her clinical research interest is balloon sinuplasty.',
+      speciality: 'ENT',
+      areasOfExpertise: ['Ear, Nose & Throat Disorders', 'Ear Surgeries', 'Nasal & Sinus Disorders', 'Sinus Surgeries', 'Balloon Sinuplasty – Clinical Research'],
+      expertise: '',
+      qualification: `MBBS, DLO (Gold Medalist), DNB (ENT)`,
+      time: '',
+      date: '',
+      alt: 'Dr. Chaitra Shankar | ENT Consultant in Bangalore | Rashtrotthana Hospital | RR Nagar Bangalore',
+      id: 123,
+      title: 'Dr. Chaitra Shankar | ENT Consultant in RR Nagar Bangalore',
+      description: 'Consult Dr. Chaitra Shankar, Consultant ENT in RR Nagar, for ear, nose and throat disorders, ear surgeries and sinus surgeries.',
+      faqs: [
+        {
+          question: 'Who is Dr. Chaitra Shankar and what is her specialty at Rashtrotthana Hospital, Bangalore?',
+          answer: 'Dr. Chaitra Shankar is a Consultant in ENT (Ear, Nose & Throat) at Rashtrotthana Hospital, RR Nagar, Bangalore. She holds an MBBS, a DLO as a gold medalist and a DNB in ENT.'
+        },
+        {
+          question: 'Does Dr. Chaitra Shankar perform ear surgeries?',
+          answer: 'Yes, ear surgeries are among Dr. Chaitra Shankar’s areas of expertise, along with the treatment of a wide range of ear, nose and throat disorders.'
+        },
+        {
+          question: 'Can I consult Dr. Chaitra Shankar for sinus problems?',
+          answer: 'Yes, Dr. Chaitra Shankar treats nasal and sinus disorders and performs sinus surgeries for patients who need them.'
+        },
+        {
+          question: 'What is Dr. Chaitra Shankar’s research interest?',
+          answer: 'Dr. Chaitra Shankar’s clinical research interest is balloon sinuplasty, a technique used in the treatment of sinus conditions.'
+        },
+        {
+          question: 'What ENT conditions does Dr. Chaitra Shankar treat?',
+          answer: 'Dr. Chaitra Shankar treats ear, nose and throat disorders, including ear conditions and nasal and sinus disorders, with surgical care where needed.'
+        },
+        {
+          question: 'When is Dr. Chaitra Shankar available for consultation at Rashtrotthana Hospital?',
+          answer: 'Dr. Chaitra Shankar is available at Rashtrotthana Hospital, RR Nagar, from Monday to Saturday between 4:00 PM and 6:00 PM, and on Sunday between 10:00 AM and 11:00 AM.'
+        },
+        {
+          question: 'How can I book an appointment with Dr. Chaitra Shankar at Rashtrotthana Hospital, RR Nagar, Bangalore?',
+          answer: `You can book an appointment with Dr. Chaitra Shankar by calling Rashtrotthana Hospital’s appointment helpline at <a href="tel:+918069239999">080 6923 9999</a>, visiting the hospital reception or booking online through the official Rashtrotthana Hospital website.`
+        }
+      ],
+      departmentSlug: '',
+      expertiseIcons: [
+        'assets/icons/ENT-1.png',
+        'assets/icons/ENT-2.png',
+        'assets/icons/ENT-3.png',
+        'assets/icons/ENT-4.png',
+        'assets/icons/ENT-5.png'
+      ],
+      // patient count not supplied - the counter is hidden when this is empty
+      happyPatients: ''
+
+    },
+    {
       name: "Dr. Sharath C Mouli",
-      image: '/assets/sharath-banner-img.png',
+      image: '/assets/sharath-banner-img.webp',
       department: 'RADIOLOGY',
       about: `Dr. Sharath C Mouli is a skilled and dedicated Radiologist with extensive experience in diagnostic imaging across multiple modalities. He has trained in high-volume tertiary care centres, gaining strong expertise in CT, MRI, ultrasound and emergency radiology. <br>
       With a keen ability to correlate imaging findings with clinical conditions, he plays a vital role in accurate diagnosis and patient management. His academic excellence, including national-level recognitions and active participation in radiology conferences, reflects his commitment to continuous learning and quality care. <br>
@@ -4077,7 +4502,7 @@ export class NewDoctorPageComponent {
     },
     {
       name: "Dr. Saicharan Ganesh Chitrak",
-      image: '/assets/Doc-Inv-Page/saicharan-ganesh-chitrak.png',
+      image: '/assets/Doc-Inv-Page/saicharan-ganesh-chitrak.webp',
       department: 'NEPHROLOGY',
       about: `Dr. Saicharan Ganesh Chitrak is a dedicated Nephrologist and Renal Transplant Physician at Rashtrotthana Hospital, Bangalore, specialising in the management of chronic kidney disease (CKD), acute kidney injury (AKI), dialysis therapies and kidney transplantation.
       He has expertise in hemodialysis, peritoneal dialysis, renal biopsies, vascular access procedures and post-transplant care. Known for his evidence-based and patient-focused approach, Dr. Saicharan is committed to providing comprehensive kidney care with emphasis on early diagnosis and long-term health outcomes.
@@ -4136,7 +4561,7 @@ export class NewDoctorPageComponent {
     },
     {
       name: "Dr. Dhruva G. Prakash",
-      image: 'assets/Doc-Inv-Page/dhruva.png',
+      image: 'assets/Doc-Inv-Page/dhruva.webp',
       department: 'Urologist',
       about: `Dr. Dhruva G. Prakash is an experienced Consultant Urologist at Rashtrotthana Hospital, Bangalore, with over 11 years of expertise in diagnosing and treating a wide range of urological conditions. He specialises in general urology, kidney stone management, endourology, reconstructive urology, uro-oncology and minimally invasive laparoscopic urological procedures.
       He is skilled in managing both routine and emergency urological conditions, with a strong focus on advanced, patient-friendly treatment approaches that support faster recovery and better outcomes. Dr. Dhruva is known for his precise clinical approach, compassionate care and commitment to evidence-based urology practice. `,
@@ -4193,7 +4618,7 @@ export class NewDoctorPageComponent {
     },
     {
       name: "Dr. Chaithanya J",
-      image: 'assets/Doc-Inv-Page/chaitanya.png',
+      image: 'assets/Doc-Inv-Page/chaitanya.webp',
       department: 'Urologist',
       about: `Dr. Chaithanya J is an experienced Consultant Urologist at Rashtrotthana Hospital, Bangalore, with over 11 years of experience in the diagnosis and treatment of complex urological conditions. He specialises in kidney stone management, endourology, reconstructive urology, uro-oncology and minimally invasive laparoscopic urological procedures.
               He is skilled in managing both routine and emergency urological conditions, including bladder disorders and advanced surgical urology care. Known for his patient-centric approach and precision in treatment, Dr. Chaithanya focuses on delivering safe, effective and evidence-based urology care with emphasis on faster recovery and long-term wellbeing. `,
@@ -4251,7 +4676,7 @@ export class NewDoctorPageComponent {
 
     {
       name: "Dr. K Nishanth Pai",
-      image: 'assets/new-doctor-imgs/JMRH-Dr-Nishanth-png.png',
+      image: 'assets/new-doctor-imgs/JMRH-Dr-Nishanth-png.webp',
       department: 'Ayurveda Physician',
       about: `Dr. K Nishanth Pai is a highly experienced Consultant Ayurveda Physician at Rashtrotthana Hospital, Bangalore, with over 15 years of clinical experience in Ayurvedic healthcare. He specialises in Panchakarma (detoxification therapies), Rasayana (rejuvenation treatments), chronic disease management, neurological disorders, metabolic conditions and musculoskeletal disorders.
       With a holistic and patient-centred approach, Dr. Nishanth Pai focuses on identifying the root cause of illness and restoring health through personalised Ayurvedic treatments, lifestyle modifications and preventive care. His expertise helps patients achieve long-term wellness, improved quality of life and sustainable health outcomes. `,
@@ -4315,7 +4740,7 @@ export class NewDoctorPageComponent {
 
     {
       name: "Dr. Surabhi H. S",
-      image: 'assets/new-doctor-imgs/JMRH-Dr-Surabhi-png.png',
+      image: 'assets/new-doctor-imgs/JMRH-Dr-Surabhi-png.webp',
       department: 'Consultant Paediatrician',
       about: `Dr. Surabhi H. S is a dedicated Consultant Paediatrician and Neonatologist at Rashtrotthana Hospital, Bangalore, with expertise in the care of newborns, preterm babies, infants and children. She specialises in neonatal intensive care, newborn emergencies, jaundice management, respiratory distress, infections, growth and developmental monitoring and preventive paediatric care.
       With fellowship training in Perinatal Medicine (Neonatology), Dr. Surabhi is skilled in managing high-risk newborns and providing comprehensive child healthcare. She is committed to delivering compassionate, evidence-based care that supports healthy growth, development and long-term wellbeing for children.`,
@@ -4381,7 +4806,7 @@ export class NewDoctorPageComponent {
     },
     {
       name: "Dr. Priyanka K P",
-      image: 'assets/new-doctor-imgs/dr-priyanka-k-p-sq.png',
+      image: 'assets/new-doctor-imgs/dr-priyanka-k-p-sq.webp',
       department: 'Consultant Paediatrician',
       about: `Dr. Priyanka K P is an experienced Paediatrician with over 8 years of expertise in the diagnosis and management of newborns, infants, children and adolescents. She completed her MBBS and MD in Paediatrics from Bangalore Medical College, Rajiv Gandhi University of Health Sciences. Her clinical interests include neonatal and newborn care, preterm baby care, immunization, child growth and development, infant nutrition, lactation support and Kangaroo Mother Care. She is committed to providing compassionate, evidence-based care to ensure the healthy growth and well-being of every child.`,
       speciality: 'PAEDIATRICS AND NEONATOLOGY',
@@ -4997,6 +5422,7 @@ export class NewDoctorPageComponent {
 
   ngOnDestroy(): void {
     clearInterval(this.intervalId);
+    this.stopCountAnimation();
   }
 
 

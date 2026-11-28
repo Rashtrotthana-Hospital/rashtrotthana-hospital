@@ -10,11 +10,11 @@ import { filter } from 'rxjs/operators';
 export class PopupImageComponent {
   showPopup: boolean = true;
   imageList: string[] = [
-    'assets/pop-up/Integrated-diabetic.png',
-    /*'assets/pop-up/Ayurveda camp at rashtrotthana hospital in september 2026.png',*/
-    'assets/pop-up/Ayurveda Cosmetology Clinic at Rashtrotthana hospital bangalore.png',
-    'assets/pop-up/Evening OPD now available at Rashtrotthana Hospital RRNagar bangalore.png',
-    'assets/pop-up/JMRH _ Health Check Package.png'
+    'assets/pop-up/Integrated-diabetic.webp',
+    /*'assets/pop-up/Ayurveda camp at rashtrotthana hospital in september 2026.webp',*/
+    'assets/pop-up/Ayurveda Cosmetology Clinic at Rashtrotthana hospital bangalore.webp',
+    'assets/pop-up/Evening OPD now available at Rashtrotthana Hospital RRNagar bangalore.webp',
+    'assets/pop-up/JMRH _ Health Check Package.webp'
   ];
   currentImage = '';
 
@@ -86,8 +86,11 @@ export class PopupImageComponent {
 
       });
 
-    // Schedule next day's popup
-    this.scheduleMidnightChange();
+    // Schedule next day's popup - browser only: on the server (SSR) a timer that
+    // runs until midnight would stop the page from ever finishing rendering
+    if (typeof window !== 'undefined') {
+      this.scheduleMidnightChange();
+    }
   }
 
   selectNewImage(): void {

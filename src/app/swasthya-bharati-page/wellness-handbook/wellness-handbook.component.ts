@@ -451,12 +451,14 @@ export class WellnessHandbookComponent implements AfterViewInit, OnDestroy {
   private resizeHandler = () => this.updateCols();
 
   ngAfterViewInit() {
+    // layout switching needs the browser width (not available in SSR)
+    if (typeof window === 'undefined') return;
     this.updateCols();
     window.addEventListener('resize', this.resizeHandler, { passive: true });
   }
 
   ngOnDestroy() {
-    window.removeEventListener('resize', this.resizeHandler);
+    if (typeof window !== 'undefined') window.removeEventListener('resize', this.resizeHandler);
   }
 
   private updateCols() {

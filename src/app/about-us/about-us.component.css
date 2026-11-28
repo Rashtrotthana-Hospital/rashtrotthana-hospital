@@ -114,7 +114,7 @@
 }
 
 .about-hospital-content{
-    background-image: url('../../assets/about-us-section-backgroud.png');
+    background-image: url('../../assets/about-us-section-backgroud.webp');
     background-size: contain;
     background-position: center center;
     background-repeat: no-repeat;
@@ -910,7 +910,23 @@ margin-bottom: 10px;
     letter-spacing: 1px;
 }
 
-/* keep the COO section clear of the fixed header when scrolled to via #coo */
-#coo {
+/* keep leadership sections clear of the fixed header when scrolled to via #coo etc. */
+.coo-container {
     scroll-margin-top: 12vh;
+}
+
+/* alternate background so stacked leadership sections read as separate blocks */
+.coo-container-alt {
+    background-color: #FBFFF5;
+}
+
+/* long names (e.g. Col. (Dr.) Anand Shankar K (Retd.)) - keep on one line */
+.coo-info .name-long {
+    font-size: 24px;
+}
+
+@media (max-width: 768px) {
+    .coo-info .name-long {
+        font-size: 14px;
+    }
 }

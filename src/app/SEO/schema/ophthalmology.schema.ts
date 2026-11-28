@@ -58,16 +58,17 @@ export const OPHTHALMOLOGY_SCHEMA = {
       },
     },
 
-    {
-      '@type': 'Physician',
-      name: 'Dr. Dona Susan John',
-      medicalSpecialty: 'Ophthalmology',
-      yearsOfExperience: '21',
-      affiliation: {
-        '@type': 'Hospital',
-        name: 'Rashtrotthana Hospital',
-      },
-    },
+    // HIDDEN FROM WEBSITE - uncomment to restore
+    // {
+    //   '@type': 'Physician',
+    //   name: 'Dr. Dona Susan John',
+    //   medicalSpecialty: 'Ophthalmology',
+    //   yearsOfExperience: '21',
+    //   affiliation: {
+    //     '@type': 'Hospital',
+    //     name: 'Rashtrotthana Hospital',
+    //   },
+    // },
 
     {
       '@type': 'Physician',

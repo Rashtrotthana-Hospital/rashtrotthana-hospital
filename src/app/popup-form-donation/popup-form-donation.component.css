@@ -18,7 +18,7 @@
     width: 90%;
     max-width: 400px;
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-    background-image: url('../../assets/flower.png'); /* Adjust the path accordingly */
+    background-image: url('../../assets/flower.webp'); /* Adjust the path accordingly */
   background-size: contain;
   background-repeat: no-repeat;
   background-position: center;

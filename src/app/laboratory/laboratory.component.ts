@@ -29,9 +29,9 @@ export class LaboratoryComponent {
         heading: 'Laboratory Services',
         content: `Rashtrotthana Hospital’s Laboratory Services are committed to providing high-quality, precise diagnostics to support patient care and enable informed healthcare decisions. Equipped with cutting-edge technology and staffed by skilled technicians, our laboratory delivers accurate, timely results that serve as a foundation for effective treatment. From routine blood tests to specialized diagnostics in haematology, biochemistry, microbiology and <a href="https://en.wikipedia.org/wiki/Immunology" target="_blank">immunology</a>, our lab covers a wide range of testing needs with a focus on reliability and accuracy.`,
         content_1: `Our patient-centered approach ensures personalized service, allowing individuals to choose from a variety of diagnostic tests based on their health requirements. Rashtrotthana Hospital’s laboratory team works closely with medical professionals to provide diagnostic support that enhances treatment outcomes. Our lab services are a trusted component of healthcare at Rashtrotthana, empowering patients with the knowledge and confidence to make well-informed decisions about their health journey.`,
-        image_1: 'rashtrotthana-hospital-laboratory_services.png',
-        image_2: 'best-diagnostic-lab-in-bangalore-rashtrotthana-hospital.png',
-        bg_image: 'rashtrotthana_hospital-advanced-pathology-services.png',
+        image_1: 'rashtrotthana-hospital-laboratory_services.webp',
+        image_2: 'best-diagnostic-lab-in-bangalore-rashtrotthana-hospital.webp',
+        bg_image: 'rashtrotthana_hospital-advanced-pathology-services.webp',
         alt1: 'Rashtrotthana Hospital Laboratory Services',
         alt2: 'Best Diagnostic Lab in Bangalore - Rashtrotthana Hospital',
         alt3: 'Rashtrotthana Hospital Advanced Pathology Services',
@@ -105,7 +105,7 @@ export class LaboratoryComponent {
   }
 
   visibleCards() {
-    const containerWidth = window.innerWidth;
+    const containerWidth = typeof window !== 'undefined' ? window.innerWidth : 1280;
     return Math.floor(containerWidth / (this.cardWidth + this.gap));
   }
 

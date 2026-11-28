@@ -38,7 +38,8 @@
                     </div>
 
                     <div class="flex1">
-                        <div class="fl">
+                        <!-- hidden when no patient count is supplied for the doctor -->
+                        <div class="fl" *ngIf="filteredDoctor.happyPatients">
                             <div class="count">{{ displayCount}} +</div>
                             <div class="title">Happy Patients</div>
                         </div>
@@ -170,6 +171,7 @@
                                         <p-calendar styleClass="date" [(ngModel)]="date" [minDate]="minDate"
                                             [iconDisplay]="'input'" placeholder="Appointment Date *" [showIcon]="true"
                                             inputId="icondisplay" formControlName="date_appointment"
+                                            appendTo="body" [baseZIndex]="2000"
                                             [disabledDays]="disabledDays" (onSelect)="onDateChange($event)">
                                             <ng-template pTemplate="date" let-date>
                                                 <span>

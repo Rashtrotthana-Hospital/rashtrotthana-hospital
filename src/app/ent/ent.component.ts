@@ -32,10 +32,10 @@ export class ENTComponent {
     });
 
     this.sanitizedContent = this.sanitizer.bypassSecurityTrustHtml(
-      this.specialities[0].content
+      this.specialities[0]?.content ?? ''
     );
     this.sanitizedContent1 = this.sanitizer.bypassSecurityTrustHtml(
-      this.specialities[0].content_1
+      this.specialities[0]?.content_1 ?? ''
     );
   }
 
@@ -53,6 +53,20 @@ export class ENTComponent {
       experience: '12+ Years',
       image: '../../assets/dr-sandhya-dr-page.png',
       slug: '/doctor/dr-sandhya-s-patil',
+    },
+    {
+      id: 5,
+      name: 'Dr. Chaitra Shankar',
+      experience: '',
+      image: '/assets/dr-chaitra-shankar.webp',
+      slug: '/doctor/dr-chaitra-shankar',
+    },
+    {
+      id: 6,
+      name: 'Dr. Sudhaivi H S',
+      experience: '3+ Years',
+      image: '/assets/dr-sudhaivi-h-s.webp',
+      slug: '/doctor/dr-sudhaivi-h-s',
     },
   ];
 

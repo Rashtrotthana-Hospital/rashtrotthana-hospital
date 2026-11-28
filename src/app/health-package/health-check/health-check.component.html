@@ -64,7 +64,7 @@
                 </div>
 
                 <div class="steps">
-                    <div class="step-card" *ngFor="let step of currentPackage.steps">
+                    <div class="step-card" *ngFor="let step of currentPackage?.steps">
                         <!-- <div class="step-number">{{ i + 1 }}</div> -->
                         <img [src]="step.stepImg" [alt]="">
                         <div class="stepPara">{{step.stepPara}}</div>

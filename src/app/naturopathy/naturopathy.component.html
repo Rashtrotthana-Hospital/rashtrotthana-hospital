@@ -30,7 +30,7 @@
     <!-- container 3 -->
     <div class="container_3">
         <div class="con_3_lft_side">
-            <img src="../../assets/naturopathy/free-lifestyle-consultation-at-rashtrotthana-hospital.png" alt="">
+            <img src="../../assets/naturopathy/free-lifestyle-consultation-at-rashtrotthana-hospital.webp" alt="">
         </div>   
         <div class="con_3_right_side">
             <div class="con_3_head">
@@ -58,7 +58,7 @@
           <p class="doc_name">{{ slide.name }}</p>
           <p class="section">{{ slide.section }}</p>
           <p class="designation">{{ slide.designation }}</p>
-          <p class="exp">Years of Experience: {{ slide.experience }}</p>
+          <p class="exp" *ngIf="slide.experience">Years of Experience: {{ slide.experience }}</p>
         </div>
       </div>
     </div>

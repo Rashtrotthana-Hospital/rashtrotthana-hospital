@@ -136,7 +136,7 @@
   left: 0;
   width: 100%;
   height: 100%;
-  background: url("../../assets/bg-second.png") no-repeat center center/cover;
+  background: url("../../assets/bg-second.webp") no-repeat center center/cover;
   z-index: -2;
   border-radius: 30px;
 }
@@ -1759,7 +1759,7 @@ li {
   gap: 17px;
 
   background-image:
-    url("/assets/home-collection-bg.png");
+    url("/assets/home-collection-bg.webp");
   background-size: 647px 434px;;
 
   background-position: center, right center;
@@ -2370,7 +2370,7 @@ li {
   .care-right {
     width: 83%;
     height: 392.897px;
-    background-image: url("/assets/home-collection-bg.png");
+    background-image: url("/assets/home-collection-bg.webp");
         background-size: 651px 434px;
     background-position: center, right center;
     background-repeat: no-repeat;
@@ -2731,7 +2731,7 @@ li {
   .tenth-container {
 
     width: 100%;
-    background: url("../../assets/tenth_container_mob_size.png") no-repeat;
+    background: url("../../assets/tenth_container_mob_size.webp") no-repeat;
     background-size: contain;
     height: 880px;
   }
@@ -3197,7 +3197,7 @@ li {
   .tenth-container {
 
     width: 100%;
-    /* background: url("../../assets/dontaion-home-bg.png") no-repeat; */
+    /* background: url("../../assets/dontaion-home-bg.webp") no-repeat; */
     background-size: cover;
     height: 655px;
   }
@@ -3587,7 +3587,7 @@ li {
 .home-coo-inner {
   display: flex;
   align-items: center;
-  gap: 4rem;
+  gap: 3rem;
   max-width: 1200px;
   margin: 0 auto;
   background: #ffffff;
@@ -3597,7 +3597,7 @@ li {
 }
 
 .home-coo-img-wrap {
-  flex: 0 0 42%;
+  flex: 0 0 34%;
   align-self: stretch;
   background: #0b0f1a;
 }
@@ -3606,14 +3606,14 @@ li {
   display: block;
   width: 100%;
   height: 100%;
-  min-height: 360px;
+  min-height: 0;
   object-fit: cover;
   object-position: center top;
 }
 
 .home-coo-content {
   flex: 1;
-  padding: 3rem 3rem 3rem 0;
+  padding: 2rem 2.5rem 2rem 0;
 }
 
 .home-coo-tag {
@@ -3622,18 +3622,18 @@ li {
   background: rgba(0, 128, 128, 0.12);
   color: #008080;
   font-family: Poppins;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 500;
   letter-spacing: 2px;
   text-transform: uppercase;
-  margin-bottom: 1rem;
+  margin-bottom: 0.75rem;
 }
 
 .home-coo-name {
   margin: 0;
   color: #222222;
   font-family: Poppins;
-  font-size: 36px;
+  font-size: 30px;
   font-weight: 700;
   line-height: 1.2;
 }
@@ -3642,32 +3642,50 @@ li {
   margin: 0.5rem 0 0;
   color: #008080;
   font-family: Poppins;
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 600;
 }
 
 .home-coo-pillars {
-  margin: 1.25rem 0 0;
+  margin: 0.9rem 0 0;
   padding-left: 12px;
   border-left: 3px solid #fbca51;
   color: #333333;
   font-family: Poppins;
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 500;
   font-style: italic;
 }
 
 .home-coo-text {
-  margin: 1.25rem 0 0;
+  margin: 0.9rem 0 0;
   color: #222222;
   font-family: Poppins;
-  font-size: 16px;
-  line-height: 1.9;
+  font-size: 15px;
+  line-height: 1.75;
   text-align: justify;
 }
 
 .home-coo-btn {
-  margin-top: 1.5rem;
+  margin-top: 1.25rem;
+}
+
+/* long names (Col. (Dr.) Anand Shankar K (Retd.)) - keep on one line */
+.home-coo-name-long {
+  font-size: 26px;
+}
+
+/* Leadership cards: stack with spacing, alternate photo side */
+.home-coo-inner + .home-coo-inner {
+  margin-top: 2rem;
+}
+
+.home-leader-reverse {
+  flex-direction: row-reverse;
+}
+
+.home-leader-reverse .home-coo-content {
+  padding: 2rem 0 2rem 2.5rem;
 }
 
 @media screen and (max-width: 1024px) {
@@ -3682,6 +3700,10 @@ li {
   .home-coo-name {
     font-size: 30px;
   }
+
+  .home-coo-name-long {
+    font-size: 24px;
+  }
 }
 
 @media screen and (max-width: 768px) {
@@ -3689,9 +3711,18 @@ li {
     padding: 1.5rem 16px 3rem;
   }
 
-  .home-coo-inner {
+  .home-coo-inner,
+  .home-leader-reverse {
     flex-direction: column;
     gap: 0;
+  }
+
+  .home-coo-inner + .home-coo-inner {
+    margin-top: 2rem;
+  }
+
+  .home-leader-reverse .home-coo-content {
+    padding: 1.5rem;
   }
 
   .home-coo-img-wrap {
@@ -3711,6 +3742,10 @@ li {
 
   .home-coo-name {
     font-size: 24px;
+  }
+
+  .home-coo-name-long {
+    font-size: 21px;
   }
 
   .home-coo-role {

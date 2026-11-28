@@ -53,7 +53,7 @@ export class ResearchComponent {
 
   researchTeam = [
     {
-      image : "../../assets/Dr-Kavya-Research.png",
+      image : "../../assets/Dr-Kavya-Research.webp",
       name : "Dr. Kavya N ",
       qualification : "BAMS, MD (Ay), (PhD)",
       designation : "Research Manager",
@@ -64,7 +64,7 @@ export class ResearchComponent {
       role_2 : "Research Manager"
     },
     {
-      image : "../../assets/member_15.png",
+      image : "../../assets/member_15.webp",
       name : "Dr. Kavyashree Kulamarva",
       qualification : "BAMS, MD",
       designation : "Research Officer",
@@ -75,7 +75,7 @@ export class ResearchComponent {
       role_2 : "Research Officer"
     },
     // {
-    //   image : "../../assets/member_16.png",
+    //   image : "../../assets/member_16.webp",
     //   name : "Dr. Sooraj Mohan R",
     //   qualification : "BAMS",
     //   designation : "Research Officer",
@@ -86,7 +86,7 @@ export class ResearchComponent {
     //   role_2 : "Research Officer"
     // },
     // {
-    //   image : "../../assets/member_14.png",
+    //   image : "../../assets/member_14.webp",
     //   name : "Dr. Rohith K. R",
     //   qualification : "BAMS",
     //   designation : "Research Co-ordinator",
@@ -97,7 +97,7 @@ export class ResearchComponent {
     //   role_2 : "Research Co-ordinator"
     // }
     {
-      image : "../../assets/vrinda.png",
+      image : "../../assets/vrinda.webp",
       name : "Dr. Vrinda",
       qualification : "BAMS MD (Ayu)",
       designation : "Research Officer",
@@ -108,7 +108,7 @@ export class ResearchComponent {
       role_2 : "Research Officer"
     },
     {
-      image : "../../assets/vairamuthu.png",
+      image : "../../assets/vairamuthu.webp",
       name : "Dr. Vairamuthu. K",
       qualification : "BAMS, MA (Sanskrit)",
       designation : "Research Assistant",
@@ -119,7 +119,7 @@ export class ResearchComponent {
       role_2 : "Research Assistant"
     },
     {
-      image : "../../assets/Chaitra.png",
+      image : "../../assets/Chaitra.webp",
       name : "Dr. Chaithra Rao P",
       qualification : " BAMS, MD (Ayu)",
       designation : "Research Assistant",
@@ -130,7 +130,7 @@ export class ResearchComponent {
       role_2 : "Research Assistant"
     },
     {
-      image : "../../assets/gopika.png",
+      image : "../../assets/gopika.webp",
       name : "Dr. Gopika. C",
       qualification : "BAMS, MD (Ayu), CRN",
       designation : "Research Assistant",

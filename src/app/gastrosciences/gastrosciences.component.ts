@@ -23,20 +23,21 @@ export class GastrosciencesComponent {
 
   }
 
-  doctors = [
+  doctors: any[] = [
    
-    {
-      doctor_image : '../../assets/Dr-Man-Mohan-U-S.png',
-      doctor_name : 'Dr. Man Mohan U. S',
-      experience : '10+',
-      docalt : 'Dr. Man Mohan U. S | Best Gastroenterologist in Bangalore | Rashtrotthana Hospital'
-    },
+    // HIDDEN FROM WEBSITE - uncomment to restore
+    // {
+    //   doctor_image : '../../assets/Dr-Man-Mohan-U-S.png',
+    //   doctor_name : 'Dr. Man Mohan U. S',
+    //   experience : '10+',
+    //   docalt : 'Dr. Man Mohan U. S | Best Gastroenterologist in Bangalore | Rashtrotthana Hospital'
+    // },
   ]
 
   faqs = [
     {
       ques : 'Who is the best gastroenterologist in RR Nagar, Bangalore?',
-      ans : 'If you are looking for the best gastroenterologist in RR Nagar, Bangalore, Dr. Man Mohan U. S. is a highly experienced specialist at Rashtrotthana Hospital. He treats stomach pain, acid reflux, bloating, constipation, liver diseases, gastritis and other digestive disorders.'
+      ans : 'If you are looking for the best gastroenterologist in RR Nagar, Bangalore, the gastroenterology team at Rashtrotthana Hospital treats stomach pain, acid reflux, bloating, constipation, liver diseases, gastritis and other digestive disorders.'
     },
     {
       ques : 'Where can I find the best hospital for stomach pain treatment in RR Nagar, Bangalore?',
@@ -44,11 +45,11 @@ export class GastrosciencesComponent {
     },
     {
       ques : 'What causes stomach pain and when should I see a doctor?',
-      ans : 'Stomach pain can be caused by gastritis, indigestion, ulcers, infections, acidity, constipation or liver disease. If you experience severe abdominal pain, bloating or recurring stomach issues, visit Dr. Man Mohan U. S., a top stomach specialist in RR Nagar, Bangalore.'
+      ans : 'Stomach pain can be caused by gastritis, indigestion, ulcers, infections, acidity, constipation or liver disease. If you experience severe abdominal pain, bloating or recurring stomach issues, visit the gastroenterology department at Rashtrotthana Hospital, RR Nagar, Bangalore.'
     },
     {
       ques : 'Where can I find a stomach doctor in Rajarajeshwari Nagar, Bangalore?',
-      ans : 'For expert treatment of stomach disorders, acidity, gas problems and digestive diseases, visit Dr. Man Mohan U. S. at Rashtrotthana Hospital, a trusted stomach doctor in RR Nagar, Bangalore.'
+      ans : 'For expert treatment of stomach disorders, acidity, gas problems and digestive diseases, visit the gastroenterology department at Rashtrotthana Hospital, RR Nagar, Bangalore.'
     },
     {
       ques : 'What is the best treatment for stomach pain and gastric problems?',
@@ -56,7 +57,7 @@ export class GastrosciencesComponent {
     },
     {
       ques : 'Where can I find the best doctor for liver disease in RR Nagar, Bangalore?',
-      ans : 'Dr. Man Mohan U. S. is a leading liver specialist in RR Nagar, Bangalore, treating fatty liver, hepatitis, liver cirrhosis, jaundice and liver infections at Rashtrotthana Hospital.'
+      ans : 'The gastroenterology department at Rashtrotthana Hospital, RR Nagar, Bangalore, treats fatty liver, hepatitis, liver cirrhosis, jaundice and liver infections.'
     },
     {
       ques : 'What is laparoscopic surgery and who is the best laparoscopic surgeon in RR Nagar, Bangalore?',
@@ -68,7 +69,7 @@ export class GastrosciencesComponent {
     },
     {
       ques : 'What are the symptoms of acidity and how can I treat it?',
-      ans : 'Common symptoms of acidity include heartburn, chest pain, bloating, nausea and acid reflux. Treatments include antacids, dietary modifications and medication. For severe acidity problems in RR Nagar, Bangalore, consult Dr. Man Mohan U. S. at Rashtrotthana Hospital.'
+      ans : 'Common symptoms of acidity include heartburn, chest pain, bloating, nausea and acid reflux. Treatments include antacids, dietary modifications and medication. For severe acidity problems in RR Nagar, Bangalore, consult the gastroenterology department at Rashtrotthana Hospital.'
     },
     {
       ques : 'Where can I find an endoscopy specialist in RR Nagar, Bangalore?',
