@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { Title, Meta } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-diabetic-foot',
@@ -7,6 +8,15 @@ import { Component } from '@angular/core';
   styleUrl: './diabetic-foot.css'
 })
 export class DiabeticFoot {
+  constructor(private title: Title, private meta: Meta) {
+    this.title.setTitle('Diabetic Foot Clinic in Bangalore | Rashtrotthana Hospital');
+    const description =
+      "Specialised diabetic foot care in Bangalore - ulcer treatment, wound care and reconstructive surgery at Rashtrotthana Hospital's diabetic foot clinic.";
+    this.meta.updateTag({ name: 'description', content: description });
+    this.meta.updateTag({ property: 'og:title', content: 'Diabetic Foot Clinic in Bangalore | Rashtrotthana Hospital' });
+    this.meta.updateTag({ property: 'og:description', content: description });
+  }
+
   showPopup = false
 
   openPopup() {

@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { Title, Meta } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-allergie-clinic',
@@ -7,6 +8,15 @@ import { Component } from '@angular/core';
   styleUrl: './allergie-clinic.css'
 })
 export class AllergieClinic {
+  constructor(private title: Title, private meta: Meta) {
+    this.title.setTitle('Allergy Clinic in Bangalore | Rashtrotthana Hospital');
+    const description =
+      "Expert allergy testing and treatment at Rashtrotthana Hospital's allergy clinic in Bangalore. Consult our ENT & allergy specialist for lasting relief.";
+    this.meta.updateTag({ name: 'description', content: description });
+    this.meta.updateTag({ property: 'og:title', content: 'Allergy Clinic in Bangalore | Rashtrotthana Hospital' });
+    this.meta.updateTag({ property: 'og:description', content: description });
+  }
+
   showPopup = false
 
   openPopup() {

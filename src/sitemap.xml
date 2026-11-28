@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:news="http://www.google.com/schemas/sitemap-news/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
     <url>
         <loc>https://www.rashtrotthanahospital.com/</loc>
         <changefreq>monthly</changefreq>
@@ -21,7 +25,22 @@
         <priority>0.8</priority>
     </url>
     <url>
+        <loc>https://www.rashtrotthanahospital.com/best-doctors-bangalore</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.rashtrotthanahospital.com/donate-to-hospital-bangalore</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
         <loc>https://www.rashtrotthanahospital.com/health-check-up-packages-bangalore</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.rashtrotthanahospital.com/health-check-up-instructions</loc>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
@@ -31,7 +50,52 @@
         <priority>0.8</priority>
     </url>
     <url>
+        <loc>https://www.rashtrotthanahospital.com/privacy-policy</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
         <loc>https://www.rashtrotthanahospital.com/blog</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.rashtrotthanahospital.com/tenders</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.rashtrotthanahospital.com/research-center</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.rashtrotthanahospital.com/swasthya-bharati</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.rashtrotthanahospital.com/advisory-board-members</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.rashtrotthanahospital.com/ethical-committee</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.rashtrotthanahospital.com/samraksha</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.rashtrotthanahospital.com/annual-report</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.rashtrotthanahospital.com/tie-up-page</loc>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
@@ -141,6 +205,11 @@
         <priority>0.8</priority>
     </url>
     <url>
+        <loc>https://www.rashtrotthanahospital.com/specialities/best-vascular-surgery-hospital-in-bangalore</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
         <loc>https://www.rashtrotthanahospital.com/specialities/yoga-therapy-bangalore</loc>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
@@ -161,17 +230,152 @@
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://www.rashtrotthanahospital.com/best-vascular-surgery-hospital-in-bangalore</loc>
+        <loc>https://www.rashtrotthanahospital.com/facility/best-ambulance-service-rashtrotthana-hospital-bangalore</loc>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://www.rashtrotthanahospital.com/health-package/annual-master-diabetes-care</loc>
+        <loc>https://www.rashtrotthanahospital.com/facility/dietary-services-bangalore</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.rashtrotthanahospital.com/facility/best-emergency-trauma-multispeciality-hospital-bangalore</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.rashtrotthanahospital.com/facility/best-intensive-care-unit-multispeciality-hospital-bangalore</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.rashtrotthanahospital.com/facility/laboratory-services-bangalore</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.rashtrotthanahospital.com/facility/operation-theatre-bangalore</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.rashtrotthanahospital.com/facility/physiotherapy-services-bangalore</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.rashtrotthanahospital.com/facility/inpatient-facility-bangalore</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.rashtrotthanahospital.com/facility/top-diagnostics-multi-speciality-hospital-bangalore</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.rashtrotthanahospital.com/facility/endoscopy-services-bangalore</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.rashtrotthanahospital.com/facility/nutrition-dietetics-services-bangalore</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.rashtrotthanahospital.com/facility/24-hours-pharmacy-store-bangalore</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.rashtrotthanahospital.com/facility/health-insurance-plans-bangalore</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.rashtrotthanahospital.com/facility/best-kidney-dialysis-multispeciality-hospital-bangalore</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.rashtrotthanahospital.com/total-knee-replacement-bangalore</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.rashtrotthanahospital.com/acl-reconstruction-surgery-bangalore</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.rashtrotthanahospital.com/hernia-hospital-bangalore</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.rashtrotthanahospital.com/piles-hospital-bangalore</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.rashtrotthanahospital.com/maternity-care</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.rashtrotthanahospital.com/tonsillectomy-surgery-in-bangalore</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.rashtrotthanahospital.com/adenoidectomy-surgery-in-bangalore</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.rashtrotthanahospital.com/gallstone-removal-surgery-bangalore</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.rashtrotthanahospital.com/kidney-stone-surgery-bangalore</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.rashtrotthanahospital.com/hysterectomy-surgery-bangalore</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.rashtrotthanahospital.com/diabetic-foot-clinic-in-bangalore</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.rashtrotthanahospital.com/allergy-clinic-in-bangalore</loc>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://www.rashtrotthanahospital.com/heart-problems-in-winter</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.rashtrotthanahospital.com/ayurvedic-thyroid-treatment</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.rashtrotthanahospital.com/mathrubhava-treatment</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.rashtrotthanahospital.com/health-package/annual-master-diabetes-care</loc>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
@@ -256,6 +460,11 @@
         <priority>0.8</priority>
     </url>
     <url>
+        <loc>https://www.rashtrotthanahospital.com/doctor/dr-santhosh-s</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
         <loc>https://www.rashtrotthanahospital.com/doctor/dr-sowmya-s-bhat</loc>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
@@ -281,12 +490,12 @@
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://www.rashtrotthanahospital.com/doctor/dr-sujayendra-d-m</loc>
+        <loc>https://www.rashtrotthanahospital.com/doctor/dr-kishan-g-n</loc>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://www.rashtrotthanahospital.com/doctor/dr-manasa-n-a</loc>
+        <loc>https://www.rashtrotthanahospital.com/doctor/dr-sujayendra-d-m</loc>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
@@ -351,17 +560,17 @@
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://www.rashtrotthanahospital.com/doctor/dr-ashwitha-gundmi</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
         <loc>https://www.rashtrotthanahospital.com/doctor/dr-vinita-udupa</loc>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://www.rashtrotthanahospital.com/doctor/dr-anusha-mutalik-desai</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.rashtrotthanahospital.com/doctor/dr-ajay-n</loc>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
@@ -376,17 +585,12 @@
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://www.rashtrotthanahospital.com/doctor/dr-narendranath-a</loc>
+        <loc>https://www.rashtrotthanahospital.com/doctor/dr-harshith-k-s</loc>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://www.rashtrotthanahospital.com/doctor/dr-shamantha-s</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://www.rashtrotthanahospital.com/doctor/dr-kavyashree-kulamarva</loc>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
@@ -496,6 +700,96 @@
     </url>
     <url>
         <loc>https://www.rashtrotthanahospital.com/doctor/dr-shruti-suresh</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.rashtrotthanahospital.com/doctor/dr-manasa-m-g</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.rashtrotthanahospital.com/doctor/ms-samarchitha-s</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.rashtrotthanahospital.com/doctor/dr-sandeep-k-m</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.rashtrotthanahospital.com/doctor/dr-pooja-prasad</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.rashtrotthanahospital.com/doctor/dr-srinivas-siddeshwar</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.rashtrotthanahospital.com/doctor/dr-sushma-a</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.rashtrotthanahospital.com/doctor/dr-mahesh-m</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.rashtrotthanahospital.com/doctor/major-dr-ashish-s-mallige</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.rashtrotthanahospital.com/doctor/dr-madhurya-p-k</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.rashtrotthanahospital.com/doctor/dr-nirupama-annadanam</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.rashtrotthanahospital.com/doctor/dr-reshma-l</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.rashtrotthanahospital.com/doctor/dr-sharath-c-mouli</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.rashtrotthanahospital.com/doctor/dr-saicharan-ganesh-chitrak</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.rashtrotthanahospital.com/doctor/dr-dhruva-g-prakash</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.rashtrotthanahospital.com/doctor/dr-chaithanya-j</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.rashtrotthanahospital.com/doctor/dr-k-nishanth-pai</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.rashtrotthanahospital.com/doctor/dr-surabhi-h-s</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.rashtrotthanahospital.com/doctor/dr-priyanka-k-p</loc>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
@@ -671,11 +965,6 @@
     </url>
     <url>
         <loc>https://www.rashtrotthanahospital.com/blog/is-it-just-a-cough-or-something-more-understanding-seasonal-lung-risks</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://www.rashtrotthanahospital.com/blog/managing-asthma-in-bangalore-can-you-still-lead-a-normal-life</loc>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>

@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { Title, Meta } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-ethic-committee',
@@ -6,6 +7,15 @@ import { Component } from '@angular/core';
   styleUrl: './ethic-committee.component.css'
 })
 export class EthicCommitteeComponent {
+
+  constructor(private title: Title, private meta: Meta) {
+    this.title.setTitle('Ethics Committee | Rashtrotthana Hospital, Bangalore');
+    const description =
+      'Institutional Ethics Committee of Jayadev Memorial Rashtrotthana Hospital & Research Centre, Bangalore - members, their roles and research oversight.';
+    this.meta.updateTag({ name: 'description', content: description });
+    this.meta.updateTag({ property: 'og:title', content: 'Ethics Committee | Rashtrotthana Hospital, Bangalore' });
+    this.meta.updateTag({ property: 'og:description', content: description });
+  }
 
   members = [
       {

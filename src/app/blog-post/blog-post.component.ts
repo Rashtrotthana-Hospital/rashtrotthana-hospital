@@ -4,6 +4,7 @@ import { ActivatedRoute } from '@angular/router';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { Renderer2, ElementRef } from '@angular/core';
 import { Title, Meta } from '@angular/platform-browser';
+import { SeoSchema } from '../SEO/seo-schema';
 
 @Component({
   selector: 'app-blog-post',
@@ -28,8 +29,50 @@ export class BlogPostComponent implements AfterViewInit {
     private renderer: Renderer2,
     private el: ElementRef,
     private titleService: Title,
-    private metaService: Meta
+    private metaService: Meta,
+    private seoSchema: SeoSchema
   ) { }
+
+  /** Builds BlogPosting + BreadcrumbList structured data from the WordPress/Yoast post data. */
+  private injectBlogSchema(post: any, slug: string) {
+    const base = 'https://www.rashtrotthanahospital.com';
+    const y = post?.yoast_head_json || {};
+    const url = base + '/blog/' + (post?.slug || slug);
+    const headline = (y.title || post?.title?.rendered || '').replace(/<[^>]+>/g, '').trim();
+    const images = Array.isArray(y.og_image) ? y.og_image.map((i: any) => i?.url).filter(Boolean) : undefined;
+
+    const blogPosting: any = {
+      '@type': 'BlogPosting',
+      headline: headline,
+      description: y.description,
+      image: images,
+      datePublished: y.article_published_time || post?.date,
+      dateModified: y.article_modified_time || post?.modified || post?.date,
+      author: { '@type': y.author ? 'Person' : 'Organization', name: y.author || 'Rashtrotthana Hospital' },
+      publisher: {
+        '@type': 'Organization',
+        name: 'Rashtrotthana Hospital',
+        logo: { '@type': 'ImageObject', url: base + '/assets/logo.png' },
+      },
+      mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+      url: url,
+    };
+
+    const graph: any[] = [
+      blogPosting,
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: base + '/' },
+          { '@type': 'ListItem', position: 2, name: 'Blog', item: base + '/blog' },
+          { '@type': 'ListItem', position: 3, name: headline, item: url },
+        ],
+      },
+    ];
+
+    // JSON.stringify drops undefined keys, so optional fields self-prune.
+    this.seoSchema.setSchema({ '@context': 'https://schema.org', '@graph': graph });
+  }
   @ViewChild('leftBanner') leftBanner!: ElementRef;
   @ViewChild('rightBanner') rightBanner!: ElementRef;
 
@@ -43,6 +86,7 @@ export class BlogPostComponent implements AfterViewInit {
 
     this.blogService.getPostBySlug(slug).subscribe(async (data: any) => {
       this.post = data[0];
+      if (this.post) { this.injectBlogSchema(this.post, slug); }
       if (this.post?.acf) {
         this.leftBannerUrl = this.post.acf.left_banner?.url || '';
         this.rightBannerUrl = this.post.acf.right_banner?.url || '';

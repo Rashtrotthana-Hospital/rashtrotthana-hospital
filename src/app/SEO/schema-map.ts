@@ -75,6 +75,15 @@ import { DR_SUJAYENDRA_DM_SCHEMA } from "./schema/doctor-schema/dr-sujayendra-d-
 import { DR_VISHNUVARDHAN_V_SCHEMA } from "./schema/doctor-schema/dr-vishnuvardhan-v.schema";
 
 
+// -----------------------------
+// ADDITIONAL SPECIALITIES, AYUSH, CORE & CLINIC PAGES
+// -----------------------------
+
+import { MODERN_MEDICINE_SCHEMA, GENERAL_SURGERY_SCHEMA } from "./schema/additional-specialities.schema";
+import { YOGA_SCHEMA, AYURVEDA_SCHEMA, HOMEOPATHY_SCHEMA, LIFESTYLE_MEDICINE_SCHEMA } from "./schema/ayush.schema";
+import { ABOUT_SCHEMA, CONTACT_SCHEMA, HEALTH_CHECKUP_SCHEMA, TERMS_SCHEMA, BLOG_LISTING_SCHEMA, CAREER_SCHEMA } from "./schema/core-pages.schema";
+import { WINTER_CARDIOLOGY_SCHEMA } from "./schema/winter-cardiology.schema";
+
 
 export const SCHEMA_MAP: any = {
 
@@ -130,7 +139,7 @@ export const SCHEMA_MAP: any = {
   // DOCTORS
   // -----------------------------
 
-  '/doctor/dr-anand-shankar-k': DR_ANAND_SHANKAR_SCHEMA,
+  '/doctor/col-dr-anand-shankar-k': DR_ANAND_SHANKAR_SCHEMA,
   '/doctor/dr-ashwitha-gundmi': DR_ASHWITHA_GUNDMI_SCHEMA,
   '/doctor/dr-atmaram-d-c': DR_ATMARAM_DC_SCHEMA,
   '/doctor/dr-geethanjali-k-g': DR_GEETHANJALI_KG_SCHEMA,
@@ -154,5 +163,40 @@ export const SCHEMA_MAP: any = {
   '/doctor/dr-sowmya-s-bhat': DR_SOWMYA_BHAT_SCHEMA,
   '/doctor/dr-sujayendra-d-m': DR_SUJAYENDRA_DM_SCHEMA,
   '/doctor/dr-vishnuvardhan-v': DR_VISHNUVARDHAN_V_SCHEMA,
+
+
+  // -----------------------------
+  // ADDITIONAL SPECIALITIES
+  // -----------------------------
+
+  '/specialities/best-modern-medicine-hospital-in-bangalore': MODERN_MEDICINE_SCHEMA,
+  '/specialities/best-general-surgery-hospital-in-bangalore': GENERAL_SURGERY_SCHEMA,
+
+  // AYUSH / integrative medicine (routes exist both under /specialities and at top level)
+  '/specialities/yoga-therapy-bangalore': YOGA_SCHEMA,
+  '/specialities/ayurvedic-treatment-bangalore': AYURVEDA_SCHEMA,
+  '/specialities/homeopathy-treatment-bangalore': HOMEOPATHY_SCHEMA,
+  '/specialities/lifestyle-medicine-bangalore': LIFESTYLE_MEDICINE_SCHEMA,
+  '/yoga-therapy-bangalore': YOGA_SCHEMA,
+  '/ayurvedic-treatment-bangalore': AYURVEDA_SCHEMA,
+  '/homeopathy-treatment-bangalore': HOMEOPATHY_SCHEMA,
+  '/lifestyle-medicine-bangalore': LIFESTYLE_MEDICINE_SCHEMA,
+
+  // -----------------------------
+  // CORE PAGES
+  // -----------------------------
+
+  '/about-us': ABOUT_SCHEMA,
+  '/contact-us-bangalore': CONTACT_SCHEMA,
+  '/health-check-up-packages-bangalore': HEALTH_CHECKUP_SCHEMA,
+  '/terms-and-conditions': TERMS_SCHEMA,
+  '/blog': BLOG_LISTING_SCHEMA,
+  '/career': CAREER_SCHEMA,
+
+  // -----------------------------
+  // INTEGRATED CLINICS
+  // -----------------------------
+
+  '/heart-problems-in-winter': WINTER_CARDIOLOGY_SCHEMA,
 
 };

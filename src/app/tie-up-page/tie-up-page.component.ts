@@ -1,5 +1,5 @@
 import { Component, ElementRef, ViewChild, Renderer2 } from '@angular/core';
-import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
+import { DomSanitizer, SafeResourceUrl, Title, Meta } from '@angular/platform-browser';
 
 
 @Component({
@@ -20,7 +20,14 @@ export class TieUpPageComponent {
 
   // elfsightUrl: SafeResourceUrl;
 
-  constructor(private renderer: Renderer2) { }
+  constructor(private renderer: Renderer2, private title: Title, private meta: Meta) {
+    this.title.setTitle('Corporate Health Tie-Ups | Rashtrotthana Hospital Bangalore');
+    const description =
+      'Corporate healthcare tie-ups in Bangalore - employee health check-ups, OPD & inpatient care, emergency services and concessions at Rashtrotthana Hospital.';
+    this.meta.updateTag({ name: 'description', content: description });
+    this.meta.updateTag({ property: 'og:title', content: 'Corporate Health Tie-Ups | Rashtrotthana Hospital Bangalore' });
+    this.meta.updateTag({ property: 'og:description', content: description });
+  }
 
 
   ngOnInit() {

@@ -1,4 +1,7 @@
 User-agent: *
+Allow: /
+
+# Block legacy / removed URLs (old .php/.html site)
 Disallow: /contact.php
 Disallow: /index.html
 Disallow: /carrer.php
@@ -19,3 +22,5 @@ Disallow: /top-10-multispeciality-hospitals-in-bangalore.html
 Disallow: /The-Best-Lungs-Specialist-multispeciality-Hospital-in-Bangalore.html
 Disallow: /best-general-medicine-hospital-in-bangalore
 Disallow: /experts
+
+Sitemap: https://www.rashtrotthanahospital.com/sitemap.xml

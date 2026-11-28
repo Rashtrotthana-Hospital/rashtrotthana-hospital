@@ -126,14 +126,12 @@ export class CanonicalUrlService {
     this.document.head.appendChild(link);
   }
 
+  // Preferred (canonical) origin. Always normalise to the www domain so that
+  // canonical tags never echo a non-www, http, staging or localhost host.
+  private readonly canonicalOrigin = 'https://www.rashtrotthanahospital.com';
+
   private getBaseUrl(): string {
-    // Replace with your actual domain in production
-    if (typeof window !== 'undefined') {
-      const { protocol, hostname, port } = window.location;
-      const portString = port && port !== '80' && port !== '443' ? `:${port}` : '';
-      return `${protocol}//${hostname}${portString}`;
-    }
-    return 'https://rashtrotthanahospital.com'; // Fallback for SSR
+    return this.canonicalOrigin;
   }
 
   // Method for manual override (use sparingly)

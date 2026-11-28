@@ -9,16 +9,20 @@ export class AnalyticsService {
 
   constructor() { }
   public sendPageView(url: string) {
-    gtag('config', 'G-6T1G50PFJK', {
-      'page_path': url
-    });
+    // Use a GA4 page_view event (not gtag('config', ...)) so this never
+    // re-initialises the tag or double-counts if used alongside AppComponent.
+    if (typeof gtag === 'function') {
+      gtag('event', 'page_view', { page_path: url });
+    }
   }
 
   public sendEvent(action: string, category: string, label?: string, value?: number) {
-    gtag('event', action, {
-      event_category: category,
-      event_label: label,
-      value: value
-    });
+    if (typeof gtag === 'function') {
+      gtag('event', action, {
+        event_category: category,
+        event_label: label,
+        value: value
+      });
+    }
   }
 }

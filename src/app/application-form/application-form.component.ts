@@ -1,4 +1,5 @@
 import { Component, ElementRef, OnDestroy, OnInit, ViewChild, inject } from '@angular/core';
+import { Title, Meta } from '@angular/platform-browser';
 import { HttpErrorResponse } from '@angular/common/http';
 import { FormBuilder, Validators } from '@angular/forms';
 import { Router, ActivatedRoute } from '@angular/router';
@@ -25,6 +26,8 @@ export class ApplicationFormComponent implements OnInit, OnDestroy {
   private router = inject(Router);
   private route = inject(ActivatedRoute);
   private messageService = inject(MessageService);
+  private titleService = inject(Title);
+  private metaService = inject(Meta);
 
   // Cleanup signal for all subscriptions in this component — prevents leaks
   // when user navigates away while requests are in flight.
@@ -120,6 +123,13 @@ export class ApplicationFormComponent implements OnInit, OnDestroy {
   }
 
 ngOnInit() {
+  this.titleService.setTitle('Job Application Form | Careers at Rashtrotthana Hospital');
+  const description =
+    'Apply for a career at Rashtrotthana Hospital, Bangalore. Submit your application for nursing, medical, paramedical and support roles.';
+  this.metaService.updateTag({ name: 'description', content: description });
+  this.metaService.updateTag({ property: 'og:title', content: 'Job Application Form | Careers at Rashtrotthana Hospital' });
+  this.metaService.updateTag({ property: 'og:description', content: description });
+
   const jobIdFromQuery = Number(this.route.snapshot.queryParamMap.get('jobId'));
   if (jobIdFromQuery) this.form.patchValue({ jobId: jobIdFromQuery });
   this.loading = true;

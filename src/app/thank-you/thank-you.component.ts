@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { Title, Meta } from '@angular/platform-browser';
 
 declare function gtag(command: string, eventName: string, params?: any): void;
 declare const qp: any;
@@ -10,11 +11,17 @@ declare const qp: any;
 })
 export class ThankYouComponent {
 
+  constructor(private title: Title, private meta: Meta) {
+    this.title.setTitle('Thank You | Rashtrotthana Hospital');
+    // Post-conversion confirmation page: keep it out of the search index.
+    this.meta.updateTag({ name: 'robots', content: 'noindex, follow' });
+  }
+
   ngOnInit() {
     // conversions are tracked in the browser only (not during server rendering)
     if (typeof window === 'undefined') return;
     this.trackConversion()
-    this.trackQuoraConversion() 
+    this.trackQuoraConversion()
   }
 
   trackConversion() {

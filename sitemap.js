@@ -16,14 +16,32 @@ function nameToSlug(name) {
 }
 
 const staticRoutes = [
+  // -----------------------------
+  // CORE PAGES
+  // -----------------------------
   '/',
   '/about-us',
   '/career',
   '/contact-us-bangalore',
+  '/best-doctors-bangalore',
+  '/donate-to-hospital-bangalore',
   '/health-check-up-packages-bangalore',
   '/health-check-up-instructions',
   '/terms-and-conditions',
+  '/privacy-policy',
   '/blog',
+  '/tenders',
+  '/research-center',
+  '/swasthya-bharati',
+  '/advisory-board-members',
+  '/ethical-committee',
+  '/samraksha',
+  '/annual-report',
+  '/tie-up-page',
+
+  // -----------------------------
+  // SPECIALITIES  (/specialities/*)
+  // -----------------------------
   '/specialities/best-modern-medicine-hospital-in-bangalore',
   '/specialities/internal-medicine-hospital-in-bangalore',
   '/specialities/best-general-surgery-hospital-in-bangalore',
@@ -45,21 +63,66 @@ const staticRoutes = [
   '/specialities/best-obstetrics-and-gynecologist-hospital-in-bangalore',
   '/specialities/best-endocrinology-hospital-in-bangalore',
   '/specialities/rheumatology-hospital-bangalore',
+  '/specialities/best-vascular-surgery-hospital-in-bangalore',
+
+  // AYUSH / integrative medicine (canonical under /specialities/)
   '/specialities/yoga-therapy-bangalore',
   '/specialities/ayurvedic-treatment-bangalore',
   '/specialities/homeopathy-treatment-bangalore',
   '/specialities/lifestyle-medicine-bangalore',
-  '/best-vascular-surgery-hospital-in-bangalore',
 
-  //Health Packages
-  '/health-package/annual-master-diabetes-care',
-  '/heart-problems-in-winter'
+  // -----------------------------
+  // FACILITIES  (/facility/*)
+  // -----------------------------
+  '/facility/best-ambulance-service-rashtrotthana-hospital-bangalore',
+  '/facility/dietary-services-bangalore',
+  '/facility/best-emergency-trauma-multispeciality-hospital-bangalore',
+  '/facility/best-intensive-care-unit-multispeciality-hospital-bangalore',
+  '/facility/laboratory-services-bangalore',
+  '/facility/operation-theatre-bangalore',
+  '/facility/physiotherapy-services-bangalore',
+  '/facility/inpatient-facility-bangalore',
+  '/facility/top-diagnostics-multi-speciality-hospital-bangalore',
+  '/facility/endoscopy-services-bangalore',
+  '/facility/nutrition-dietetics-services-bangalore',
+  '/facility/24-hours-pharmacy-store-bangalore',
+  '/facility/health-insurance-plans-bangalore',
+  '/facility/best-kidney-dialysis-multispeciality-hospital-bangalore',
+
+  // -----------------------------
+  // SURGERIES
+  // -----------------------------
+  '/total-knee-replacement-bangalore',
+  '/acl-reconstruction-surgery-bangalore',
+  '/hernia-hospital-bangalore',
+  '/piles-hospital-bangalore',
+  '/maternity-care',
+  '/tonsillectomy-surgery-in-bangalore',
+  '/adenoidectomy-surgery-in-bangalore',
+  '/gallstone-removal-surgery-bangalore',
+  '/kidney-stone-surgery-bangalore',
+  '/hysterectomy-surgery-bangalore',
+
+  // -----------------------------
+  // INTEGRATED CLINICS & TREATMENTS
+  // -----------------------------
+  '/diabetic-foot-clinic-in-bangalore',
+  '/allergy-clinic-in-bangalore',
+  '/heart-problems-in-winter',
+  '/ayurvedic-thyroid-treatment',
+  '/mathrubhava-treatment',
+
+  // -----------------------------
+  // HEALTH PACKAGES
+  // -----------------------------
+  '/health-package/annual-master-diabetes-care'
 ];
 
 const doctorRoutes = doctorData.map(doc => `/doctor/${nameToSlug(doc.name)}`);
 const blogRoutes = blogSlugs.map(blog => `/blog/${blog}`)
 
-const allRoutes = [...staticRoutes, ...doctorRoutes, ...blogRoutes];
+// De-duplicate while preserving order (guards against repeated slugs in the data files).
+const allRoutes = [...new Set([...staticRoutes, ...doctorRoutes, ...blogRoutes])];
 
 (async () => {
   const sitemap = new SitemapStream({ hostname });

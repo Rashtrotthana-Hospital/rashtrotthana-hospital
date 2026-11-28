@@ -5,6 +5,8 @@ import { Meta, Title } from '@angular/platform-browser';
 import { MessageService } from 'primeng/api';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { SeoSchema } from '../SEO/seo-schema';
+import { SCHEMA_MAP } from '../SEO/schema-map';
 
 type DayName = 'sun' | 'mon' | 'tue' | 'wed' | 'thu' | 'fri' | 'sat';
 interface Availability {
@@ -74,7 +76,77 @@ export class NewDoctorPageComponent {
     private fb: FormBuilder,
     private metaService: Meta,
     private titleService: Title,
+    private seoSchema: SeoSchema,
   ) { }
+
+  /**
+   * Builds and injects detailed Physician + FAQPage + BreadcrumbList structured
+   * data from the doctor record. Skipped when a hand-written schema already
+   * exists in SCHEMA_MAP (those are richer and handled by AppComponent).
+   */
+  private injectDoctorSchema(doctor: any, slug: string) {
+    const base = 'https://www.rashtrotthanahospital.com';
+    const url = '/doctor/' + slug;
+    if (SCHEMA_MAP[url]) return;
+
+    const fullUrl = base + url;
+    const specialty = Array.isArray(doctor.speciality)
+      ? doctor.speciality.join(', ')
+      : doctor.speciality;
+    const credentials = doctor.qualification
+      ? String(doctor.qualification).split(',').map((s: string) => s.trim()).filter(Boolean)
+      : undefined;
+    const years = doctor.expertise ? String(doctor.expertise).replace(/\D/g, '') : undefined;
+
+    const physician: any = {
+      '@type': 'Physician',
+      name: doctor.name,
+      url: fullUrl,
+      image: doctor.image ? base + '/' + String(doctor.image).replace(/^\//, '') : undefined,
+      medicalSpecialty: specialty,
+      description: doctor.about || doctor.description,
+      hasCredential: credentials,
+      yearsOfExperience: years,
+      knowsAbout: doctor.areasOfExpertise,
+      worksFor: {
+        '@type': 'Hospital',
+        name: 'Rashtrotthana Hospital',
+        url: base,
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: 'RR Nagar',
+          addressRegion: 'Karnataka',
+          addressCountry: 'India',
+        },
+      },
+    };
+
+    const graph: any[] = [
+      physician,
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: base + '/' },
+          { '@type': 'ListItem', position: 2, name: 'Doctors', item: base + '/best-doctors-bangalore' },
+          { '@type': 'ListItem', position: 3, name: doctor.name, item: fullUrl },
+        ],
+      },
+    ];
+
+    if (Array.isArray(doctor.faqs) && doctor.faqs.length) {
+      graph.push({
+        '@type': 'FAQPage',
+        mainEntity: doctor.faqs.map((f: any) => ({
+          '@type': 'Question',
+          name: f.question,
+          acceptedAnswer: { '@type': 'Answer', text: String(f.answer || '').replace(/<[^>]+>/g, '') },
+        })),
+      });
+    }
+
+    // JSON.stringify drops undefined keys, so optional fields self-prune.
+    this.seoSchema.setSchema({ '@context': 'https://schema.org', '@graph': graph });
+  }
   ngOnInit(): void {
     this.route.params.subscribe(params => {
       const slug = params['slug'];
@@ -123,6 +195,7 @@ export class NewDoctorPageComponent {
     if (doctor) {
       this.filteredDoctor = doctor;
       this.doctorFAQs = doctor.faqs || [];
+      this.injectDoctorSchema(doctor, slug);
 
       // START counter animation - restart for every doctor, because this page is
       // reused when moving from one doctor's profile to another

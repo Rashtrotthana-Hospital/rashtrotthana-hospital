@@ -125,9 +125,15 @@ export class AppComponent implements OnInit {
         ),
       )
       .subscribe((event: NavigationEnd) => {
-        gtag('config', 'G-6T1G50PFJK', {
-          page_path: event.urlAfterRedirects,
-        });
+        // GA4-recommended SPA page_view (sent once per navigation, incl. the
+        // initial load since automatic page_view is disabled in index.html).
+        if (typeof gtag === 'function') {
+          gtag('event', 'page_view', {
+            page_path: event.urlAfterRedirects,
+            page_location: window.location.href,
+            page_title: document.title,
+          });
+        }
       });
 
     // Set up global rules for special cases

@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { Title, Meta } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-muthrubhava',
@@ -6,6 +7,15 @@ import { Component } from '@angular/core';
   styleUrl: './muthrubhava.component.css'
 })
 export class MuthrubhavaComponent {
+
+  constructor(private title: Title, private meta: Meta) {
+    this.title.setTitle('Mathrubhava Postnatal Ayurveda Care | Rashtrotthana Hospital');
+    const description =
+      'Mathrubhava postnatal care in Bangalore - Ayurvedic body massage, Thalam, medicated baths and complimentary baby care for new mothers at Rashtrotthana Hospital.';
+    this.meta.updateTag({ name: 'description', content: description });
+    this.meta.updateTag({ property: 'og:title', content: 'Mathrubhava Postnatal Ayurveda Care | Rashtrotthana Hospital' });
+    this.meta.updateTag({ property: 'og:description', content: description });
+  }
 
   package = [
     {

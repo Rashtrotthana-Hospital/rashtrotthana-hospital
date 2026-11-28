@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import jsPDF from 'jspdf';
-import html2canvas from 'html2canvas';
+// jsPDF is loaded on demand (dynamic import in generatePDF) so it stays out of the
+// initial bundle. html2canvas import was unused and has been removed.
 
 @Component({
   selector: 'app-popup-form-donation',
@@ -40,7 +40,8 @@ onSubmit() {
       this.isSubmitting = false; // Re-enable the button in case of error
     });
 }
-generatePDF() {
+async generatePDF() {
+  const { jsPDF } = await import('jspdf');
   const doc = new jsPDF();
   const receiptContent = `
     <h2>Donation Receipt</h2>
