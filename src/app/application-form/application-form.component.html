@@ -115,3 +115,18 @@
         </div>
     </form>
 </div>
+
+<!-- Message dialog: stays until the candidate presses OK -->
+<div class="af-dialog-backdrop" *ngIf="dialog">
+    <div class="af-dialog" role="alertdialog" aria-modal="true"
+         aria-labelledby="af-dialog-title" aria-describedby="af-dialog-msg"
+         [class.af-dialog--success]="dialog.kind === 'success'">
+        <div class="af-dialog-icon">{{ dialog.kind === 'success' ? '✓' : '!' }}</div>
+        <h3 id="af-dialog-title" class="af-dialog-title">{{ dialog.title }}</h3>
+        <p id="af-dialog-msg" class="af-dialog-msg">{{ dialog.message }}</p>
+        <ul class="af-dialog-list" *ngIf="dialog.items?.length">
+            <li *ngFor="let item of dialog.items">{{ item }}</li>
+        </ul>
+        <button type="button" #dialogOk class="af-dialog-ok" (click)="closeDialog()">OK</button>
+    </div>
+</div>

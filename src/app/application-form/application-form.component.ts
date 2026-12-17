@@ -2,7 +2,6 @@ import { Component, ElementRef, OnDestroy, OnInit, ViewChild, inject } from '@an
 import { HttpErrorResponse } from '@angular/common/http';
 import { FormBuilder, Validators } from '@angular/forms';
 import { Router, ActivatedRoute } from '@angular/router';
-import { MessageService } from 'primeng/api';
 import { Subject, takeUntil } from 'rxjs';
 import { Application, CareerFormServiceService, Job } from '../career-form-service.service';
 
@@ -24,7 +23,6 @@ export class ApplicationFormComponent implements OnInit, OnDestroy {
   private api = inject(CareerFormServiceService);
   private router = inject(Router);
   private route = inject(ActivatedRoute);
-  private messageService = inject(MessageService);
 
   // Cleanup signal for all subscriptions in this component — prevents leaks
   // when user navigates away while requests are in flight.
@@ -37,6 +35,36 @@ export class ApplicationFormComponent implements OnInit, OnDestroy {
 
   selectedResumeFile?: File;
   @ViewChild('fileInput') private fileInput?: ElementRef<HTMLInputElement>;
+
+  // Messages are shown in a dialog the candidate must close with OK — toasts
+  // disappear on their own and candidates were missing why a submission failed.
+  dialog: { kind: 'error' | 'success'; title: string; message: string; items?: string[] } | null = null;
+  @ViewChild('dialogOk') private set dialogOk(btn: ElementRef<HTMLButtonElement> | undefined) {
+    btn?.nativeElement.focus();
+  }
+
+  private showError(title: string, message: string, items?: string[]) {
+    this.dialog = { kind: 'error', title, message, items };
+  }
+
+  closeDialog() {
+    this.dialog = null;
+  }
+
+  // Labels for the "please fill in" list when the form is submitted incomplete.
+  private readonly fieldLabels: { path: string; label: string }[] = [
+    { path: 'jobId', label: 'Job' },
+    { path: 'candidate.name', label: 'Full name' },
+    { path: 'candidate.email', label: 'Email ID (valid email address)' },
+    { path: 'candidate.phone', label: 'Phone Number (10 digits)' },
+    { path: 'candidate.qualification', label: 'Higher Qualification' },
+    { path: 'candidate.experience', label: 'Years of Experience' },
+    { path: 'referral.referrerEmployeeCode', label: 'Referrer Employee Code' },
+    { path: 'referral.referrerName', label: 'Referrer Name' },
+    { path: 'referral.referrerCompany', label: 'Agency / Company name' },
+    { path: 'referral.referrerEmail', label: 'Referrer Email (valid email address)' },
+    { path: 'referral.referrerPhone', label: 'Referrer Phone (10 digits)' },
+  ];
 
   // The HRMinds server (nginx client_max_body_size 1m) refuses larger requests
   // before the API sees them, and the browser cannot read that refusal — the
@@ -146,11 +174,10 @@ ngOnInit() {
       error: (err) => {
         console.error('Failed to load jobs', err);
         this.loading = false;
-        this.messageService.add({
-          severity: 'error',
-          summary: 'Failed to load jobs',
-          detail: err?.error?.error || 'Please try again.',
-        });
+        this.showError(
+          'Could not load the job list',
+          err?.error?.error || 'Please check your internet connection and reload the page.'
+        );
       }
     });
 }
@@ -214,14 +241,15 @@ private applyReferralValidators(type: string) {
     this.error = undefined;
     if (this.form.invalid) {
       this.form.markAllAsTouched();
+      const missing = this.fieldLabels
+        .filter(f => this.form.get(f.path)?.invalid)
+        .map(f => f.label);
+      if (this.selectedResumeFile === undefined) missing.push('Resume');
+      this.showError('Please complete the form', 'These fields are missing or not filled in correctly:', missing);
       return;
     }
     if (this.selectedResumeFile === undefined) {
-      this.messageService.add({
-        severity: "error",
-        summary: "Error",
-        detail: "Please upload your resume!",
-      });
+      this.showError('Resume missing', 'Please upload your resume (maximum 1 MB) and submit again.');
       this.saving = false;
       return;
     }
@@ -229,7 +257,7 @@ private applyReferralValidators(type: string) {
     // Re-check at submit time: the file may have changed on disk since it was picked.
     if (this.selectedResumeFile.size > this.maxResumeBytes) {
       this.error = this.resumeTooLargeMessage(this.selectedResumeFile);
-      this.messageService.add({ severity: 'error', summary: 'Resume too large', detail: this.error });
+      this.showError('Resume too large', this.error);
       return;
     }
 
@@ -263,12 +291,13 @@ private applyReferralValidators(type: string) {
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (_app: Application) => {
-          this.messageService.add({
-            severity: "success",
-            summary: "Success",
-            detail: "Application created!",
-          });
+          this.dialog = {
+            kind: 'success',
+            title: 'Application submitted',
+            message: 'Thank you. Your application has been received. Our HR team will contact you.',
+          };
           this.form.reset();
+          if (this.fileInput) this.fileInput.nativeElement.value = '';
           this.selectedResumeFile = undefined;
           this.saving = false;
         },
@@ -281,11 +310,7 @@ private applyReferralValidators(type: string) {
             this.selectedResumeFile = undefined;
             if (this.fileInput) this.fileInput.nativeElement.value = '';
           }
-          this.messageService.add({
-            severity: "error",
-            summary: "Submission failed",
-            detail: this.error,
-          });
+          this.showError('Submission failed', this.error);
         },
       });
   }
@@ -304,7 +329,7 @@ private applyReferralValidators(type: string) {
         this.selectedResumeFile = undefined;
         input.value = '';
         this.error = this.resumeTooLargeMessage(file);
-        this.messageService.add({ severity: 'error', summary: 'Resume too large', detail: this.error });
+        this.showError('Resume too large', this.error);
         return;
       }
       this.error = undefined;
