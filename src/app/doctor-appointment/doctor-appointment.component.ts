@@ -462,7 +462,6 @@ getAvailableSlots(doctorId: number, date: string): Observable<any> {
           }
 
           const doctorId = doctor.id;
-          const doctorNumber = doctor.phoneNumber;
 
           // Prepare appointment data
           // console.log('contact', this.contactForm.value);
@@ -507,48 +506,9 @@ getAvailableSlots(doctorId: number, date: string): Observable<any> {
                 console.error('Error creating appointment:', appointmentError);
               }
             });
-
-            const appointmentDetails ={
-              // patientName: patientName,
-              // doctorName: this.selectedDoctor ? this.selectedDoctor.name : '',
-              // date: appointmentDate,
-              // time: this.contactForm.value.time?.name,
-              // doctorPhoneNumber: doctorNumber,
-              // patientPhoneNumber: this.contactForm.value.contactNumber,
-              ...appointmentData,
-              patientPhoneNumber:'91'+ appointmentData.phoneNumber,
-              doctorPhoneNumber:doctorNumber,
-              status: 'received'
-            }
-            // console.log("appointmentDetails",appointmentDetails)
-            this.http.post(`${this.apiUrl}/whatsapp/send`, appointmentDetails)
-            .subscribe({
-              next: (whatsappResponse) => {
-                console.log('WhatsApp message sent:', whatsappResponse);
-              },
-              error: (whatsappError) => {
-                console.error('Error sending WhatsApp message:', whatsappError);
-              },
-            });
-            // this.http.post(`${this.apiUrl}/sms/send-sms`, appointmentDetails)
-            // .subscribe({
-            //   next: (smsResponse) => {
-            //     console.log('SMS message sent:');
-            //   },
-            //   error: (whatsappError) => {
-            //     console.error('Error sending WhatsApp message:', whatsappError);
-            //   },
-            // });
-            
-            this.http.post(`${this.apiUrl}/email/send-email`, emailRequest)
-              .subscribe({
-                next: (emailResponse) => {
-                  console.log('Email sent successfully:', emailResponse);
-                },
-                error: (emailError) => {
-                  console.error('Error sending email:', emailError);
-                },
-              });
+            // The patient's WhatsApp/SMS acknowledgement is sent by the DocMinds
+            // server when the appointment is saved — not from the browser. (The
+            // front-office email is sent once, above.)
         },
         error: (doctorError) => {
           console.error('Error fetching doctors:', doctorError);

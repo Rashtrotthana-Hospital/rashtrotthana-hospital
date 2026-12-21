@@ -871,6 +871,8 @@ export class ChatbotComponent implements OnInit {
         smsSent: false,
         emailSent: false,
         doctorId: this.selectedDoctor.id,
+        // tells the server to send the chatbot's "request received" WhatsApp/SMS
+        channel: 'chatbot',
       };
       this.chatbotService.createAppointment(appointmentData).toPromise();
       this.chatbotService.appointMail(formdata).subscribe(
@@ -948,15 +950,9 @@ export class ChatbotComponent implements OnInit {
   }
 
   userReceivedSms(): void {
-    const details = {
-      patientName: `${this.userInfo.firstName} ${this.userInfo.lastName}`,
-      // otp: this.otp,
-      service: this.serviceChoosen,
-      patientPhoneNumber: this.userInfo.phone
-    }
-
-    this.chatbotService.otpSms(details).toPromise()
-    this.chatbotService.whatsApp(details).toPromise()
+    // The "request received" WhatsApp + SMS are sent by the DocMinds server when
+    // the request is saved (POST /api/appointments, /api/email/send-email-lab),
+    // so the browser no longer sends them.
   }
 
   // Doorstep Delivery functions

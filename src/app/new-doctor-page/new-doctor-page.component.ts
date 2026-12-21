@@ -5240,41 +5240,9 @@ export class NewDoctorPageComponent {
             console.error('Error creating appointment:', appointmentError);
           }
         });
-
-      const appointmentDetails = {
-        ...appointmentData,
-        patientPhoneNumber: '91' + appointmentData.phoneNumber,
-        status: 'received'
-      }
-      this.http.post(`${this.apiUrl}/whatsapp/send`, appointmentDetails)
-        .subscribe({
-          next: (whatsappResponse) => {
-            console.log('WhatsApp message sent:', whatsappResponse);
-          },
-          error: (whatsappError) => {
-            console.error('Error sending WhatsApp message:', whatsappError);
-          },
-        });
-      this.http.post(`${this.apiUrl}/sms/send-sms`, appointmentDetails)
-        .subscribe({
-          next: (smsResponse) => {
-            console.log('SMS message sent:');
-          },
-          error: (whatsappError) => {
-            console.error('Error sending WhatsApp message:', whatsappError);
-          },
-        });
-
-      this.http.post(`${this.apiUrl}/email/send-email`, emailRequest)
-        .subscribe({
-          next: (emailResponse) => {
-            console.log('Email sent successfully:', emailResponse);
-          },
-          error: (emailError) => {
-            console.error('Error sending email:', emailError);
-          },
-        });
-
+      // The patient's WhatsApp/SMS acknowledgement is sent by the DocMinds server
+      // when the appointment is saved — not from the browser. (The front-office
+      // email is sent once, above.)
     }
 
   }

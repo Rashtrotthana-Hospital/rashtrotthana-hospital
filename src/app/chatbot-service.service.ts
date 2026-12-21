@@ -68,13 +68,9 @@ export class ChatbotServiceService {
     return this.http.get<{ date: string }[]>(`${this.apiUrl}/api/doctors/unavailable-dates?doctorId=${doctorId}`);
   } 
 
+  // OTP only — "request received" messages are sent by the server.
   otpSms(details:any) : Observable<any>{
     return this.http.post<any>(`${this.apiUrl}/api/sms/sms-chatbot`,details)
-  }
-
-
-  whatsApp(details : any) : Observable<any>{
-    return this.http.post<any>(`${this.apiUrl}/api/whatsapp/send-receive-message`, details)
   }
   getBookedSlots(doctorId: number, date: string): Observable<{ time: string; complete: boolean }[]> {
     const bookedSlotsUrl = `${this.apiUrl}/api/doctors/booked-slots?doctorId=${doctorId}&date=${date}`;
@@ -82,12 +78,6 @@ export class ChatbotServiceService {
   }
   createService(service: any): Observable<any> {
     return this.http.post(`${this.apiUrl}/api/services`, service);
-  }
-  sendWhatsappMessageForService(data: any): Observable<any> {
-    return this.http.post<any>(`${this.apiUrl}/api/whatsapp/send-service-message`, data);
-  }
-  sendSMSMessageForService(data: any): Observable<any> {
-    return this.http.post<any>(`${this.apiUrl}/api/sms/send-sms-package`, data);
   }
   sendMailtoHospital(formdata : any) : Observable<any>{
     return this.http.post<any>(`${this.apiUrl}/api/email/send-package-email`, formdata)
