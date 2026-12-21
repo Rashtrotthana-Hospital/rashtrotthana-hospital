@@ -14,7 +14,7 @@
         <i class="fa-solid fa-clock"></i>
         <span>
           Last date for submission of tender documents:
-          <strong>15th October 2026</strong>, closing hours.
+          <strong>3rd January 2027</strong>, closing hours.
         </span>
       </div>
     </div>
@@ -23,12 +23,12 @@
   <!-- tender list -->
   <section class="tender_section">
     <div class="tender_grid">
-      <article class="tender_card" *ngFor="let tender of tenders; let i = index; trackBy: trackBySlug">
+      <article class="tender_card" *ngFor="let tender of tenders; trackBy: trackBySlug">
         <div class="tender_card_top">
           <div class="tender_icon">
             <i class="fa-solid fa-file-pdf"></i>
           </div>
-          <span class="tender_no">Tender {{ i + 1 }}</span>
+          <span class="tender_no">Tender {{ tender.no }}</span>
         </div>
 
         <h2 class="tender_card_title">{{ tender.title }}</h2>

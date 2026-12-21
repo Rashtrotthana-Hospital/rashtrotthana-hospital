@@ -2500,7 +2500,7 @@ export class NewDoctorPageComponent {
     {
       name: 'Dr. Sunil Kumar C',
       image: 'assets/Doc-Inv-Page/Dr-Sunil.webp',
-      department: 'ENT, Head and Neck',
+      department: 'ENT, Head and Neck Surgery',
       about: 'Dr. Sunil Kumar has extensive experience in ENT and head/neck surgeries, including laser and thyroid procedures. He specializes in anti-aging, hair transplantation and facial trauma treatment. He has led various awareness programs in collaboration with WHO and his insights on hearing loss have been featured on WHO\'s site.',
       speciality: 'ENT SPECIALITY',
       areasOfExpertise: ['Vertigo treatment', 'Laser surgery', 'Emergency ENT procedures', 'Coablation surgery', 'Vocal cord surgery', 'Thyroid surgery', 'Cosmetic ENT surgery', 'Endoscopic sinus surgery', 'Microscopic ear surgery', 'Ear, nose, throat (ENT) and head/neck surgery'],
